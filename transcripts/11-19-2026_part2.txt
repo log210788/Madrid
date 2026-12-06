@@ -1,0 +1,600 @@
+﻿# Krisp ID: 01a1ef594aeb751282d2bced5a7c76ce | Started (BKK): 2026-11-19 00:29 | Duration: 38.7 min
+Diego | 00:00
+ Hey.
+Lewis | 00:01
+ It only kicks me off.
+Diego | 00:04
+ Yeah. Yeah.
+Lewis | 00:08
+ I think there's something with the Vietnam.
+Diego | 00:12
+ Yes. Probably with me.
+Lewis | 00:16
+ No, it happens if I go over one hour, right? Because I had a lesson before this. If I go over one hour on properly, it will kick me off. Probably will just kick me off. It's weird.
+Diego | 00:28
+ You have to refresh the page...
+Lewis | 00:31
+ Yeah.
+Diego | 00:32
+ After a re lesson...
+Lewis | 00:34
+ Y yeah, it's absolutely crazy.
+Diego | 00:39
+ I say that I usually read programming news like Anthropic news Angular, that is the framework I used every day. And yes, that type of news...
+Lewis | 01:01
+ So, speaking about Angular, when you hire a new person, when you bring people onto your team, are they quite adept? Are they quite adept at Angular?
+Diego | 01:17
+ We try that they have to know the basics of Angular.
+Lewis | 01:29
+ What is your favorite question to ask in an interview?
+Diego | 01:35
+ [Laughter] Probably e what are the be best practice for program ora...
+Lewis | 01:47
+ Okay...
+Diego | 01:47
+ For programming?
+Lewis | 01:48
+ Yeah, right, okay, and were you asked this in your... Do you echo the questions that you were asked in your interview?
+Diego | 02:00
+ Hey, what do you mean...?
+Lewis | 02:02
+ Do you echo so do you copy? So for example, the questions you were asked for this job, do you then ask new employees as well?
+Diego | 02:14
+ Yeah, [Laughter] always.
+Lewis | 02:15
+ Yeah. I wasn't too sure about some companies.
+Diego | 02:20
+ But I answer too many questions in my left.
+Lewis | 02:28
+ And. How many people do you hire a year? How many people do you hire? A...
+Diego | 02:34
+ I don't know, in this company too, but in the other, a lot because now it's a final client, and we are less people. We are a team of six, but now I'm the senior of Angular, but we are in Angular only three...
+Lewis | 03:03
+ Okay. Okay. So. And thenmm...
+Diego | 03:04
+ But in the other companies, it was a consulting company. No.
+Lewis | 03:16
+ Okay...
+Diego | 03:17
+ So we had to hire a lot of people.
+Lewis | 03:23
+ Yeah, Cam...
+Diego | 03:23
+ Yes, depending on of the demand.
+Lewis | 03:28
+ Yeah, I understand. So, your company because it's consulting, you're taking on as many contracts... I imagine. Yeah, okay, very good. Alright, let's go with a little bit of upgrading, okay?
+Diego | 03:42
+ How do you say? Sorry, one question.
+Lewis | 03:45
+ Yeah. Yeah...
+Diego | 03:46
+ How do you say when you are hiring a person that it is his first employee, for example, you hire?
+Lewis | 04:00
+ New hire? No, not new hire first.
+Diego | 04:02
+ No, but the type of contract. How do you say? I don't know the word in English.
+Lewis | 04:11
+ So I just want to make sure they've never worked before...
+Diego | 04:15
+ Yeah...
+Lewis | 04:15
+ The first job. OA...
+Diego | 04:16
+ Yes. When you are... I don't know... Practice, I don't know...
+Lewis | 04:25
+ Bad word would be...ubi. A bad word. But, [Laughter]. Well, it depends. First...
+Diego | 04:36
+ [Laughter] but when they are... Yeah.
+Lewis | 04:40
+ Inexperienced, inexperience.
+Diego | 04:42
+ No, but I think I don't mean that, I mean when they are ended their car, their Korea, for example, but you have a period of for example for of three months and you have to work in a company for your first time, do you know what I mean?
+Lewis | 05:08
+ Are you saying. Is this what you're...
+Diego | 05:09
+ In the last period of your stu study career...
+Lewis | 05:16
+ So you just started a careered...
+Diego | 05:20
+ You have finishing your career.
+Lewis | 05:22
+ Finished?
+Diego | 05:24
+ No, I mean this, when you are finishing your studies.
+Lewis | 05:30
+ Okay...
+Diego | 05:31
+ Yeah...
+Lewis | 05:31
+ So, a graduate, higher graduate. If you finish university, you're a graduate higher.
+Diego | 05:39
+ Pro probably that's the meaning.
+Lewis | 05:42
+ Yeah, we graduate higher is probably the big one. Graduate... Higher, right? Because they're a special kind of hire because you...
+Diego | 05:56
+ No, I look for the translation it's in turn.
+Lewis | 06:04
+ No...
+Diego | 06:05
+ No...
+Lewis | 06:06
+ Intern is different. Interne is before this intern is when you're at university.
+Diego | 06:13
+ Yeah, I mean that. [Laughter]...
+Lewis | 06:16
+ Okay... Yeah.
+Diego | 06:17
+ In the last period of your. Of your...
+Lewis | 06:20
+ I see.
+Diego | 06:21
+ Studies? Yeah...
+Lewis | 06:22
+ Sorry, yeah, so yeah, you're while you're studying, you're an intern. So in eng because...
+Diego | 06:28
+ You stay...
+Lewis | 06:28
+ It in England, you get your internship in the summer it's in the summer. So, yeah, so in England, you when you're an intern, you do it in the summer break. In the summer break, so no holiday, you know, [Laughter] but, yeah, so I was lucky. I already worked at my company, at the company I worked for, so I would just go back to full on work in the summer, but everyone would be fighting for internships. Fighting, yeah, to work at really good companies.
+Diego | 07:03
+ Yeah, of course.
+Lewis | 07:04
+ Yeah. And then next is graduate higher. So...
+Diego | 07:10
+ Yes...
+Lewis | 07:10
+ You grad?
+Diego | 07:10
+ When? When? It's your first e contract?
+Lewis | 07:14
+ Yeah. Then there's a word for... Then the other one is mail room. Do you know this expression from the mail room? So, from the mail room. We say you started at the bottom of the company, you maybe had no education, right? You started in the mail room and you came up. He started in the mail room. Now he's the CEO, right?
+Diego | 07:48
+ Yes. You are the worst of the company. The wor. Position?
+Lewis | 07:54
+ [Laughter] Yeah. Yeah. Yeah, I studied in the mail room. I started.
+Diego | 07:59
+ Every one.
+Lewis | 07:59
+ Yeah, it was good fun. Crazy people there [Laughter] because I was young. I was 16 and 16 years old, and they were crazy because they... I was a kid, right? I was just a kid. So they would try to make me laugh all the time because they were like 40-40, 30-40
+Diego | 08:29
+ Yeah.
+Lewis | 08:29
+ Years old. Yeah. And they were telling me the craziest things. E every department. I would go and like, I had to go to one department to the other, you know, and they...
+Diego | 08:42
+ But that...
+Lewis | 08:42
+ Would be like...
+Diego | 08:42
+ Was in Oxford...
+Lewis | 08:44
+ Yeah. In Oxford, we have offices across Europe, from Oxford to Manchester, London, Munich, and so on. They would tell me all their adventures, just... Come here, we'll tell you what we did last night. I'm like, "What?"
+Diego | 09:06
+ [Laughter] know.
+Lewis | 09:06
+ [Laughter] I think it's funny. And, you know. Yeah, it was crazy. What was your first job like? What was your first job?
+Diego | 09:19
+ No, my first job I worked in a cinema for two years with 16 years.
+Lewis | 09:28
+ Wow, was it fun...?
+Diego | 09:32
+ That depends on the day, [Laughter] but I it was, a f a good period, I think.
+Lewis | 09:45
+ Yeah, well, my friend worked in a cinema. She would get us all into the movies, we would all go.
+Diego | 09:53
+ Yeah.
+Lewis | 09:54
+ Yeah...
+Diego | 09:54
+ I used to.
+Lewis | 09:56
+ And it's crazy, right? Le years. Well, years later, like, I'm thirty years old, and at the time and I go to dinner with Amy and her old work colleagues. So me and Amy, we owned a restaurant together. Her and her husband for us, one... Of my very good friends. We owned a restaurant together. And before we did that, we all went out for dinner. And we went out for dinner with her old Cinma coworkers when she was 16. And the things they would tell me, my gosh, the yeah, they were wild, absolutely wild because they're like young kids, right? The young kids, yeah, so, and, yeah, me and Ross, we worked together at 16, we worked together in the same company. But Amy was crazy, Amy was really crazy. Yeah, good. So. After we went to the cinema. Where did you work next? Where...
+Diego | 11:10
+ I was a my first consultant. The company? Yeah. No, I think a small company, a small consultant company of GE from ITT...
+Lewis | 11:27
+ Okay, nice okay so I should, yeah, so turn, intern, graduate higher mail room. I think there's one more apprenticeship.
+Diego | 11:42
+ Yeah...
+Lewis | 11:42
+ Apprenticeship, that's what I did. So I had an apprenticeship at 14. I had not known, but it wasn't for that company. Yes...
+Diego | 11:52
+ 14. [Laughter]...
+Lewis | 11:53
+ Yeah...
+Diego | 11:55
+ The age is 16.
+Lewis | 12:00
+ In England, you do it as part of school, so you go and do a science job, right? So, you go and work when you get to 14-15, you do one day a week in a company one day.
+Diego | 12:19
+ Only one day.
+Lewis | 12:21
+ Yeah, because you're so young and...
+Diego | 12:25
+ Yeah.
+Lewis | 12:25
+ You do nothing. You do nothing, right? You. W well.
+Diego | 12:30
+ How is war? One day [Laughter]...
+Lewis | 12:34
+ You know, I learned a lot. It job, it got me my job. So, I worked in a clean room. Do you know what a clean room is? A laboratory. Like, I worked in a science laboratory. Yeah, I wanted to be a scientist when I was younger, and so I yeah, I worked for Johnson and Johnson, you know. Johnson, yeah...
+Diego | 13:01
+ I yeah...
+Lewis | 13:03
+ Huge pharmaceutical company, right? Huge. So I worked for them...
+Diego | 13:07
+ But what was the company about?
+Lewis | 13:10
+ A diametrics medical. It was about real-time fiber optic blood analysis.
+Diego | 13:17
+ Okay.
+Lewis | 13:17
+ So they created the software and the machinery. So they created the machine that tests it and the device that goes into your bloodstream.
+Diego | 13:29
+ Yeah...
+Lewis | 13:30
+ It went bankrupt. That, well, not bankrupts, but Johnson discontinued it, right, because it didn't make enough money, but it was quite high tech. It's very expensive, and you can just get a blood test. A blood test is cheap.
+Yeah, that's it.
+Diego | 13:46
+ Yeah.
+Lewis | 13:46
+ So, yeah, apprenticeship. Okay. So next, I've got some words for you, so let me... Minute that there, go away promptly. Okay, new page. So the first one is, I would like you to upgrade these words, okay, to a more professional way. I'm in charge. What's a better way to say I'm in charge? I'm in charge of Angular.
+Diego | 14:21
+ So of the Angular website.
+Lewis | 14:26
+ Yeah, but what's a better way to say I'm in charge is a bit direct. It's a bit... Direct. What's a more manager way of saying it's a better manager way?
+Diego | 14:42
+ The team leader.
+Lewis | 14:44
+ Yeah, team leader, that's good. Team leader...
+Diego | 14:48
+ Yeah.
+Lewis | 14:48
+ I'm the team leader of the Angular department. Or...
+Diego | 14:53
+ E it's common to see that...
+Lewis | 14:55
+ Yeah, but another one you can say is, I...
+Diego | 15:02
+ Yeah.
+Lewis | 15:03
+ Head up the Angular team. I head up the Angular team. It sounds a lot nicer, it sounds more professional.
+Diego | 15:10
+ But that's more common in descriptions.
+Lewis | 15:19
+ In descriptions...
+Diego | 15:19
+ Yeah...
+Lewis | 15:21
+ Yeah, you could say that.
+Diego | 15:24
+ Same leader. I think you can use it in the titles...
+Lewis | 15:31
+ Yes, for sure, team leader is...
+Diego | 15:33
+ As a...
+Lewis | 15:33
+ In the...
+Diego | 15:33
+ TPO, yeah.
+Lewis | 15:33
+ Title, but this is in your self-description. In your self Description... I had up, imagined in a being I he up.
+Diego | 15:46
+ Yes, I the a team of three developers now...
+Lewis | 15:53
+ Head up marketing, I head up this, I head up that, especially if you're talking to other people in the business. Other people? Okay, what about a similar? My role is... Okay, so not what you're in charge of, but what you do.
+So for a normal employee, this is more applicable, probably. So... My role is how can we upgrade that?
+Diego | 16:27
+ My role lab. I don't really know.
+Lewis | 16:31
+ I oversee... Is to watch.
+Everything. I oversee, I'm the overseer.
+Diego | 16:53
+ S like supervisor.
+Lewis | 16:53
+ Yeah, it's like a supervisor, yeah, I oversee production, I oversee implementation, I oversee... It's not what you're in charge of, it's more what you do. I oversee Q&A, okay, quality assurance, I oversee depending on how you... To be fair, but what you do, what your role is the actual thing you do. Yeah... So you oversee a team, you oversee the Angular... Team that's initially what you do. Okay, next one, to do, D2, and actually we will skip that word. So... Who do? Just one question. Who do you report to?
+Diego | 17:54
+ I have two managers above...
+Lewis | 17:58
+ Yes...
+Diego | 17:58
+ Me. Yeah...
+Lewis | 18:01
+ I'm aware of one. Yeah, what's the other one? Like...
+Diego | 18:07
+ [Laughter] the they are both silly.
+Lewis | 18:14
+ The boat city...
+Diego | 18:14
+ Yeah, you can you can't imagine. No, I think I said, before...
+Lewis | 18:26
+ One? Yeah...
+Diego | 18:26
+ They didn't know anything about what we do.
+Lewis | 18:33
+ Iize two of them.
+Diego | 18:36
+ Yeah, of that. Yeah, no, because do you remember when I told you, about the iOS is application or no?
+Lewis | 18:58
+ Yeah, I think so.
+Diego | 18:59
+ Yes. That? That? The one who did that application is my first manager, and he. He, don't know anything about programming. Yeah, he TED but just try.
+Lewis | 19:24
+ How did he get the job? I don't understand how he still got the job.
+Diego | 19:28
+ No, he is 15, no, 50 years in the company.
+Lewis | 19:36
+ Okay, I understand. So what does he do all day?
+Diego | 19:41
+ As speaker with cloud code. [Laughter]...
+Lewis | 19:45
+ [Laughter] but how long have you been at the company? How long have you been here?
+Diego | 19:52
+ No, I've been here for three years.
+Lewis | 19:58
+ Ooh, so you kind of don't know what it was like to work with him before Claude Code.
+Diego | 20:06
+ Yeah. [Laughter].
+Lewis | 20:09
+ Because now he can hide, right? He can hide a bit, not, you know, not hide, but it's a bit harder to punish him because he has Claude code. He has Claude code. What about. What about the other guy?
+Diego | 20:24
+ No, but the manager of him is worse. He only does... Do you know what is...
+Lewis | 20:34
+ No.
+Diego | 20:35
+ No, it's do you know what is I think you know p Poe no and no they name and a business center. Yes, Apples is the previous version of business Central Navision. No.
+Lewis | 20:59
+ Okay.
+Diego | 21:00
+ In my company, we have the e-Navision. 2009. You can imagine how that I will look for, I imagine I meet.
+It's like this.
+It's people that... Yeah, it's people that they were there every... I don't know his whole career now, and that's all. Yeah. And my manager of the US application only knows about Navision, but nothing about websites. Yeah...
+Lewis | 22:27
+ Crazy. Che.
+Diego | 22:29
+ They are my managers. [Laughter]...
+Lewis | 22:33
+ Wow. Crazy. How do your staff feel about them? No... How do your staff
+Diego | 22:41
+ No...
+Lewis | 22:41
+ Feel about them?
+Diego | 22:43
+ The one told you that only knows Navision? Uh... Route me by LinkedIn.
+Lewis | 22:56
+ Okay, he found you. Okay, hey, [Laughter] Diego, join me to mess up your life. [Laughter]...
+Diego | 23:05
+ [Laughter] You have to ruin your life. [Laughter]...
+Lewis | 23:15
+ Well? I don't know, the... I know the... Not the worst boss who is my worst boss. I don't know, maybe I told you about that. He's not that bad, but, nah, he's okay.
+Diego | 23:34
+ My previous managers. They weren't too bad.
+Lewis | 23:41
+ I once went to a job interview. I went to a job interview, and they said to me, not a job interview. To rebuild their building, right? Like a contract.
+Diego | 23:54
+ No.
+Lewis | 23:54
+ They said to me, "Why do you want this contract?" And I said, "I don't." And they were like, "What's...?" And I said, "My dad asked me to do this."
+Diego | 24:04
+ Yes.
+Lewis | 24:04
+ [Laughter] I don't want to be here. [Laughter] He never asks me for anything. The guy we... Okay, [Laughter] so, I finished the contract very quickly, and I think it was done, and I said, "Okay, I'll see you later. Goodbye."
+And he was like, "No. We can work more together. We can work as... Never again." Then he came and met my dad, and he was like, "Please tell your son we can build something else. Man, what is going on? This is like my worst nightmare.
+Yeah, it was actually crazy, absolutely crazy. Yeah, very bad. It was when I moved back to England. I moved back to England, and I just went to say hello to my parents and my dad said, "Son, why don't you take a contract in Oxford, not London?"
+And I was like, "No, that's not..."
+Diego | 25:19
+ No...
+Lewis | 25:20
+ Happening. He's like, "No, I know someone who wants to rebuild a hotel." And I was like, "I really don't want to do it here. I really don't want to be in London." He's like, "Do it for me."
+Diego | 25:31
+ We want to move now.
+Lewis | 25:33
+ Yeah, and, yeah, it was...
+Diego | 25:37
+ Like me now. [Laughter]
+Lewis | 25:39
+ Yeah, it was fine, it was a it was there was no problems, but it was so boring.
+Diego | 25:49
+ But Oxford is not too far from London. Now.
+Lewis | 25:53
+ Well, it's not, it wasn't inside the Oxford city center. It was in Oxford countryside, and the guy was really... They were a very old couple and very boring, and they would offer me strange things, and I just read it.
+For example, they were like, "We can give you some extra cash." Why are you giving me extra cash? Just so that you can... Maybe think about doing this thing and they'll TED to give me, like, a hundred pounds. They were really old. Really old.
+Like really English old. I feel bad doing business with them because they're just not... They're so slow, this... Then I went straight to London, and it was crazy. I think for the next contract, how different it was. They were a couple, but a young couple. One is a billionaire, she's a billionaire, but she's not a billionaire. Her father's a billionaire, he's a Russian oligarch, oligoch or whatever, and...
+Diego | 27:29
+ Yeah.
+Lewis | 27:29
+ This is many years ago. This is many years ago, and she and her husband's from New Zealand, which is crazy. Steve and they wanted a historic restoration done on a mural.
+Diego | 27:48
+ Hey.
+Lewis | 27:48
+ It was a cool project, really cool project. It was basically the whole building, but we started with the mural, this huge ancient art piece inside one of their buildings, and they own this building. It must cost £50 million or maybe £40 million or something.
+So, before I took the contract, there were other people, obviously, they were putting it out to... I got the contract and, yeah, a year to the date... Katia, the daughter of the Russian oligarch came up to me and said, "Louis, it's a year."
+It's a year since we started working together and she says, "I have something to tell you. I never wanted to work with you. I told my husband, do not, I do not want him." My husband said, "You're an idiot, you're an absolute idiot. You have to hire him, you have to use him."
+She told me the reason why she wanted to hire the other person is because he's so good-looking. I was like, "What?" I know the guy. I actually know the guy, and he is really good-looking. Really good-looking. He became one
+Diego | 29:13
+ Yes.
+Lewis | 29:13
+ Of my friends.
+Diego | 29:14
+ So. E strange. Now...
+Lewis | 29:15
+ Yeah, but she said it would have been if she were to hired him, it would have been the worst mistake she ever made. The worst mistake. She was like, "You are exceptional, absolutely exceptional." I was like, "Thank you very much, but you just told me I'm ugly." [Laughter] But what else did I do after that? I went and refurbished one of her companies. She had a small, crappy company, really bad company, and I turned it around, which was funny. That was really funny.
+Yeah. But that's about it. What do you have planned for the rest of the week?
+Diego | 29:59
+ No NE now e probably I will go to the bed. I have to rest because III will wake up f for play, for playing GD probably today. I will sleep two hours before going work. Going to work? Yeah...
+Lewis | 30:33
+ Any holiday...?
+Diego | 30:33
+ No.
+Lewis | 30:37
+ Fair enough when...
+Diego | 30:41
+ Yeah, what?
+Lewis | 30:42
+ So what are you doing this weekend? You're just going to play Grand Theft Auto or weekend?
+Diego | 30:46
+ Yeah, just the full weekend.
+Lewis | 30:46
+ [Laughter] That's all right, it looks great, it looks...
+Diego | 30:54
+ Yes...
+Lewis | 30:54
+ Absolutely amazing, but you have a PS5, right? You have a PS5, yeah, you have to replace...
+Diego | 31:00
+ Yeah.
+Lewis | 31:01
+ PS5, wow, I think this might be the best...
+Diego | 31:05
+ Probably my girlfriend will get very angry with me.
+Lewis | 31:12
+ Send me away.
+Diego | 31:12
+ But let let's see...
+Lewis | 31:14
+ Yeah. You have to send her away...
+Diego | 31:17
+ That's far away.
+Lewis | 31:17
+ Yeah. You know what would be good? Send her with her mother to a hotel. [Laughter]...
+Diego | 31:30
+ She probably will go to her bet...
+Lewis | 31:36
+ W what do I do here? Spa day. All because it's so cheap here, a spa day is about $40 for two people. A spa day.
+Diego | 31:50
+ But what is that?
+Lewis | 31:52
+ A spa day when you go to a spa. Yeah, they give you a massage.
+Diego | 31:58
+ Yes to...
+Lewis | 31:58
+ Yeah...
+Diego | 31:58
+ Relax.
+Lewis | 31:59
+ So it's about $40-20 dollars each. So whenever I want the house to myself in Huei, not here in Huei.
+Diego | 32:06
+ But there is is that so expensive for che...
+Lewis | 32:14
+ Well, $20 for a whole day is really cheap.
+Diego | 32:18
+ The whole day. Okay.
+Lewis | 32:19
+ Yeah, like four hours.
+Diego | 32:21
+ Okay. Probably it's more than a hundred. [Laughter]...
+Lewis | 32:24
+ Yeah, he yeah, here yeah, I it's in Spain...
+Diego | 32:27
+ Yeah, and...
+Lewis | 32:27
+ Yeah...
+Diego | 32:29
+ It's huge.
+Lewis | 32:30
+ But $40 dollars to get her away for the weekend, right? Maybe the Paper Hotel is the best thing in the world. Yeah, that's really good. Well, I'll let you get ready for Grant Thethoron and yeah, are you going to eat food? Do you snack while you game? No, that's crazy. I just... I don't know what I do, actually. Pizza...
+Diego | 33:01
+ No. Yeah...
+Lewis | 33:03
+ Yeah, pizza and gaming is the best.
+Diego | 33:07
+ No, I don't. I don't usually eat, while I'm, playing...
+Lewis | 33:16
+ Fair enough. What am I going to...? I have one more, two more lessons and then...
+Diego | 33:25
+ But today.
+Lewis | 33:26
+ Yeah...
+Diego | 33:27
+ Yeah. No, you still start the day.
+Lewis | 33:37
+ I'm very good at sleeping. I'm really good, and so I can do these crazy hours. They're not even crazy. It's, you know, it's not even crazy, but, the next lesson is at 02:00, and then I have a weird lesson at four, a very strange lesson. They.
+Diego | 34:02
+ Strange on Earth. Why...?
+Lewis | 34:05
+ So I shouldn't really say, but I think it's okay. I think they won't mind because they're crazy. It's two students, so I teach.
+Diego | 34:15
+ At the same time?
+Lewis | 34:17
+ No, separately, but...
+Diego | 34:19
+ Okay.
+Lewis | 34:20
+ They have they don't have a company. They have a, rescue, emergency rescue thing. And so what they do is when there's a like a landslide... Or a volcano or something, their organization helps people, right? So their lessons is about disaster relief. So, [Laughter]...
+Diego | 34:50
+ Just wa now?
+Lewis | 34:52
+ Yeah, so now I know how to do the UN you know, like the United Nations, right? The like how to react, you know, how to communicate, how to mark buildings for dead bodies.
+Diego | 35:06
+ No.
+Lewis | 35:06
+ [Laughter] And. Now. Now. They want me. The lessons have changed, so now they want i'm helping them with their, how can I say, governmental work. So their government, they work with the government, but they want more to do with the government. They want.
+And I...
+Diego | 35:38
+ Yeah.
+Lewis | 35:38
+ Said, "No. You're thinking about it wrong, right? Your government probably doesn't have that much money..."
+Diego | 35:47
+ Yeah.
+Lewis | 35:47
+ Right?
+Diego | 35:47
+ Yeah.
+Lewis | 35:48
+ So what you want to do is you want your members of parliament to work with other members of parliament in the world, for example, Japan, right? Because they already have government backing.
+But I propose to them that you get your MPS when they're in the room with their counterparts in Tokyo or where of Turkey. They refer to you, they give you a referral, or they invite you along to the talk or something to create the connection. I had this personally in England.
+For example, my member of Parliament introduced me to the prime minister of the island where I live, right? So that's how I managed to... Another reason why I went there because I was on a project with them.
+So members of Parliament, in my experience, help bridge the gap because...
+Diego | 36:52
+ Yeah.
+Lewis | 36:52
+ They talk to different people, like random. One MP might be in charge of something...
+Diego | 36:58
+ We have...
+Lewis | 36:58
+ Right?
+Diego | 36:58
+ More contacts now.
+Lewis | 37:00
+ Yeah, exactly. So I said, "You want to get on other countries' budgets, right?
+Diego | 37:06
+ Hey.
+Lewis | 37:06
+ Training programs and make friends." So, yeah, it's a bit crazy. It's...
+Diego | 37:12
+ Yeah.
+Lewis | 37:12
+ Crazy lesson. Yeah. And a lot about safety, you know, and how many dead...
+Diego | 37:19
+ Was an...
+Lewis | 37:19
+ Bodies are there?
+Diego | 37:20
+ Entertainment lesson.
+Lewis | 37:21
+ Yeah, it surely is, and they're what's really nice is they're doctors, right? They're doctors, it's not their main job. Yeah, they have a main job, and this is their side project, which is very interesting.
+Yeah. So four o'clock in the morning because they're in South America. Yeah, but it's interesting. It's very interesting.
+Diego | 37:48
+ Not bad.
+Lewis | 37:49
+ Yeah. Yeah, and they just had the Pope, right? The Pope just visited Argentina, right? So... They are super happy. Well, [Laughter] the with it like they're a national holiday international...
+Diego | 38:04
+ Yeah.
+Lewis | 38:04
+ Holiday. Yeah, anyway, I'll check the file for the akee and send it over to you, but enjoy, Grant that auto. I'm...
+Diego | 38:15
+ Okay...
+Lewis | 38:15
+ Sure you will.
+Diego | 38:16
+ I will... Tell you how it is.
+Lewis | 38:19
+ Yeah, exactly. And tell me how many crocodiles with a hat you kill? Cause I hate as a.
+Diego | 38:26
+ Yeah...
+Lewis | 38:26
+ [Laughter] Okay, I'll see you...
+Diego | 38:29
+ Okay...
+Lewis | 38:30
+ Later. Take it...
+Diego | 38:30
+ Thank you by.
+Lewis | 38:31
+ Easy. Thank you very much o.

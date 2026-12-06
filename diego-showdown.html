@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diego vs. Lewis ⚡ | Phrasal Verb & Tech Showdown Arena</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Outfit"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --card-bg: rgba(17, 25, 43, 0.88);
+      --card-border: rgba(148, 163, 184, 0.16);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 12%, rgba(249, 115, 22, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(99, 102, 241, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.10) 0%, transparent 45%),
+        #070b14;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+    }
+
+    .player-active-diego {
+      border-color: #f97316 !important;
+      box-shadow: 0 0 25px -4px rgba(249, 115, 22, 0.45);
+    }
+
+    .player-active-lewis {
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 25px -4px rgba(56, 189, 248, 0.45);
+    }
+
+    .stage-tab.active {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      color: #ffffff;
+      border-color: rgba(165, 180, 252, 0.4);
+      box-shadow: 0 8px 20px -4px rgba(99, 102, 241, 0.5);
+    }
+
+    .pv-pill {
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .pv-pill:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+    .pv-pill.deployed {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%) !important;
+      color: #fff !important;
+      border-color: #fbbf24 !important;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
+    }
+
+    @keyframes buzzerShake {
+      0%, 100% { transform: translateX(0); }
+      15%, 45%, 75% { transform: translateX(-14px) rotate(-1deg); }
+      30%, 60%, 90% { transform: translateX(14px) rotate(1deg); }
+    }
+    .shake-screen {
+      animation: buzzerShake 0.5s ease-in-out;
+    }
+
+    .flash-red {
+      box-shadow: inset 0 0 90px rgba(239, 68, 68, 0.65) !important;
+    }
+  </style>
+</head>
+<body id="app-body" class="font-sans antialiased pb-20">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY 2-PLAYER GAME SHOW HUD & SOUNDBOARD                            -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 glass-card border-b border-slate-800/90 shadow-xl">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+
+      <!-- Left: Brand + Quick Links -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-500 via-indigo-500 to-emerald-500 flex items-center justify-center text-xl shadow-lg font-display font-black">
+          ⚡
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-black text-base sm:text-lg tracking-tight text-white">
+              DIEGO vs. LEWIS: SHOWDOWN ARENA
+            </h1>
+            <span class="hidden md:inline-block px-2 py-0.5 text-[10px] font-mono font-bold uppercase rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/30">
+              LIVE INTERACTIVE LESSON
+            </span>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] text-slate-400">
+            <a href="index.html" class="hover:text-indigo-300 underline">⚡ Anki Cloud</a>
+            <span>•</span>
+            <a href="memory-phrasal-verbs.html" class="hover:text-pink-300 underline">🎮 Memory Game</a>
+            <span>•</span>
+            <a href="lesson-03-sanctuary.html" class="hover:text-emerald-300 underline">🌿 Sanctuary</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: 2-Player Scoreboard -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Player 1: Diego -->
+        <div id="p1-card" onclick="setActivePlayer(1)" class="cursor-pointer glass-card player-active-diego rounded-2xl px-3 py-1.5 border-2 border-slate-700 flex items-center gap-2.5 transition">
+          <div class="text-left">
+            <div class="flex items-center gap-1">
+              <span class="text-xs font-display font-black uppercase tracking-wider text-orange-400">🇪🇸 DIEGO</span>
+              <span id="p1-turn-dot" class="w-2 h-2 rounded-full bg-orange-400 animate-ping"></span>
+            </div>
+            <div class="text-[10px] text-slate-400 font-mono">70% Talk Target</div>
+          </div>
+          <div id="p1-score" class="font-mono font-black text-2xl text-white min-w-[2ch] text-center">0</div>
+          <div class="flex flex-col gap-0.5" onclick="event.stopPropagation()">
+            <button onclick="addScore(1, 1)" class="px-1.5 py-0.5 rounded bg-orange-500 hover:bg-orange-400 text-white font-bold text-[10px] leading-none">+1</button>
+            <button onclick="addScore(1, -1)" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-[10px] leading-none">-1</button>
+          </div>
+        </div>
+
+        <!-- Turn Switch Button -->
+        <button onclick="toggleTurn()" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-300 transition" title="Switch Active Turn">
+          🔄
+        </button>
+
+        <!-- Player 2: Lewis -->
+        <div id="p2-card" onclick="setActivePlayer(2)" class="cursor-pointer glass-card rounded-2xl px-3 py-1.5 border-2 border-slate-700 flex items-center gap-2.5 transition">
+          <div class="text-left">
+            <div class="flex items-center gap-1">
+              <span class="text-xs font-display font-black uppercase tracking-wider text-sky-400">🇬🇧 LEWIS</span>
+              <span id="p2-turn-dot" class="hidden w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+            </div>
+            <div class="text-[10px] text-amber-300/90 font-mono">⏱️ 60s Max Story!</div>
+          </div>
+          <div id="p2-score" class="font-mono font-black text-2xl text-white min-w-[2ch] text-center">0</div>
+          <div class="flex flex-col gap-0.5" onclick="event.stopPropagation()">
+            <button onclick="addScore(2, 1)" class="px-1.5 py-0.5 rounded bg-sky-500 hover:bg-sky-400 text-white font-bold text-[10px] leading-none">+1</button>
+            <button onclick="addScore(2, -1)" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-[10px] leading-none">-1</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Timer & Soundboard Buzzers -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Timer Box -->
+        <div class="glass-card rounded-2xl px-3 py-1.5 border border-slate-700/80 flex items-center gap-2">
+          <span id="timer-readout" class="font-mono font-black text-lg text-emerald-400 min-w-[4.5ch] text-center">01:00</span>
+          <button id="timer-toggle-btn" onclick="toggleMainTimer()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
+            Start
+          </button>
+          <div class="flex items-center gap-1">
+            <button onclick="setMainTimer(16)" class="px-1.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-mono font-bold text-orange-300" title="16-Second Pitch!">16s</button>
+            <button onclick="setMainTimer(30)" class="px-1.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-mono font-bold text-slate-300">30s</button>
+            <button onclick="setMainTimer(60)" class="px-1.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-mono font-bold text-sky-300" title="Lewis 60-Second Cap!">60s</button>
+            <button onclick="setMainTimer(90)" class="px-1.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-mono font-bold text-purple-300">90s</button>
+          </div>
+        </div>
+
+        <!-- Buzzer & Sound Effects -->
+        <button onclick="triggerSlipBuzzer()" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-display font-black text-xs uppercase tracking-wider shadow-lg shadow-rose-600/30 transition flex items-center gap-1" title="Press when someone says 'used to' for present, 'much people', or 'roll out it'!">
+          🚨 Slip Buzzer
+        </button>
+        <button onclick="triggerComboHorn()" class="px-2.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 font-bold text-xs transition" title="Combo Horn + Confetti!">
+          🔥
+        </button>
+      </div>
+    </div>
+
+    <!-- LIVE PHRASAL VERB COMBO TRACKER BAR -->
+    <div class="bg-slate-950/85 border-t border-slate-800/80 px-4 py-2">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-display font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1">
+            🎯 Live Phrasal Verb Combo Tracker
+          </span>
+          <span class="text-[11px] text-slate-400 hidden sm:inline">
+            (Click any verb Diego deploys in conversation for <strong class="text-amber-300">+2 Bonus Pts!</strong>)
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="combo-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+            0 / 12 Deployed
+          </span>
+          <button onclick="resetComboTracker()" class="text-[11px] text-slate-400 hover:text-white underline">Reset</button>
+        </div>
+      </div>
+      <div id="combo-pills-container" class="max-w-7xl mx-auto mt-1.5 flex flex-wrap gap-1.5">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN WORKSPACE & 5 INTERACTIVE STAGES                                 -->
+  <!-- ===================================================================== -->
+  <main class="max-w-7xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- STAGE NAVIGATION BAR -->
+    <nav class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+      <button onclick="switchStage(1)" id="stage-btn-1" class="stage-tab active glass-card rounded-2xl p-3 text-left transition border border-slate-800">
+        <div class="text-[10px] font-mono uppercase tracking-wider opacity-75">Stage 1 • 00–08m</div>
+        <div class="font-display font-extrabold text-sm mt-0.5">🔧 Bug Squash Warm-Up</div>
+      </button>
+      <button onclick="switchStage(2)" id="stage-btn-2" class="stage-tab glass-card rounded-2xl p-3 text-left transition border border-slate-800 hover:border-slate-700">
+        <div class="text-[10px] font-mono uppercase tracking-wider opacity-75">Stage 2 • 08–20m</div>
+        <div class="font-display font-extrabold text-sm mt-0.5">🧠 Particle Decoder Duel</div>
+      </button>
+      <button onclick="switchStage(3)" id="stage-btn-3" class="stage-tab glass-card rounded-2xl p-3 text-left transition border border-slate-800 hover:border-slate-700">
+        <div class="text-[10px] font-mono uppercase tracking-wider opacity-75">Stage 3 • 20–27m</div>
+        <div class="font-display font-extrabold text-sm mt-0.5">🥪 Pronoun Sandwich Blitz</div>
+      </button>
+      <button onclick="switchStage(4)" id="stage-btn-4" class="stage-tab glass-card rounded-2xl p-3 text-left transition border border-slate-800 hover:border-slate-700">
+        <div class="text-[10px] font-mono uppercase tracking-wider opacity-75">Stage 4 • 27–40m</div>
+        <div class="font-display font-extrabold text-sm mt-0.5">🎡 Tech & Gaming Wheel</div>
+      </button>
+      <button onclick="switchStage(5)" id="stage-btn-5" class="stage-tab col-span-2 sm:col-span-1 glass-card rounded-2xl p-3 text-left transition border border-slate-800 hover:border-slate-700">
+        <div class="text-[10px] font-mono uppercase tracking-wider opacity-75">Stage 5 • 40–50m</div>
+        <div class="font-display font-extrabold text-sm mt-0.5">🚨 Amsterdam Crisis Sim</div>
+      </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 1: BUG SQUASH WARM-UP (6 REAL QUOTES FROM NOV 4 & NOV 13)     -->
+    <!-- =================================================================== -->
+    <section id="stage-1" class="space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 border border-orange-500/30 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold uppercase bg-orange-500/20 text-orange-300 border border-orange-400/30">
+            STAGE 1 • LIVE TRANSCRIPT DEBUGGING
+          </span>
+          <h2 class="font-display font-black text-2xl sm:text-3xl text-white mt-2">
+            Fix the 6 Bugs from Our Last Lesson 🐛➡️✨
+          </h2>
+          <p class="text-sm text-slate-300 mt-1">
+            Read Diego's exact line out loud, pick or speak the natural native upgrade, then answer the <strong>30-Second Rapid Fire Question</strong> together!
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="bug-progress-badge" class="px-3.5 py-2 rounded-2xl font-mono font-extrabold text-sm bg-slate-900 border border-slate-700 text-orange-300">
+            0 / 6 Squashed
+          </span>
+        </div>
+      </div>
+
+      <div id="bug-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 2: PARTICLE DECODER MATRIX & LATIN-TO-NATIVE DUEL             -->
+    <!-- =================================================================== -->
+    <section id="stage-2" class="hidden space-y-6">
+      <!-- Intro Banner: Why Spanish Speakers Hate Phrasal Verbs -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 border border-indigo-500/30">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="max-w-3xl">
+            <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+              ANSWERING DIEGO'S QUESTION FROM NOV 13
+            </span>
+            <h2 class="font-display font-black text-2xl sm:text-3xl text-white mt-2">
+              "Is there an easier way to learn phrasal verbs?" 💡
+            </h2>
+            <p class="text-sm text-slate-300 mt-1 leading-relaxed">
+              In Spain, schools group phrasal verbs by the <strong>verb</strong> (<em>get up, get out, get over</em>)—which feels 100% random.
+              The secret: English has <strong class="text-indigo-300">Layer 1 (Formal Latin verbs you already know: deploy, resolve, eliminate, postpone)</strong> and
+              <strong class="text-emerald-300">Layer 2 (Particle + Visual Metaphor)</strong>. The <strong>PARTICLE</strong> carries 70% of the meaning!
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="toggleSpanishHints()" id="es-toggle-btn" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 transition">
+              🇪🇸 Show/Hide Spanish
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Particle Selector Buttons -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+          <button onclick="selectParticleBlueprint('OUT')" id="p-tab-OUT" class="p-3.5 rounded-2xl border-2 border-indigo-500 bg-indigo-500/20 text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-black text-xl text-white">1️⃣ [ OUT ]</span>
+              <span class="text-xl">📤</span>
+            </div>
+            <div class="text-xs font-bold text-indigo-200 mt-1">Expand outward OR Eliminate completely</div>
+          </button>
+
+          <button onclick="selectParticleBlueprint('UP')" id="p-tab-UP" class="p-3.5 rounded-2xl border-2 border-slate-800 bg-slate-900/70 hover:border-slate-700 text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-black text-xl text-white">2️⃣ [ UP ]</span>
+              <span class="text-xl">⬆️</span>
+            </div>
+            <div class="text-xs font-bold text-emerald-300 mt-1">Make visible / Appear OR Increase</div>
+          </button>
+
+          <button onclick="selectParticleBlueprint('OFF')" id="p-tab-OFF" class="p-3.5 rounded-2xl border-2 border-slate-800 bg-slate-900/70 hover:border-slate-700 text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-black text-xl text-white">3️⃣ [ OFF ]</span>
+              <span class="text-xl">🚀</span>
+            </div>
+            <div class="text-xs font-bold text-amber-300 mt-1">Launch / Separate / Finish checkpoint</div>
+          </button>
+
+          <button onclick="selectParticleBlueprint('DOWN')" id="p-tab-DOWN" class="p-3.5 rounded-2xl border-2 border-slate-800 bg-slate-900/70 hover:border-slate-700 text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-black text-xl text-white">4️⃣ [ DOWN ]</span>
+              <span class="text-xl">⬇️</span>
+            </div>
+            <div class="text-xs font-bold text-rose-300 mt-1">Reduce / Split into pieces / Reject</div>
+          </button>
+        </div>
+
+        <!-- Visual Cards Grid for Selected Particle -->
+        <div id="particle-cards-showcase" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- INTERACTIVE GAME: LATIN-TO-NATIVE DECODER DUEL -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 border border-emerald-500/30">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+          <div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              INTERACTIVE MINI-GAME • 8 ROUNDS
+            </span>
+            <h3 class="font-display font-black text-xl sm:text-2xl text-white mt-1">
+              ⚡ Formal Latin ➡️ Natural Tech Phrasal Verb Duel
+            </h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="duel-round-label" class="font-mono text-xs font-bold text-slate-400">Round 1 / 8</span>
+            <button onclick="nextDuelRound(-1)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold">◀ Prev</button>
+            <button onclick="nextDuelRound(1)" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">Next ▶</button>
+          </div>
+        </div>
+
+        <div id="duel-game-box" class="mt-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 3: PRONOUN SANDWICH SPEED BLITZ                               -->
+    <!-- =================================================================== -->
+    <section id="stage-3" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Left Column: The Grammar Blueprint -->
+        <div class="glass-card rounded-3xl p-5 sm:p-6 border border-amber-500/30 space-y-4">
+          <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-400/30">
+            THE #1 GRAMMAR RULE
+          </span>
+          <h2 class="font-display font-black text-2xl text-white">
+            🥪 The Pronoun Sandwich
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            When the object is a <strong>pronoun</strong> (<code class="text-amber-300 font-bold">it</code> or <code class="text-amber-300 font-bold">them</code>), it <strong>MUST go in the middle</strong> between the verb and particle!
+          </p>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
+              <div class="font-bold text-emerald-300">✅ SEPARABLE (2-Word Verbs):</div>
+              <div class="mt-1 text-slate-200">• "Roll out the fix" ➡️ <strong class="text-white">"Roll IT out"</strong></div>
+              <div class="text-slate-200">• "Iron out the bugs" ➡️ <strong class="text-white">"Iron THEM out"</strong></div>
+              <div class="text-slate-200">• "Put off the meeting" ➡️ <strong class="text-white">"Put IT off"</strong></div>
+              <div class="text-rose-400 mt-1 font-semibold">❌ NEVER say: "Roll out it" or "Iron out them"</div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-purple-500/10 border border-purple-500/30">
+              <div class="font-bold text-purple-300">⚠️ THE TRAP (3-Word Verbs & "Look into"):</div>
+              <div class="mt-1 text-slate-200">3-word phrasal verbs cannot be split! Keep the pronoun at the end:</div>
+              <div class="mt-1 text-slate-200">• "Sign off on the release" ➡️ <strong class="text-white">"Sign off on IT"</strong></div>
+              <div class="text-slate-200">• "Cut down on costs" ➡️ <strong class="text-white">"Cut down on THEM"</strong></div>
+              <div class="text-slate-200">• "Look into the bug" ➡️ <strong class="text-white">"Look into IT"</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 2 Columns: Interactive Speed Blitz Arena -->
+        <div class="lg:col-span-2 glass-card rounded-3xl p-6 border border-indigo-500/30 flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+            <div>
+              <h3 class="font-display font-black text-xl sm:text-2xl text-white">
+                ⚡ 45-Second Pronoun Sandwich Reflex Blitz
+              </h3>
+              <p class="text-xs text-slate-400">
+                Shout the pronoun version out loud & click the right button before the timer runs out!
+              </p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 font-mono text-xs">
+                Streak: <span id="blitz-streak" class="font-black text-amber-400">0 🔥</span>
+              </div>
+              <button onclick="startSandwichBlitz()" id="blitz-start-btn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-white font-display font-black text-xs uppercase tracking-wider shadow-lg">
+                ▶️ Start 45s Blitz
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Blitz Card -->
+          <div id="blitz-stage" class="my-6 text-center space-y-5">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full bg-slate-900 h-2.5 rounded-full overflow-hidden border border-slate-800">
+            <div id="blitz-progress-bar" class="bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 h-full transition-all duration-300" style="width: 100%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 4: TECH, GAMING & HUSTLE SPIN-WHEEL SHOWDOWN                  -->
+    <!-- =================================================================== -->
+    <section id="stage-4" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left 5 Cols: Interactive Canvas Spin Wheel -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-5 border border-purple-500/30 flex flex-col items-center text-center">
+          <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold uppercase bg-purple-500/20 text-purple-300 border border-purple-400/30">
+            2-PLAYER DEBATE WHEEL
+          </span>
+          <h2 class="font-display font-black text-xl sm:text-2xl text-white mt-2">
+            🎡 Spin for Your Showdown Topic!
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">
+            Inspired by your Nov 13 chats: RTX 4080 Hustles, GTA 6, Sideloading, Cloud Gaming & AI!
+          </p>
+
+          <!-- Wheel Container -->
+          <div class="relative my-4">
+            <!-- Top Pointer Triangle -->
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 text-2xl drop-shadow-lg">
+              🔻
+            </div>
+            <canvas id="topic-wheel-canvas" width="320" height="320" class="rounded-full shadow-2xl border-4 border-slate-700 cursor-pointer" onclick="spinTopicWheel()"></canvas>
+          </div>
+
+          <button onclick="spinTopicWheel()" id="spin-wheel-btn" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 text-white font-display font-black text-base uppercase tracking-wider shadow-xl transition">
+            🎡 SPIN THE SHOWDOWN WHEEL!
+          </button>
+
+          <!-- Manual Topic Selector Pills -->
+          <div class="w-full mt-4 pt-3 border-t border-slate-800/80">
+            <div class="text-[11px] font-mono text-slate-400 mb-2">Or pick any topic directly:</div>
+            <div id="wheel-topic-pills" class="flex flex-wrap justify-center gap-1.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 7 Cols: Active Debate & Phrasal Verb Mission Card -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 border border-indigo-500/30" id="debate-card-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 5: AMSTERDAM CRISIS SIMULATOR (BRANCHING ROLE-PLAY)           -->
+    <!-- =================================================================== -->
+    <section id="stage-5" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 border border-emerald-500/30">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-800">
+          <div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              LIVE INTERACTIVE ROLE-PLAY SIMULATOR
+            </span>
+            <h2 class="font-display font-black text-2xl sm:text-3xl text-white mt-1">
+              🚨 The Amsterdam Billing Outage Post-Mortem
+            </h2>
+            <p class="text-sm text-slate-300 mt-0.5">
+              Diego plays the <strong>Amsterdam Tech Lead</strong>; Lewis plays <strong>Bram (Blunt Senior Dev)</strong> & <strong>The Anxious PM</strong>. Speak your response live first, tick the phrasal verbs used, then choose your leadership move!
+            </p>
+          </div>
+
+          <!-- Live Meters: Dutch Team Trust & Customer Retention -->
+          <div class="flex items-center gap-4 bg-slate-900/90 p-3 rounded-2xl border border-slate-800">
+            <div>
+              <div class="text-[10px] font-mono uppercase text-slate-400">🌷 Polder Team Trust</div>
+              <div id="meter-trust" class="font-mono font-black text-lg text-emerald-400">85%</div>
+            </div>
+            <div class="h-8 w-px bg-slate-800"></div>
+            <div>
+              <div class="text-[10px] font-mono uppercase text-slate-400">🛡️ Customer Retention</div>
+              <div id="meter-retention" class="font-mono font-black text-lg text-sky-400">90%</div>
+            </div>
+            <button onclick="resetCrisisSim()" class="ml-2 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">
+              ↺ Restart
+            </button>
+          </div>
+        </div>
+
+        <!-- Scene Selector & Simulator Body -->
+        <div id="crisis-sim-body" class="mt-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT ENGINE: AUDIO, GAMES, WHEEL & ROLE-PLAY SIMULATOR          -->
+  <!-- ===================================================================== -->
+  <script>
+    // ---------------------------------------------------------------------
+    // 1. WEB AUDIO SYNTHESIZER (NO EXTERNAL MP3 NEEDED)
+    // ---------------------------------------------------------------------
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playChime(type = 'point') {
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        if (type === 'point') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+            gain.gain.setValueAtTime(0.14, now + idx * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.25);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.06);
+            osc.stop(now + idx * 0.06 + 0.26);
+          });
+        } else if (type === 'combo') {
+          const notes = [440, 554.37, 659.25, 880, 1108.73];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.05);
+            gain.gain.setValueAtTime(0.10, now + idx * 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.05 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.05);
+            osc.stop(now + idx * 0.05 + 0.36);
+          });
+        } else if (type === 'buzzer') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(135, now);
+          osc.frequency.linearRampToValueAtTime(95, now + 0.45);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.5);
+        } else if (type === 'tick') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(900, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        }
+      } catch (e) {}
+    }
+
+    function fireConfetti(particleCount = 55) {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount,
+          spread: 70,
+          origin: { y: 0.65 }
+        });
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // 2. 2-PLAYER SCOREBOARD, TURN TRACKER & TIMER
+    // ---------------------------------------------------------------------
+    let scores = { 1: 0, 2: 0 };
+    let activePlayer = 1;
+
+    function setActivePlayer(p) {
+      activePlayer = p;
+      const p1Card = document.getElementById('p1-card');
+      const p2Card = document.getElementById('p2-card');
+      const p1Dot = document.getElementById('p1-turn-dot');
+      const p2Dot = document.getElementById('p2-turn-dot');
+
+      if (p === 1) {
+        p1Card.classList.add('player-active-diego');
+        p2Card.classList.remove('player-active-lewis');
+        p1Dot.classList.remove('hidden');
+        p2Dot.classList.add('hidden');
+      } else {
+        p2Card.classList.add('player-active-lewis');
+        p1Card.classList.remove('player-active-diego');
+        p2Dot.classList.remove('hidden');
+        p1Dot.classList.add('hidden');
+      }
+      playChime('tick');
+    }
+
+    function toggleTurn() {
+      setActivePlayer(activePlayer === 1 ? 2 : 1);
+    }
+
+    function addScore(player, delta) {
+      scores[player] = Math.max(0, scores[player] + delta);
+      document.getElementById(`p${player}-score`).textContent = scores[player];
+      if (delta > 0) {
+        playChime('point');
+        if (delta >= 2) fireConfetti(40);
+      }
+    }
+
+    function triggerSlipBuzzer() {
+      playChime('buzzer');
+      const body = document.getElementById('app-body');
+      body.classList.remove('shake-screen', 'flash-red');
+      void body.offsetWidth;
+      body.classList.add('shake-screen', 'flash-red');
+      setTimeout(() => body.classList.remove('flash-red'), 650);
+    }
+
+    function triggerComboHorn() {
+      playChime('combo');
+      fireConfetti(80);
+    }
+
+    // Countdown Timer
+    let timerSeconds = 60;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById('timer-readout');
+      el.textContent = formatTime(timerSeconds);
+      if (timerSeconds <= 5 && timerSeconds > 0) {
+        el.className = 'font-mono font-black text-lg text-rose-400 animate-pulse min-w-[4.5ch] text-center';
+      } else if (timerSeconds === 0) {
+        el.className = 'font-mono font-black text-lg text-rose-500 min-w-[4.5ch] text-center';
+      } else {
+        el.className = 'font-mono font-black text-lg text-emerald-400 min-w-[4.5ch] text-center';
+      }
+    }
+
+    function setMainTimer(sec) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = sec;
+      document.getElementById('timer-toggle-btn').textContent = 'Start';
+      updateTimerDisplay();
+      playChime('tick');
+    }
+
+    function toggleMainTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Resume';
+      } else {
+        if (timerSeconds <= 0) timerSeconds = 60;
+        btn.textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          updateTimerDisplay();
+          if (timerSeconds <= 5 && timerSeconds > 0) playChime('tick');
+          if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Start';
+            triggerSlipBuzzer();
+          }
+        }, 1000);
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // 3. LIVE PHRASAL VERB COMBO TRACKER (12 TARGET VERBS)
+    // ---------------------------------------------------------------------
+    const CORE_COMBO_VERBS = [
+      { w: "roll out", p: "OUT", es: "desplegar gradualmente" },
+      { w: "iron out", p: "OUT", es: "pulir / corregir errores" },
+      { w: "rule out", p: "OUT", es: "descartar" },
+      { w: "phase out", p: "OUT", es: "retirar poco a poco" },
+      { w: "flag up", p: "UP", es: "alertar / señalar un riesgo" },
+      { w: "bring up", p: "UP", es: "sacar un tema" },
+      { w: "spin up", p: "UP", es: "levantar un servidor rápido" },
+      { w: "scale up", p: "UP", es: "ampliar capacidad" },
+      { w: "kick off", p: "OFF", es: "arrancar / iniciar" },
+      { w: "sign off on", p: "OFF", es: "dar el visto bueno / aprobar" },
+      { w: "put off", p: "OFF", es: "posponer / aplazar" },
+      { w: "break down", p: "DOWN", es: "dividir en tareas pequeñas" },
+      { w: "narrow down", p: "DOWN", es: "reducir posibilidades" }
+    ];
+    let deployedVerbs = new Set();
+
+    function renderComboPills() {
+      const container = document.getElementById('combo-pills-container');
+      container.innerHTML = CORE_COMBO_VERBS.map((item, idx) => {
+        const isDeployed = deployedVerbs.has(item.w);
+        return `
+          <button onclick="toggleComboVerb('${item.w}')"
+            title="${item.es}"
+            class="pv-pill px-2.5 py-1 rounded-full text-xs font-mono font-bold border ${
+              isDeployed
+                ? 'deployed'
+                : 'bg-slate-900/90 text-slate-300 border-slate-700 hover:border-amber-400/60'
+            }">
+            ${isDeployed ? '🔥 ' : '⬜ '}${item.w}
+          </button>
+        `;
+      }).join('');
+      document.getElementById('combo-count-badge').textContent = `${deployedVerbs.size} / ${CORE_COMBO_VERBS.length} Deployed`;
+    }
+
+    function toggleComboVerb(verb) {
+      if (deployedVerbs.has(verb)) {
+        deployedVerbs.delete(verb);
+      } else {
+        deployedVerbs.add(verb);
+        addScore(1, 2);
+        playChime('combo');
+        fireConfetti(45);
+      }
+      renderComboPills();
+    }
+
+    function resetComboTracker() {
+      deployedVerbs.clear();
+      renderComboPills();
+    }
+
+    // ---------------------------------------------------------------------
+    // 4. STAGE NAVIGATION
+    // ---------------------------------------------------------------------
+    function switchStage(stageNum) {
+      for (let i = 1; i <= 5; i++) {
+        const sec = document.getElementById(`stage-${i}`);
+        const btn = document.getElementById(`stage-btn-${i}`);
+        if (i === stageNum) {
+          sec.classList.remove('hidden');
+          btn.classList.add('active');
+        } else {
+          sec.classList.add('hidden');
+          btn.classList.remove('active');
+        }
+      }
+      if (stageNum === 4) drawWheel();
+      playChime('tick');
+    }
+
+    // ---------------------------------------------------------------------
+    // 5. STAGE 1: BUG SQUASH WARM-UP (FROM NOV 4 & NOV 13 TRANSCRIPTS)
+    // ---------------------------------------------------------------------
+    const TRANSCRIPT_BUGS = [
+      {
+        id: 1,
+        quote: '"In Amsterdam, we used to split the will..."',
+        context: 'Nov 13 • Talking about paying at Dutch restaurants (Tikkie)',
+        img: 'images/cards/diego_polish_usually_bill.jpg',
+        options: [
+          'In Amsterdam, we usually split the bill.',
+          'In Amsterdam, we use to split the account.',
+          'In Amsterdam, we usually divide the receipt.'
+        ],
+        correctIdx: 0,
+        rule: '💡 "Usually" = present habit. "Used to" = past only (something you don\'t do anymore)! And at a restaurant/bar, it\'s "the bill".',
+        chatPrompt: '🗣️ 20s Rapid Chat: In Spain vs. Amsterdam, when do friends split the bill 50/50 and when does one person invite everyone?'
+      },
+      {
+        id: 2,
+        quote: '"I arrived an hour later... to a meeting of half hours."',
+        context: 'Nov 13 • Explaining arriving late to a 30-minute standup',
+        img: 'images/cards/diego_polish_half_hour_late.jpg',
+        options: [
+          'I arrived half hours late to a half-hours meeting.',
+          'I was half an hour late to a half-hour meeting.',
+          'I was thirty minutes later to a half hour meeting.'
+        ],
+        correctIdx: 1,
+        rule: '💡 Never pluralize a hyphenated time adjective before a noun ("a half-hour meeting", "a two-week sprint"). Use "late" (not "later").',
+        chatPrompt: '🗣️ 20s Rapid Chat: What\'s the best excuse you\'ve ever heard a developer give for being half an hour late to standup?'
+      },
+      {
+        id: 3,
+        quote: '"There is a way to know them in an easier way?"',
+        context: 'Nov 13 (08:20) • Diego asking how to master phrasal verbs',
+        img: 'images/cards/diego_polish_is_there_easier.jpg',
+        options: [
+          'There is an easier way for knowing them?',
+          'Is there an easier way to understand / retain them?',
+          'How there is a way easier to learn them?'
+        ],
+        correctIdx: 1,
+        rule: '💡 Invert "There is" ➡️ "Is there...?" for questions, and swap the second "way" for a sharp verb like "understand" or "retain".',
+        chatPrompt: '🗣️ 20s Rapid Chat: Did you try sideloading Anki or testing the Web Anki Cloud on your phone this week?'
+      },
+      {
+        id: 4,
+        quote: '"And I know much people with the C1 or so that says the same."',
+        context: 'Nov 13 (08:46) • Talking about advanced Spanish speakers struggling with phrasal verbs',
+        img: 'images/cards/diego_polish_many_people_c1.jpg',
+        options: [
+          'I know much people at C1 level who say the same.',
+          'I know many / a lot of people at C1 level who say the same.',
+          'I know a lot of peoples with the C1 that says the same.'
+        ],
+        correctIdx: 1,
+        rule: '💡 "People" is countable plural ➡️ "many people" or "a lot of people" + plural verb "who say" (never "much people").',
+        chatPrompt: '🗣️ 20s Rapid Chat: Why do so many people pass C1 exams in Spain without ever learning spoken phrasal verbs?'
+      },
+      {
+        id: 5,
+        quote: '"And how much time do you think people will leak the new GTA?"',
+        context: 'Nov 13 (24:08) • Discussing Grand Theft Auto 6 & FitGirl Repacks',
+        img: 'images/cards/diego_polish_how_long_take.jpg',
+        options: [
+          'How much time do you think they will tardy to leak it?',
+          'How long do you think it\'ll take before people leak it?',
+          'How many time until people leak the new GTA?'
+        ],
+        correctIdx: 1,
+        rule: '💡 Spanish "¿Cuánto tiempo...?" translates naturally to "How long will it take...?" in spoken English.',
+        chatPrompt: '🗣️ 20s Rapid Chat: How long do you think it\'ll take hackers to crack GTA 6 once it finally comes out on PC?'
+      },
+      {
+        id: 6,
+        quote: '"Let\'s solve this problem altogether on Monday morning."',
+        context: 'Nov 4 & 13 • Polder Model consensus with the Dutch team',
+        img: 'images/cards/diego_polish_all_together.jpg',
+        options: [
+          'Let\'s solve this problem all together on Monday morning.',
+          'Let\'s solve this problem altogether as a team.',
+          'Let\'s resolve this all-together on Monday.'
+        ],
+        correctIdx: 0,
+        rule: '💡 "All together" (2 words) = everyone in a group together. "Altogether" (1 word) = completely / in total ("We stopped using it altogether").',
+        chatPrompt: '🗣️ 20s Rapid Chat: Do you prefer solving architecture problems all together in a call, or designing solo first?'
+      }
+    ];
+
+    let squashedBugs = new Set();
+
+    function renderBugCards() {
+      const grid = document.getElementById('bug-cards-grid');
+      grid.innerHTML = TRANSCRIPT_BUGS.map(bug => {
+        const isSolved = squashedBugs.has(bug.id);
+        return `
+          <div class="glass-card rounded-3xl p-5 border ${isSolved ? 'border-emerald-500/60 bg-emerald-950/15' : 'border-slate-800'} flex flex-col justify-between gap-4 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono font-bold text-slate-400">${bug.context}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isSolved ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                  ${isSolved ? '✅ Squashed!' : '🐛 Bug #' + bug.id}
+                </span>
+              </div>
+
+              <!-- Visual Card Thumbnail + Quote -->
+              <div class="mt-3 flex items-center gap-3.5">
+                <img src="${bug.img}" alt="Card illustration" onerror="this.style.display='none'" class="w-16 h-16 rounded-2xl object-cover border border-slate-700 shrink-0" />
+                <div class="p-3 rounded-2xl bg-rose-950/40 border border-rose-500/30 text-rose-200 font-mono text-xs sm:text-sm font-semibold">
+                  ❌ ${bug.quote}
+                </div>
+              </div>
+
+              <!-- Options -->
+              <div class="mt-3.5 space-y-2">
+                ${bug.options.map((opt, idx) => {
+                  let btnStyle = 'bg-slate-900/90 hover:bg-slate-800 border-slate-700 text-slate-200';
+                  if (isSolved && idx === bug.correctIdx) {
+                    btnStyle = 'bg-emerald-600/30 border-emerald-400 text-emerald-200 font-bold';
+                  }
+                  return `
+                    <button onclick="attemptBugSquash(${bug.id}, ${idx})"
+                      class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between ${btnStyle}">
+                      <span>${String.fromCharCode(65 + idx)}. ${opt}</span>
+                      ${isSolved && idx === bug.correctIdx ? '<span>✨</span>' : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Explanation & Micro-Chat Prompt (Revealed on solve) -->
+            <div class="${isSolved ? 'block' : 'hidden'} pt-3 border-t border-slate-800/80 space-y-2 text-xs">
+              <div class="text-emerald-300 font-medium">${bug.rule}</div>
+              <div class="p-2.5 rounded-xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-200 font-semibold">
+                ${bug.chatPrompt}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('bug-progress-badge').textContent = `${squashedBugs.size} / ${TRANSCRIPT_BUGS.length} Squashed`;
+    }
+
+    function attemptBugSquash(bugId, chosenIdx) {
+      const bug = TRANSCRIPT_BUGS.find(b => b.id === bugId);
+      if (!bug) return;
+      if (chosenIdx === bug.correctIdx) {
+        if (!squashedBugs.has(bugId)) {
+          squashedBugs.add(bugId);
+          addScore(1, 1);
+          if (squashedBugs.size === TRANSCRIPT_BUGS.length) fireConfetti(70);
+        }
+        renderBugCards();
+      } else {
+        triggerSlipBuzzer();
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // 6. STAGE 2: PARTICLE DECODER MATRIX & LATIN-TO-NATIVE DUEL
+    // ---------------------------------------------------------------------
+    let showSpanish = true;
+    let currentParticle = 'OUT';
+
+    const PARTICLE_SHOWCASE_DATA = {
+      OUT: [
+        {
+          w: "Roll out",
+          latin: "Deploy gradually",
+          es: "Desplegar / lanzar gradualmente",
+          pronoun: "roll it out",
+          metaphor: "Imagine unrolling a roll of carpet across a room step by step.",
+          ex: "We'll roll out the new billing service to 10% of users first.",
+          img: "images/cards/diego_pv_roll_out.jpg"
+        },
+        {
+          w: "Iron out",
+          latin: "Resolve minor bugs / details",
+          es: "Limar asperezas / pulir fallos",
+          pronoun: "iron them out",
+          metaphor: "Imagine running a hot iron over a wrinkled shirt until smooth.",
+          ex: "Let's iron out the alerting glitches before Friday's release.",
+          img: "images/cards/diego_pv_iron_out.jpg"
+        },
+        {
+          w: "Rule out",
+          latin: "Eliminate a possibility",
+          es: "Descartar una causa",
+          pronoun: "rule it out",
+          metaphor: "Imagine drawing a line with a ruler to cross a suspect off a list.",
+          ex: "We checked the logs and ruled out a database bottleneck.",
+          img: "images/cards/diego_pv_rule_out.jpg"
+        }
+      ],
+      UP: [
+        {
+          w: "Flag up",
+          latin: "Indicate / highlight a risk",
+          es: "Señalar / alertar de un riesgo",
+          pronoun: "flag it up",
+          metaphor: "Imagine raising a bright red flag in the air so the whole team sees it.",
+          ex: "I want to flag up a big security risk before we merge this PR.",
+          img: "images/cards/diego_pv_flag_up.jpg"
+        },
+        {
+          w: "Spin up",
+          latin: "Initialize / launch quickly",
+          es: "Levantar / iniciar un servidor rápido",
+          pronoun: "spin it up",
+          metaphor: "Imagine a hard drive or turbine spinning to life at high speed.",
+          ex: "Can you spin up a clean Docker container for QA testing?",
+          img: "images/cards/diego_pv_spin_up.jpg"
+        },
+        {
+          w: "Bring up",
+          latin: "Introduce a topic in a meeting",
+          es: "Sacar un tema en una reunión",
+          pronoun: "bring it up",
+          metaphor: "Imagine lifting a topic up onto the meeting table for everyone to see.",
+          ex: "Sanne brought up a great point during Monday's standup.",
+          img: "images/cards/diego_pv_bring_up.jpg"
+        }
+      ],
+      OFF: [
+        {
+          w: "Kick off",
+          latin: "Commence / initiate",
+          es: "Arrancar / dar comienzo a",
+          pronoun: "kick it off",
+          metaphor: "Like kicking the football at the center circle to start a match.",
+          ex: "Let's kick off the post-mortem by looking at the timeline.",
+          img: "images/cards/diego_pv_kick_off.jpg"
+        },
+        {
+          w: "Sign off on",
+          latin: "Officially approve / authorize",
+          es: "Dar el visto bueno / aprobar oficialmente",
+          pronoun: "sign off on it (3 words!)",
+          metaphor: "Sign the document and send it off your desk to production.",
+          ex: "Nobody should sign off on a Saturday patch without QA tests.",
+          img: "images/cards/diego_pv_sign_off_on.jpg"
+        },
+        {
+          w: "Put off",
+          latin: "Postpone / delay",
+          es: "Posponer / aplazar",
+          pronoun: "put it off",
+          metaphor: "Push a task off your desk to a later day on the calendar.",
+          ex: "Let's put off the legacy migration until Monday morning.",
+          img: "images/cards/diego_pv_put_off.jpg"
+        }
+      ],
+      DOWN: [
+        {
+          w: "Break down",
+          latin: "Deconstruct / divide into smaller tasks",
+          es: "Desglosar / dividir en partes",
+          pronoun: "break it down",
+          metaphor: "Smash a giant boulder down into small, easy-to-carry bricks.",
+          ex: "Let's break down this massive epic into small sprint tickets.",
+          img: "images/cards/diego_pv_break_down.jpg"
+        },
+        {
+          w: "Narrow down",
+          latin: "Reduce possibilities",
+          es: "Reducir / acotar opciones",
+          pronoun: "narrow it down",
+          metaphor: "Funnel 10 possible bug suspects down a narrow neck to just 1.",
+          ex: "We narrowed down the outage to a missing dead-letter queue retry.",
+          img: "images/cards/diego_pv_narrow_down.jpg"
+        },
+        {
+          w: "Turn down",
+          latin: "Reject / decline an offer",
+          es: "Rechazar una oferta o propuesta",
+          pronoun: "turn it down",
+          metaphor: "Rotate your thumb down (thumbs-down) or turn a volume knob down.",
+          ex: "He turned down the job offer because they required weekend overtime.",
+          img: "images/cards/diego_pv_turn_down.jpg"
+        }
+      ]
+    };
+
+    function selectParticleBlueprint(p) {
+      currentParticle = p;
+      ['OUT', 'UP', 'OFF', 'DOWN'].forEach(part => {
+        const btn = document.getElementById(`p-tab-${part}`);
+        if (part === p) {
+          btn.className = 'p-3.5 rounded-2xl border-2 border-indigo-400 bg-indigo-500/20 text-left transition shadow-lg';
+        } else {
+          btn.className = 'p-3.5 rounded-2xl border-2 border-slate-800 bg-slate-900/70 hover:border-slate-700 text-left transition';
+        }
+      });
+      renderParticleShowcase();
+      playChime('tick');
+    }
+
+    function toggleSpanishHints() {
+      showSpanish = !showSpanish;
+      renderParticleShowcase();
+    }
+
+    function renderParticleShowcase() {
+      const container = document.getElementById('particle-cards-showcase');
+      const items = PARTICLE_SHOWCASE_DATA[currentParticle] || [];
+      container.innerHTML = items.map(item => `
+        <div class="glass-card rounded-2xl p-4 border border-slate-700/80 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-3">
+              <img src="${item.img}" alt="${item.w}" onerror="this.style.display='none'" class="w-16 h-16 rounded-2xl object-cover border border-slate-600 shrink-0" />
+              <div>
+                <div class="font-display font-black text-xl text-white">${item.w}</div>
+                <div class="text-xs font-bold text-indigo-300">Formal Latin: "${item.latin}"</div>
+                ${showSpanish ? `<div class="text-xs text-amber-300 font-medium mt-0.5">🇪🇸 ${item.es}</div>` : ''}
+              </div>
+            </div>
+            <div class="mt-3 p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-300">
+              🎨 <strong>Visual Metaphor:</strong> ${item.metaphor}
+            </div>
+            <div class="mt-2 text-xs italic text-slate-200">
+              💬 "${item.ex}"
+            </div>
+          </div>
+          <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+            <span class="font-mono font-bold text-emerald-300">🥪 Pronoun: "${item.pronoun}"</span>
+            <button onclick="toggleComboVerb('${item.w.toLowerCase()}')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold">
+              +2 Deploy 🔥
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Latin-to-Native Decoder Duel (8 rounds)
+    const DUEL_ROUNDS = [
+      {
+        formalSentence: 'Let\'s [ POSTPONE ] the database migration until Monday morning.',
+        formalVerb: 'POSTPONE (posponer)',
+        metaphorHint: 'Push the task off your desk to next week.',
+        particle: 'OFF',
+        options: ['put off', 'roll out', 'rule out', 'spin up'],
+        correct: 'put off',
+        pronounChallenge: 'Say it with IT: "Let\'s put IT off until Monday!"'
+      },
+      {
+        formalSentence: 'We checked the server logs and [ ELIMINATED ] a network bottleneck.',
+        formalVerb: 'ELIMINATE (descartar)',
+        metaphorHint: 'Draw a line with a ruler to cross a suspect off the list.',
+        particle: 'OUT',
+        options: ['ironed out', 'ruled out', 'turned down', 'flagged up'],
+        correct: 'ruled out',
+        pronounChallenge: 'Say it with IT: "We ruled IT out!"'
+      },
+      {
+        formalSentence: 'Can you [ LAUNCH / INITIALIZE ] a test container so QA can reproduce the bug?',
+        formalVerb: 'INITIALIZE (levantar rápido)',
+        metaphorHint: 'Make a server disk or engine spin up to life.',
+        particle: 'UP',
+        options: ['spin up', 'kick off', 'phase out', 'break down'],
+        correct: 'spin up',
+        pronounChallenge: 'Say it with IT: "Can you spin IT up?"'
+      },
+      {
+        formalSentence: 'Let\'s [ DECONSTRUCT / SPLIT ] this huge architecture epic into smaller tickets.',
+        formalVerb: 'DECONSTRUCT (desglosar)',
+        metaphorHint: 'Smash a large block down into small pieces.',
+        particle: 'DOWN',
+        options: ['narrow down', 'break down', 'cut off', 'roll out'],
+        correct: 'break down',
+        pronounChallenge: 'Say it with IT: "Let\'s break IT down into small tickets!"'
+      },
+      {
+        formalSentence: 'We [ REDUCED ] the 10 possible outage causes to the billing retry queue.',
+        formalVerb: 'REDUCE OPTIONS (acotar)',
+        metaphorHint: 'Funnel 10 possibilities down a narrow funnel to 1.',
+        particle: 'DOWN',
+        options: ['narrowed down', 'turned down', 'ruled out', 'backed up'],
+        correct: 'narrowed down',
+        pronounChallenge: 'Say it with IT: "We narrowed IT down to the retry queue!"'
+      },
+      {
+        formalSentence: 'Don\'t merge to production until the Tech Lead [ OFFICIALLY APPROVES ] the release.',
+        formalVerb: 'APPROVE (dar el visto bueno)',
+        metaphorHint: 'Sign the release sheet and send it off your desk.',
+        particle: 'OFF',
+        options: ['signs off on', 'kicks off', 'flags up', 'irons out'],
+        correct: 'signs off on',
+        pronounChallenge: '⚠️ 3-Word Trap! Say it with IT: "Wait until he signs off on IT!"'
+      },
+      {
+        formalSentence: 'Before we deploy to 100% of customers, let\'s [ RESOLVE ] these two small alerting bugs.',
+        formalVerb: 'RESOLVE MINOR BUGS (pulir detalles)',
+        metaphorHint: 'Run a hot iron over a wrinkled shirt until flat.',
+        particle: 'OUT',
+        options: ['iron out', 'roll out', 'phase out', 'bring up'],
+        correct: 'iron out',
+        pronounChallenge: 'Say it with THEM: "Let\'s iron THEM out first!"'
+      },
+      {
+        formalSentence: 'I need to [ HIGHLIGHT / WARN ABOUT ] a customer churn risk before the board call.',
+        formalVerb: 'HIGHLIGHT A RISK (alertar)',
+        metaphorHint: 'Wave a bright red flag up in the air so everyone sees it.',
+        particle: 'UP',
+        options: ['flag up', 'spin up', 'put off', 'turn down'],
+        correct: 'flag up',
+        pronounChallenge: 'Say it with IT: "Let\'s flag IT up early!"'
+      }
+    ];
+
+    let duelIdx = 0;
+    let duelSolved = false;
+
+    function renderDuelRound() {
+      const round = DUEL_ROUNDS[duelIdx];
+      document.getElementById('duel-round-label').textContent = `Round ${duelIdx + 1} / ${DUEL_ROUNDS.length}`;
+      const box = document.getElementById('duel-game-box');
+      box.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300">
+                Formal Verb: ${round.formalVerb}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300">
+                Particle Blueprint: [ ${round.particle} ]
+              </span>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-900/95 border border-slate-700 font-display font-bold text-lg sm:text-xl text-white">
+              "${round.formalSentence}"
+            </div>
+            <div class="text-xs text-slate-400">
+              🎨 <strong>Visual Clue:</strong> ${round.metaphorHint}
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-2.5">
+            <div class="grid grid-cols-2 gap-2.5">
+              ${round.options.map(opt => {
+                let cls = 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-white';
+                if (duelSolved && opt === round.correct) {
+                  cls = 'bg-emerald-600 border-emerald-400 text-white shadow-lg shadow-emerald-600/30';
+                }
+                return `
+                  <button onclick="checkDuelAnswer('${opt}')" class="p-3.5 rounded-2xl border font-display font-extrabold text-sm sm:text-base transition ${cls}">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${duelSolved ? `
+              <div class="p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-bold flex items-center justify-between">
+                <span>🥪 ${round.pronounChallenge}</span>
+                <button onclick="nextDuelRound(1)" class="px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black text-xs">Next ▶</button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function checkDuelAnswer(choice) {
+      const round = DUEL_ROUNDS[duelIdx];
+      if (choice === round.correct) {
+        if (!duelSolved) {
+          duelSolved = true;
+          addScore(activePlayer, 1);
+        }
+        renderDuelRound();
+      } else {
+        triggerSlipBuzzer();
+      }
+    }
+
+    function nextDuelRound(delta) {
+      duelIdx = (duelIdx + delta + DUEL_ROUNDS.length) % DUEL_ROUNDS.length;
+      duelSolved = false;
+      renderDuelRound();
+    }
+
+    // ---------------------------------------------------------------------
+    // 7. STAGE 3: PRONOUN SANDWICH SPEED BLITZ
+    // ---------------------------------------------------------------------
+    const SANDWICH_ITEMS = [
+      { prompt: "Roll out the update", correct: "Roll it out", wrong: "Roll out it", rule: "2-word separable: IT goes in the middle!" },
+      { prompt: "Iron out the bugs", correct: "Iron them out", wrong: "Iron out them", rule: "2-word separable: THEM goes in the middle!" },
+      { prompt: "Sign off on the release", correct: "Sign off on it", wrong: "Sign it off on", rule: "⚠️ 3-word phrasal verb: keep IT at the end!" },
+      { prompt: "Put off the meeting", correct: "Put it off", wrong: "Put off it", rule: "2-word separable: IT goes in the middle!" },
+      { prompt: "Spin up the containers", correct: "Spin them up", wrong: "Spin up them", rule: "2-word separable: THEM goes in the middle!" },
+      { prompt: "Rule out a database crash", correct: "Rule it out", wrong: "Rule out it", rule: "2-word separable: IT goes in the middle!" },
+      { prompt: "Cut down on cloud costs", correct: "Cut down on them", wrong: "Cut them down on", rule: "⚠️ 3-word phrasal verb: keep THEM at the end!" },
+      { prompt: "Break down the epic", correct: "Break it down", wrong: "Break down it", rule: "2-word separable: IT goes in the middle!" },
+      { prompt: "Look into the memory leak", correct: "Look into it", wrong: "Look it into", rule: "⚠️ 'Look into' is inseparable: keep IT at the end!" },
+      { prompt: "Flag up the billing risks", correct: "Flag them up", wrong: "Flag up them", rule: "2-word separable: THEM goes in the middle!" },
+      { prompt: "Narrow down the root causes", correct: "Narrow them down", wrong: "Narrow down them", rule: "2-word separable: THEM goes in the middle!" },
+      { prompt: "Turn down the job offer", correct: "Turn it down", wrong: "Turn down it", rule: "2-word separable: IT goes in the middle!" }
+    ];
+
+    let blitzIdx = 0;
+    let blitzStreak = 0;
+    let blitzTimeLeft = 45;
+    let blitzTimer = null;
+    let blitzSwapped = false;
+
+    function renderBlitzCard() {
+      const item = SANDWICH_ITEMS[blitzIdx % SANDWICH_ITEMS.length];
+      blitzSwapped = Math.random() > 0.5;
+      const leftOpt = blitzSwapped ? item.wrong : item.correct;
+      const rightOpt = blitzSwapped ? item.correct : item.wrong;
+
+      document.getElementById('blitz-streak').textContent = `${blitzStreak} 🔥`;
+      document.getElementById('blitz-stage').innerHTML = `
+        <div class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+          Card ${(blitzIdx % SANDWICH_ITEMS.length) + 1} of ${SANDWICH_ITEMS.length} • Time Left: ${blitzTimeLeft}s
+        </div>
+        <div class="font-display font-black text-2xl sm:text-4xl text-white">
+          "${item.prompt}"
+        </div>
+        <p class="text-xs text-slate-400">Replace the noun with <strong class="text-amber-300">IT</strong> or <strong class="text-amber-300">THEM</strong>:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto pt-2">
+          <button onclick="answerBlitz('${leftOpt.replace(/'/g, "\\'")}')" class="p-4 rounded-2xl bg-slate-900 hover:bg-indigo-600/40 border-2 border-slate-700 hover:border-indigo-400 font-display font-black text-lg text-white transition">
+            🗣️ "${leftOpt}!"
+          </button>
+          <button onclick="answerBlitz('${rightOpt.replace(/'/g, "\\'")}')" class="p-4 rounded-2xl bg-slate-900 hover:bg-indigo-600/40 border-2 border-slate-700 hover:border-indigo-400 font-display font-black text-lg text-white transition">
+            🗣️ "${rightOpt}!"
+          </button>
+        </div>
+        <div id="blitz-feedback" class="text-xs font-mono text-slate-400 min-h-[1.5rem]"></div>
+      `;
+    }
+
+    function answerBlitz(chosen) {
+      const item = SANDWICH_ITEMS[blitzIdx % SANDWICH_ITEMS.length];
+      const fb = document.getElementById('blitz-feedback');
+      if (chosen === item.correct) {
+        blitzStreak++;
+        addScore(1, 1);
+        fb.innerHTML = `<span class="text-emerald-400 font-bold">✅ Correct! ${item.rule}</span>`;
+        setTimeout(() => {
+          blitzIdx++;
+          renderBlitzCard();
+        }, 420);
+      } else {
+        blitzStreak = 0;
+        document.getElementById('blitz-streak').textContent = `0 🔥`;
+        triggerSlipBuzzer();
+        fb.innerHTML = `<span class="text-rose-400 font-bold">🚨 Trap! ${item.rule}</span>`;
+      }
+    }
+
+    function startSandwichBlitz() {
+      clearInterval(blitzTimer);
+      blitzTimeLeft = 45;
+      blitzStreak = 0;
+      blitzIdx = 0;
+      renderBlitzCard();
+      const bar = document.getElementById('blitz-progress-bar');
+      bar.style.width = '100%';
+
+      blitzTimer = setInterval(() => {
+        blitzTimeLeft--;
+        bar.style.width = `${(blitzTimeLeft / 45) * 100}%`;
+        if (blitzTimeLeft <= 0) {
+          clearInterval(blitzTimer);
+          playChime('combo');
+          fireConfetti(75);
+          document.getElementById('blitz-stage').innerHTML = `
+            <div class="p-6 rounded-3xl bg-emerald-500/15 border border-emerald-400/40 space-y-3">
+              <div class="text-3xl">🏆</div>
+              <div class="font-display font-black text-2xl text-white">Blitz Complete!</div>
+              <div class="text-sm text-slate-300">Amazing reflex training—now use "roll it out" and "iron them out" naturally in Stage 4 & 5!</div>
+              <button onclick="startSandwichBlitz()" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs">Play Again ↺</button>
+            </div>
+          `;
+        }
+      }, 1000);
+    }
+
+    // ---------------------------------------------------------------------
+    // 8. STAGE 4: TECH, GAMING & HUSTLE SPIN-WHEEL SHOWDOWN
+    // ---------------------------------------------------------------------
+    const WHEEL_TOPICS = [
+      {
+        short: "📦 RTX 4080 Hustle",
+        color: "#f97316",
+        title: "The Amazon RTX 4080 Swap Hustle 📦💻",
+        context: "In our Nov 13 chat, we talked about someone returning a GPU box to Amazon with an older 1070 inside and getting a free RTX 4080!",
+        question: "Where do you draw the line between a clever 'Robin Hood' move against a trillion-dollar megacorp vs. bad karma? And how could Amazon's warehouse tech iron out this loophole?",
+        sideA: "🏴‍☠️ Side A: Fair game! Megacorps price-gouge gamers anyway.",
+        sideB: "⚖️ Side B: Dangerous move—eventually the next buyer gets burned!",
+        targetVerbs: ["iron out", "flag up", "get away with"],
+        pitchChallenge: "⏱️ 16-Second Challenge: Explain to an Amazon warehouse manager how to rule out fake returns in 16 seconds!"
+      },
+      {
+        short: "🎮 GTA 6: Day 1 vs PC",
+        color: "#6366f1",
+        title: "GTA 6 Launch Dilemma: Console Day 1 vs. Waiting for PC 🏎️🌴",
+        context: "Rockstar rolls out GTA on PS5/Xbox first and makes PC gamers wait a full year (while hackers try to leak or crack it in 24 hours).",
+        question: "Would you rather buy a console on Day 1 to avoid spoilers, or put it off for a year until they iron out the bugs and release the 4K PC version for your RTX 4080?",
+        sideA: "🕹️ Side A: Play Day 1 on PS5—you can't avoid spoilers for a year!",
+        sideB: "🖥️ Side B: Put it off for PC! Let console players beta-test the bugs.",
+        targetVerbs: ["put off", "iron out", "roll out"],
+        pitchChallenge: "⏱️ 30-Second Debate: Convince Lewis why FIFA + GTA are the only two games a man truly needs (or why he should try GTA online)!"
+      },
+      {
+        short: "☁️ Cloud vs. Local PC",
+        color: "#10b981",
+        title: "Cloud Subscriptions vs. Owning Your Hardware & Saves ☁️🔒",
+        context: "Lewis lost his 90-hour Persona save file when Xbox Game Pass phased out the game and trapped his cloud save. Sony says: 'You don't own your games.'",
+        question: "Are we heading toward a future where companies phase out local ownership completely—and does that justify emulators, repacks, and self-hosted Moonlight servers?",
+        sideA: "💾 Side A: Local hardware & self-hosting forever—if I buy it, I own it!",
+        sideB: "☁️ Side B: Cloud streaming is too convenient; ownership is dead.",
+        targetVerbs: ["phase out", "back up", "cut off"],
+        pitchChallenge: "⏱️ 30-Second Pitch: Pitch your dream home-server / MacBook Pro + RTX 4080 streaming setup!"
+      },
+      {
+        short: "🍎 Apple's €30 Wall",
+        color: "#ec4899",
+        title: "Sideloading & Apple's Walled Garden (The €30 Anki App) 🍎🔓",
+        context: "Anki is 100% free on Desktop, Web, and Android—but costs €30 on the iOS App Store unless you sideload an IPA or install a Progressive Web App.",
+        question: "Should the EU force Apple to open up iOS completely so anyone can install any app from GitHub, or does Apple's security sign-off protect normal users?",
+        sideA: "🔓 Side A: Open it up! If I bought the iPhone, let me run any code I want.",
+        sideB: "🛡️ Side B: Keep the walled garden—most users would install malware.",
+        targetVerbs: ["sign off on", "rule out", "open up"],
+        pitchChallenge: "⏱️ 16-Second Pitch: Convince Tim Cook in 16 seconds why developers shouldn't pay 30% to Apple!"
+      },
+      {
+        short: "🤖 AI vs. Junior Devs",
+        color: "#8b5cf6",
+        title: "AI Coding Assistants: Scaling Up or Phasing Out Junior Devs? 🤖⚡",
+        context: "With coding AI building full Anki web apps and debugging microservices in seconds, software engineering is changing fast.",
+        question: "In 3 years, will tech leads phase out junior developer roles altogether, or will AI just help small teams scale up and build 10x faster?",
+        sideA: "🚀 Side A: Small elite teams will scale up and do the work of 50 people.",
+        sideB: "⚠️ Side B: If companies cut back on juniors today, there will be zero seniors in 2032!",
+        targetVerbs: ["phase out", "scale up", "break down"],
+        pitchChallenge: "⏱️ 30-Second Hot Take: How do you use AI in your daily workflow without letting it introduce hidden tech debt?"
+      },
+      {
+        short: "🌷 5 PM Dutch Hard Stop",
+        color: "#eab308",
+        title: "Amsterdam 5:00 PM Hard Stop vs. Startup Crunch Time 🌷⏱️",
+        context: "In Amsterdam's Polder culture, everyone closes their laptop at 5:00 PM sharp—even if a feature isn't ready. In Spain, the UK, or US startups, people often push through late.",
+        question: "When a high-stakes release is behind schedule, is it better to put off the deadline and go home at 5:00 PM, or put in overtime to get it over the line?",
+        sideA: "🚲 Side A: Protect the 5:00 PM boundary! Rushed overtime creates bugs.",
+        sideB: "🔥 Side B: Sometimes you have to push through crunch time to win.",
+        targetVerbs: ["put off", "burn out", "sign off on"],
+        pitchChallenge: "⏱️ 30-Second Roleplay: Tell an American CEO why your Amsterdam team refuses to work this Sunday!"
+      }
+    ];
+
+    let currentWheelIdx = 0;
+    let wheelAngle = 0;
+    let isSpinning = false;
+
+    function drawWheel() {
+      const canvas = document.getElementById('topic-wheel-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const r = cx - 8;
+      const sliceAngle = (2 * Math.PI) / WHEEL_TOPICS.length;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      WHEEL_TOPICS.forEach((topic, i) => {
+        const start = wheelAngle + i * sliceAngle;
+        const end = start + sliceAngle;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.closePath();
+        ctx.fillStyle = topic.color;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#0f172a';
+        ctx.stroke();
+
+        // Text label
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + sliceAngle / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(topic.short, r - 14, 4);
+        ctx.restore();
+      });
+
+      // Center hub
+      ctx.beginPath();
+      ctx.arc(cx, cy, 26, 0, 2 * Math.PI);
+      ctx.fillStyle = '#0f172a';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#f8fafc';
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('⚡', cx, cy);
+    }
+
+    function spinTopicWheel() {
+      if (isSpinning) return;
+      isSpinning = true;
+      const spinDuration = 2600;
+      const startAngle = wheelAngle;
+      const extraSpins = (4 + Math.random() * 3) * 2 * Math.PI;
+      const startTime = performance.now();
+      let lastTickSlice = -1;
+
+      function animate(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / spinDuration);
+        const easeOut = 1 - Math.pow(1 - t, 3);
+        wheelAngle = startAngle + extraSpins * easeOut;
+        drawWheel();
+
+        const sliceAngle = (2 * Math.PI) / WHEEL_TOPICS.length;
+        const currentSlice = Math.floor((wheelAngle % (2 * Math.PI)) / sliceAngle);
+        if (currentSlice !== lastTickSlice) {
+          playChime('tick');
+          lastTickSlice = currentSlice;
+        }
+
+        if (t < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          isSpinning = false;
+          // Top pointer is at -Math.PI / 2 (270 deg)
+          const normalized = ((1.5 * Math.PI - (wheelAngle % (2 * Math.PI))) + 2 * Math.PI) % (2 * Math.PI);
+          const landedIdx = Math.floor(normalized / sliceAngle) % WHEEL_TOPICS.length;
+          selectWheelTopic(landedIdx);
+          playChime('point');
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    function renderWheelPills() {
+      const container = document.getElementById('wheel-topic-pills');
+      container.innerHTML = WHEEL_TOPICS.map((t, idx) => `
+        <button onclick="selectWheelTopic(${idx})" class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${
+          idx === currentWheelIdx
+            ? 'bg-indigo-600 text-white border-indigo-400'
+            : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-500'
+        }">
+          ${t.short}
+        </button>
+      `).join('');
+    }
+
+    function selectWheelTopic(idx) {
+      currentWheelIdx = idx;
+      renderWheelPills();
+      const topic = WHEEL_TOPICS[idx];
+      const box = document.getElementById('debate-card-container');
+      box.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase text-white" style="background:${topic.color}">
+              TOPIC #${idx + 1} • ${topic.short}
+            </span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="setMainTimer(16); toggleMainTimer();" class="px-2.5 py-1 rounded-lg bg-orange-500/20 border border-orange-400/40 text-orange-300 text-xs font-bold hover:bg-orange-500/30">
+                ⏱️ Run 16s Pitch
+              </button>
+              <button onclick="setMainTimer(60); toggleMainTimer();" class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-bold hover:bg-sky-500/30">
+                ⏱️ Run 60s Debate
+              </button>
+            </div>
+          </div>
+
+          <h3 class="font-display font-black text-2xl sm:text-3xl text-white">
+            ${topic.title}
+          </h3>
+
+          <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-300">
+            📌 <strong>Context from Our Last Lesson:</strong> ${topic.context}
+          </div>
+
+          <div class="p-4 rounded-2xl bg-indigo-950/40 border border-indigo-500/40 text-white font-semibold text-base sm:text-lg leading-snug">
+            💬 "${topic.question}"
+          </div>
+
+          <!-- Pick Your Stance (Diego vs Lewis) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-2xl bg-orange-500/10 border border-orange-500/30 text-xs sm:text-sm text-orange-200 font-bold">
+              ${topic.sideA}
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-500/30 text-xs sm:text-sm text-sky-200 font-bold">
+              ${topic.sideB}
+            </div>
+          </div>
+
+          <!-- Target Phrasal Verbs for Bonus Points -->
+          <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2">
+            <div class="text-xs font-mono font-bold uppercase text-amber-300">
+              🎯 BONUS MISSION: Weave these phrasal verbs into your answer (+2 pts each!):
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${topic.targetVerbs.map(v => `
+                <button onclick="toggleComboVerb('${v}')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-amber-500 hover:text-slate-950 border border-amber-400/50 text-amber-300 font-mono font-bold text-xs transition">
+                  🔥 Click when Diego says "${v}" (+2 pts)
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Lightning Follow-up -->
+          <div class="p-3.5 rounded-2xl bg-purple-500/15 border border-purple-400/30 text-purple-200 text-xs sm:text-sm font-bold">
+            ${topic.pitchChallenge}
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------------------
+    // 9. STAGE 5: AMSTERDAM CRISIS SIMULATOR (3-SCENE BRANCHING ROLE-PLAY)
+    // ---------------------------------------------------------------------
+    const CRISIS_SCENES = [
+      {
+        sceneNum: 1,
+        timeLabel: "SCENE 1 OF 3 • FRIDAY 4:50 PM (AMSTERDAM OFFICE)",
+        character: "👨‍💻 Bram (Blunt Dutch Senior Dev)",
+        quote: '"Diego, the billing migration just failed for 45 minutes because the dead-letter queue retry was missing! Let\'s not put this off—let\'s just spin up a quick hotfix this Saturday morning and roll it out ourselves!"',
+        mission: "Speak your response to Bram live first! Push back diplomatically on working Saturday, keep it blameless, and deploy at least 2 target phrasal verbs:",
+        targetVerbs: ["put off", "sign off on", "iron out", "roll out"],
+        choices: [
+          {
+            label: "A. 'Good idea Bram—let's cancel our weekend plans, spin it up Saturday, and roll it out without QA.'",
+            trustDelta: -20,
+            retDelta: -15,
+            feedback: "🚨 Ouch! The Dutch team hates losing their weekend boundary, and deploying an untested Saturday patch caused a second billing crash!"
+          },
+          {
+            label: "B. 'Hold on Bram—before anyone signs off on weekend work, let's flag up the risk of rushing. We stopped the bleeding; let's iron it out all together on Monday.'",
+            trustDelta: +10,
+            retDelta: +5,
+            feedback: "✨ Brilliant Polder Model leadership! You respected the 5:00 PM boundary and prevented a reckless weekend deploy."
+          },
+          {
+            label: "C. 'Who forgot the dead-letter queue retry?! That developer has to work all weekend to fix it!'",
+            trustDelta: -30,
+            retDelta: 0,
+            feedback: "🚨 Blame culture alert! In Amsterdam's Polder culture, blaming individuals destroys psychological safety."
+          }
+        ]
+      },
+      {
+        sceneNum: 2,
+        timeLabel: "SCENE 2 OF 3 • MONDAY 9:30 AM (BLAMELESS POST-MORTEM)",
+        character: "👩‍💻 Sanne (Quiet Junior Dev) & 👨‍💻 Bram",
+        quote: 'Bram is dominating the meeting: "I think the database crashed!" Meanwhile, Sanne looks like she wants to say something about the logs.',
+        mission: "Speak live to Lewis! Kick off the meeting, open up the floor to Sanne, and explain how you ruled out the database and narrowed it down to the retry queue:",
+        targetVerbs: ["kick off", "bring up", "rule out", "narrow down", "break down"],
+        choices: [
+          {
+            label: "A. 'Let's kick off by opening up the floor—Sanne, what did you spot in the logs? It looks like we ruled out the DB and narrowed it down to the retry queue.'",
+            trustDelta: +10,
+            retDelta: +5,
+            feedback: "✨ Masterclass! You opened up the floor to the quiet junior dev and used 'ruled out' + 'narrowed it down' with a pronoun sandwich!"
+          },
+          {
+            label: "B. 'Bram is the senior dev, so let's just go with his database theory and rewrite the whole SQL layer.'",
+            trustDelta: -15,
+            retDelta: -10,
+            feedback: "🚨 You ignored Sanne's log evidence and wasted 3 days chasing a database bug you could have ruled out in 5 minutes!"
+          }
+        ]
+      },
+      {
+        sceneNum: 3,
+        timeLabel: "SCENE 3 OF 3 • MONDAY 10:15 AM (EXECUTIVE PM ELEVATOR PITCH)",
+        character: "👔 Anxious Product Manager (10 Mins Before Board Call!)",
+        quote: '"Diego! I have a board call in 10 minutes! Did we lose customers? What the hell is a \'dead-letter queue\' in plain English, and when are you rolling out the fix?!"',
+        mission: "Deliver a calm 60-second (then 30-second!) plain-English update to Lewis. Explain the dead-letter queue without deep jargon, how you're ironing out alerts, and how you'll roll it out safely to protect customer retention:",
+        targetVerbs: ["iron out", "roll out", "flag up", "sign off on"],
+        choices: [
+          {
+            label: "A. 'A dead-letter queue is like a post-office holding box for failed letters so we can retry sending them. We ironed out the missing retry and we'll roll it out gradually today to protect retention.'",
+            trustDelta: +5,
+            retDelta: +10,
+            feedback: "🏆 100% Executive Clarity! The post-office metaphor gave the PM total confidence for the board call!"
+          },
+          {
+            label: "B. 'Well, our Kafka consumer offset failed to ACK the asynchronous microservices payload into the DLQ topic...'",
+            trustDelta: 0,
+            retDelta: -15,
+            feedback: "😵‍💫 Jargon overload! The PM panicked on the board call because he couldn't translate that for the CEO."
+          }
+        ]
+      }
+    ];
+
+    let crisisSceneIdx = 0;
+    let trustScore = 85;
+    let retentionScore = 90;
+    let crisisFeedback = null;
+
+    function renderCrisisScene() {
+      document.getElementById('meter-trust').textContent = `${trustScore}%`;
+      document.getElementById('meter-retention').textContent = `${retentionScore}%`;
+
+      const scene = CRISIS_SCENES[crisisSceneIdx];
+      const container = document.getElementById('crisis-sim-body');
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <!-- Scene Stepper -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+              ${scene.timeLabel}
+            </span>
+            <div class="flex gap-1.5">
+              ${CRISIS_SCENES.map((s, idx) => `
+                <button onclick="goToCrisisScene(${idx})" class="px-3 py-1 rounded-xl text-xs font-bold ${
+                  idx === crisisSceneIdx ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-slate-400 border border-slate-800'
+                }">
+                  Scene ${s.sceneNum}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Character Dialogue Box -->
+          <div class="p-5 rounded-3xl bg-slate-900/95 border border-slate-700 space-y-2">
+            <div class="text-xs font-mono font-bold uppercase text-amber-400">${scene.character} says (Lewis reads this!):</div>
+            <div class="font-display font-bold text-lg sm:text-xl text-white leading-snug">
+              ${scene.quote}
+            </div>
+          </div>
+
+          <!-- Spoken Mission + Target Phrasal Verbs -->
+          <div class="p-4 rounded-2xl bg-indigo-950/50 border border-indigo-500/40 space-y-3">
+            <div class="text-sm font-bold text-indigo-200">
+              🎙️ <strong>STEP 1 (Speak Live):</strong> ${scene.mission}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${scene.targetVerbs.map(v => `
+                <button onclick="toggleComboVerb('${v}')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-amber-500 hover:text-slate-950 border border-amber-400/50 text-amber-300 font-mono font-bold text-xs transition">
+                  🔥 Tick "${v}" (+2 pts)
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Branching Choices -->
+          <div class="space-y-2.5">
+            <div class="text-xs font-mono font-bold uppercase text-slate-400">
+              🕹️ STEP 2: Lock in Diego's Leadership Decision:
+            </div>
+            ${scene.choices.map((ch, idx) => `
+              <button onclick="chooseCrisisOption(${idx})" class="w-full text-left p-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-emerald-400/60 text-xs sm:text-sm text-slate-100 font-medium transition">
+                ${ch.label}
+              </button>
+            `).join('')}
+          </div>
+
+          ${crisisFeedback ? `
+            <div class="p-4 rounded-2xl ${crisisFeedback.good ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200' : 'bg-rose-500/15 border-rose-400/40 text-rose-200'} border flex flex-wrap items-center justify-between gap-3">
+              <div class="text-sm font-bold">${crisisFeedback.text}</div>
+              ${crisisSceneIdx < CRISIS_SCENES.length - 1 ? `
+                <button onclick="goToCrisisScene(${crisisSceneIdx + 1})" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs">
+                  Next Scene ▶
+                </button>
+              ` : `
+                <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-xs">🏆 Post-Mortem Complete!</span>
+              `}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function chooseCrisisOption(choiceIdx) {
+      const scene = CRISIS_SCENES[crisisSceneIdx];
+      const ch = scene.choices[choiceIdx];
+      trustScore = Math.max(0, Math.min(100, trustScore + ch.trustDelta));
+      retentionScore = Math.max(0, Math.min(100, retentionScore + ch.retDelta));
+      const good = ch.trustDelta >= 0 && ch.retDelta >= 0;
+      crisisFeedback = { good, text: ch.feedback };
+
+      if (good) {
+        addScore(1, 2);
+        fireConfetti(60);
+      } else {
+        triggerSlipBuzzer();
+      }
+      renderCrisisScene();
+    }
+
+    function goToCrisisScene(idx) {
+      crisisSceneIdx = idx;
+      crisisFeedback = null;
+      renderCrisisScene();
+    }
+
+    function resetCrisisSim() {
+      crisisSceneIdx = 0;
+      trustScore = 85;
+      retentionScore = 90;
+      crisisFeedback = null;
+      renderCrisisScene();
+    }
+
+    // ---------------------------------------------------------------------
+    // INITIALIZE EVERYTHING ON LOAD
+    // ---------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderComboPills();
+      renderBugCards();
+      renderParticleShowcase();
+      renderDuelRound();
+      renderBlitzCard();
+      drawWheel();
+      selectWheelTopic(0);
+      renderCrisisScene();
+    });
+  </script>
+</body>
+</html>

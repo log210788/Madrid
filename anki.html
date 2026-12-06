@@ -116,6 +116,11 @@
           <span id="firebase-status-text">☁️ Connecting...</span>
         </button>
 
+        <a href="Diego_Phrasal_Verbs_Visual_Deck.apkg" download="Diego_Phrasal_Verbs_Visual_Deck.apkg" class="px-3 py-1.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-200 border border-sky-400/30 hover:bg-sky-500/30 transition flex items-center gap-1" title="Download Complete Anki .apkg Deck with Images (Desktop / iPhone / Android)">
+          <span>📦</span>
+          <span>Download .APKG Deck</span>
+        </a>
+
         <button onclick="openReminderModal()" class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition flex items-center gap-1">
           <span>🔔</span>
           <span id="reminder-btn-label">Reminders</span>
@@ -124,6 +129,10 @@
         <button onclick="openAddCardModal()" class="px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 hover:bg-indigo-500/30 transition">
           ➕ Add Card
         </button>
+
+        <a href="diego-showdown.html" class="px-3 py-1.5 rounded-full text-xs font-bold bg-orange-500/20 text-orange-200 border border-orange-400/30 hover:bg-orange-500/30 transition">
+          ⚡ 2P Showdown
+        </a>
 
         <a href="memory-phrasal-verbs.html" class="px-3 py-1.5 rounded-full text-xs font-bold bg-pink-500/20 text-pink-200 border border-pink-400/30 hover:bg-pink-500/30 transition">
           🎮 Memory Game
@@ -253,9 +262,12 @@
             </div>
 
             <!-- FRONT OF CARD -->
-            <div id="card-front-area" class="my-6 text-center space-y-4 z-10">
-              <div id="card-emoji-bubble" class="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center text-4xl shadow-lg">
-                🚀
+            <div id="card-front-area" class="my-5 text-center space-y-3.5 z-10">
+              <div class="relative max-w-lg mx-auto rounded-2xl overflow-hidden border border-slate-700/80 shadow-xl bg-slate-950/60">
+                <img id="card-visual-img" src="images/cards/diego_pv_roll_out.jpg" alt="Visual Metaphor Illustration" class="w-full h-48 sm:h-56 object-cover block" onerror="this.style.display='none'; document.getElementById('card-emoji-bubble').classList.remove('hidden');" />
+                <div id="card-emoji-bubble" class="hidden w-16 h-16 rounded-2xl mx-auto my-4 flex items-center justify-center text-4xl shadow-lg">
+                  🚀
+                </div>
               </div>
 
               <div id="card-prompt-label" class="text-xs font-bold uppercase tracking-widest text-indigo-400">
@@ -389,9 +401,12 @@
 
         <!-- Upcoming Review Queue (12-Hour Mistake Queue) -->
         <div class="glass-panel rounded-3xl p-5 space-y-3 border border-slate-800">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
             <h3 class="font-display font-extrabold text-sm text-white">⏳ Upcoming Review Queue</h3>
-            <button onclick="exportAnkiTSV()" class="text-[11px] font-bold text-sky-400 hover:underline">📥 Export .TSV</button>
+            <div class="flex items-center gap-2">
+              <a href="Diego_Priority_Phrasal_Verbs_Deck.apkg" download class="text-[11px] font-bold text-emerald-400 hover:underline">⭐ Priority .APKG</a>
+              <a href="Diego_Phrasal_Verbs_Visual_Deck.apkg" download class="text-[11px] font-bold text-sky-400 hover:underline">📦 Full .APKG</a>
+            </div>
           </div>
           <div id="upcoming-queue-list" class="space-y-2 max-h-52 overflow-y-auto pr-1 text-xs">
           </div>
@@ -440,13 +455,19 @@
         </div>
 
         <div class="glass-panel rounded-3xl p-5 space-y-2">
-          <div class="text-xs font-bold uppercase text-rose-400">🔄 Deck Management</div>
+          <div class="text-xs font-bold uppercase text-rose-400">🔄 Share & Export Anki Decks</div>
           <div class="flex flex-wrap gap-2 pt-1">
             <button onclick="makeAllPriorityDueNow()" class="px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white">
               ⚡ Practice Priority Deck Now
             </button>
+            <a href="Diego_Priority_Phrasal_Verbs_Deck.apkg" download class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">
+              ⭐ Priority .APKG (24 Cards + Images)
+            </a>
+            <a href="Diego_Phrasal_Verbs_Visual_Deck.apkg" download class="px-3 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white">
+              📦 Full .APKG (128 Cards + Images)
+            </a>
             <button onclick="exportAnkiTSV()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
-              📥 Download Anki .TSV
+              📥 Download .TSV
             </button>
           </div>
         </div>
@@ -720,7 +741,8 @@
       "Roll out", "Iron out", "Rule out", "Phase out",
       "Flag up", "Bring up", "Spin up", "Scale up",
       "Kick off", "Sign off on", "Put off",
-      "Break down", "Narrow down", "Turn down"
+      "Break down", "Narrow down", "Turn down",
+      "Look into", "Cut down on"
     ];
 
     // =========================================================================
@@ -1028,6 +1050,13 @@
       emojiBubble.textContent = activeCard.emoji || "🚀";
       emojiBubble.style.background = activeCard.grad || "linear-gradient(135deg, #667eea 0%, #764ba2 100%)";
 
+      const visualImg = document.getElementById("card-visual-img");
+      if (visualImg) {
+        visualImg.style.display = "block";
+        emojiBubble.classList.add("hidden");
+        visualImg.src = `images/cards/diego_${activeCard.id}.jpg`;
+      }
+
       const promptLabel = document.getElementById("card-prompt-label");
       const frontMain = document.getElementById("card-front-main");
       const frontSub = document.getElementById("card-front-sub");
@@ -1275,6 +1304,9 @@
         return `
           <div class="glass-panel rounded-2xl p-4 border border-slate-800 flex flex-col justify-between gap-2">
             <div>
+              <div class="mb-2.5 rounded-xl overflow-hidden border border-slate-700/70 bg-slate-950/60">
+                <img src="images/cards/diego_${c.id}.jpg" alt="${c.w}" loading="lazy" class="w-full h-36 object-cover block" onerror="this.style.display='none'" />
+              </div>
               <div class="flex items-center justify-between gap-2">
                 <span class="font-display font-extrabold text-base text-white">${c.emoji || '🚀'} ${c.w}</span>
                 ${badge}
