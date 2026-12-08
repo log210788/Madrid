@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diego's Dublin Ear Radar 🎧 | Interactive Listening & Meeting Survival Arena</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Outfit"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #060b14;
+      --card-bg: rgba(15, 23, 42, 0.88);
+      --card-border: rgba(148, 163, 184, 0.16);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(249, 115, 22, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(99, 102, 241, 0.14) 0%, transparent 45%),
+        #060b14;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+    }
+
+    .player-active-diego {
+      border-color: #f97316 !important;
+      box-shadow: 0 0 24px -4px rgba(249, 115, 22, 0.45);
+    }
+
+    .player-active-lewis {
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 24px -4px rgba(56, 189, 248, 0.45);
+    }
+
+    .stage-tab.active {
+      background: linear-gradient(135deg, #10b981 0%, #0ea5e9 100%);
+      color: #020617;
+      font-weight: 800;
+      border-color: rgba(110, 231, 183, 0.6);
+      box-shadow: 0 8px 22px -4px rgba(16, 185, 129, 0.45);
+    }
+
+    .phrase-pill {
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .phrase-pill:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+    .phrase-pill.deployed {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+      color: #022c22 !important;
+      border-color: #6ee7b7 !important;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+    }
+
+    /* Animated Equalizer Bars */
+    .eq-bar {
+      width: 5px;
+      border-radius: 999px;
+      background: linear-gradient(to top, #10b981, #38bdf8);
+      height: 8px;
+      transition: height 0.15s ease;
+    }
+    .playing .eq-bar:nth-child(1) { animation: eqBounce 0.55s infinite ease-in-out 0.0s; }
+    .playing .eq-bar:nth-child(2) { animation: eqBounce 0.45s infinite ease-in-out 0.1s; }
+    .playing .eq-bar:nth-child(3) { animation: eqBounce 0.60s infinite ease-in-out 0.2s; }
+    .playing .eq-bar:nth-child(4) { animation: eqBounce 0.40s infinite ease-in-out 0.15s; }
+    .playing .eq-bar:nth-child(5) { animation: eqBounce 0.50s infinite ease-in-out 0.05s; }
+    .playing .eq-bar:nth-child(6) { animation: eqBounce 0.65s infinite ease-in-out 0.25s; }
+    .playing .eq-bar:nth-child(7) { animation: eqBounce 0.48s infinite ease-in-out 0.12s; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 7px; opacity: 0.55; }
+      50% { height: 28px; opacity: 1; }
+    }
+
+    @keyframes buzzerShake {
+      0%, 100% { transform: translateX(0); }
+      15%, 45%, 75% { transform: translateX(-12px) rotate(-1deg); }
+      30%, 60%, 90% { transform: translateX(12px) rotate(1deg); }
+    }
+    .shake-screen {
+      animation: buzzerShake 0.48s ease-in-out;
+    }
+
+    .flash-red {
+      box-shadow: inset 0 0 90px rgba(239, 68, 68, 0.65) !important;
+    }
+
+    .word-tile {
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      user-select: none;
+    }
+    .word-tile:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+    .word-tile:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+  </style>
+</head>
+<body id="app-body" class="font-sans antialiased pb-20">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY 2-PLAYER HUD + AUDIO ENGINE STUDIO BAR                         -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 glass-card border-b border-slate-800/90 shadow-xl">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+
+      <!-- Left: Brand + Companion Links -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 via-sky-500 to-indigo-500 flex items-center justify-center text-xl shadow-lg font-display font-black text-slate-950">
+          🎧
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-black text-base sm:text-lg tracking-tight text-white">
+              DIEGO'S DUBLIN EAR RADAR
+            </h1>
+            <span class="hidden md:inline-block px-2 py-0.5 text-[10px] font-mono font-bold uppercase rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              LISTENING & STANDUP ARENA
+            </span>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] text-slate-400">
+            <a href="diego-showdown.html" class="hover:text-orange-300 underline">⚡ Showdown Arena</a>
+            <span>•</span>
+            <a href="anki.html" class="hover:text-indigo-300 underline">🧠 Anki Cloud</a>
+            <span>•</span>
+            <a href="index.html" class="hover:text-emerald-300 underline">🌿 Sanctuary</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: 2-Player Scoreboard -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Player 1: Diego -->
+        <div id="p1-card" onclick="setActivePlayer(1)" class="cursor-pointer glass-card player-active-diego rounded-2xl px-3 py-1.5 border-2 border-slate-700 flex items-center gap-2.5 transition">
+          <div class="text-left">
+            <div class="flex items-center gap-1">
+              <span class="text-xs font-display font-black uppercase tracking-wider text-orange-400">🇪🇸 DIEGO</span>
+              <span id="p1-turn-dot" class="w-2 h-2 rounded-full bg-orange-400 animate-ping"></span>
+            </div>
+            <div id="streak-label" class="text-[10px] text-emerald-300 font-mono">🔥 Streak: 0</div>
+          </div>
+          <div id="p1-score" class="font-mono font-black text-2xl text-white min-w-[2ch] text-center">0</div>
+          <div class="flex flex-col gap-0.5" onclick="event.stopPropagation()">
+            <button onclick="addScore(1, 1)" class="px-1.5 py-0.5 rounded bg-orange-500 hover:bg-orange-400 text-white font-bold text-[10px] leading-none">+1</button>
+            <button onclick="addScore(1, -1)" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-[10px] leading-none">-1</button>
+          </div>
+        </div>
+
+        <button onclick="toggleTurn()" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-300 transition" title="Switch Active Turn">
+          🔄
+        </button>
+
+        <!-- Player 2: Lewis -->
+        <div id="p2-card" onclick="setActivePlayer(2)" class="cursor-pointer glass-card rounded-2xl px-3 py-1.5 border-2 border-slate-700 flex items-center gap-2.5 transition">
+          <div class="text-left">
+            <div class="flex items-center gap-1">
+              <span class="text-xs font-display font-black uppercase tracking-wider text-sky-400">🇬🇧 LEWIS</span>
+              <span id="p2-turn-dot" class="hidden w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+            </div>
+            <div class="text-[10px] text-amber-300/90 font-mono">🇮🇪 Dublin Boss</div>
+          </div>
+          <div id="p2-score" class="font-mono font-black text-2xl text-white min-w-[2ch] text-center">0</div>
+          <div class="flex flex-col gap-0.5" onclick="event.stopPropagation()">
+            <button onclick="addScore(2, 1)" class="px-1.5 py-0.5 rounded bg-sky-500 hover:bg-sky-400 text-white font-bold text-[10px] leading-none">+1</button>
+            <button onclick="addScore(2, -1)" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-[10px] leading-none">-1</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Audio Controls, Speed & Buzzers -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Speed Selector -->
+        <div class="glass-card rounded-2xl px-2.5 py-1.5 border border-slate-700/80 flex items-center gap-1">
+          <span class="text-[10px] font-mono font-bold text-slate-400 mr-1">SPEED:</span>
+          <button id="spd-078" onclick="setSpeechRate(0.78)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-mono font-bold text-slate-300 transition" title="Slow & Clear">0.78x</button>
+          <button id="spd-100" onclick="setSpeechRate(1.0)" class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-mono font-bold transition" title="Natural Native Speed">1.0x</button>
+          <button id="spd-118" onclick="setSpeechRate(1.18)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-mono font-bold text-amber-300 transition" title="Fast Dublin Standup!">1.18x ⚡</button>
+        </div>
+
+        <!-- Voice Dropdown -->
+        <select id="voice-select" onchange="onVoiceChange()" class="glass-card rounded-xl px-2.5 py-1.5 border border-slate-700 text-xs font-mono text-slate-200 bg-slate-900 max-w-[165px]" title="Choose English Accent Voice">
+          <option value="auto">🎙️ Auto Best Voice</option>
+        </select>
+
+        <!-- Bad Teams Call Static Toggle -->
+        <button id="static-toggle-btn" onclick="toggleTeamsStatic()" class="px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[11px] font-mono font-bold text-slate-300 transition" title="Simulate a slightly crackly Teams / Hotspot call!">
+          📶 Clean Mic
+        </button>
+
+        <!-- Buzzer & Combo Horn -->
+        <button onclick="triggerSlipBuzzer()" class="px-2.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-display font-black text-xs uppercase tracking-wider shadow-lg shadow-rose-600/30 transition">
+          🚨 Trap!
+        </button>
+        <button onclick="stopAllAudio()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-xs transition" title="Stop Audio">
+          ⏹️
+        </button>
+      </div>
+    </div>
+
+    <!-- TACTICAL CLARIFICATION POWER-PHRASE COMBO BAR -->
+    <div class="bg-slate-950/90 border-t border-slate-800/80 px-4 py-2">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-display font-extrabold uppercase tracking-wider text-emerald-400">
+            🛡️ Pro Meeting Clarification Moves
+          </span>
+          <span class="text-[11px] text-slate-400 hidden lg:inline">
+            (Never apologize for your English! Click any phrase Diego uses live for <strong class="text-emerald-300">+2 Bonus Pts!</strong>)
+          </span>
+        </div>
+        <div id="power-phrases-bar" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER                                                -->
+  <!-- ===================================================================== -->
+  <main class="max-w-7xl mx-auto px-4 pt-6 space-y-6">
+
+    <!-- 5 GAME TABS -->
+    <nav class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+      <button id="stage-btn-1" onclick="switchStage(1)" class="stage-tab active glass-card rounded-2xl p-3 text-left border border-slate-800 transition">
+        <div class="text-[10px] font-mono uppercase opacity-80">Game 1 • Connected Speech</div>
+        <div class="font-display font-extrabold text-sm mt-0.5">🔗 Fast-Speech Decoder</div>
+      </button>
+      <button id="stage-btn-2" onclick="switchStage(2)" class="stage-tab glass-card rounded-2xl p-3 text-left border border-slate-800 hover:border-slate-700 transition">
+        <div class="text-[10px] font-mono uppercase text-sky-400">Game 2 • Real Scenarios</div>
+        <div class="font-display font-extrabold text-sm mt-0.5">📞 Dublin Standup Lab</div>
+      </button>
+      <button id="stage-btn-3" onclick="switchStage(3)" class="stage-tab glass-card rounded-2xl p-3 text-left border border-slate-800 hover:border-slate-700 transition">
+        <div class="text-[10px] font-mono uppercase text-amber-400">Game 3 • Detail Catch</div>
+        <div class="font-display font-extrabold text-sm mt-0.5">🕵️‍♂️ Spot the Audio Glitch</div>
+      </button>
+      <button id="stage-btn-4" onclick="switchStage(4)" class="stage-tab glass-card rounded-2xl p-3 text-left border border-slate-800 hover:border-slate-700 transition">
+        <div class="text-[10px] font-mono uppercase text-orange-400">Game 4 • 60s Reflex</div>
+        <div class="font-display font-extrabold text-sm mt-0.5">⚡ Phrasal Ear-Blitz</div>
+      </button>
+      <button id="stage-btn-5" onclick="switchStage(5)" class="stage-tab glass-card rounded-2xl p-3 text-left border border-slate-800 hover:border-slate-700 transition col-span-2 sm:col-span-1">
+        <div class="text-[10px] font-mono uppercase text-purple-400">Game 5 • Live Spin</div>
+        <div class="font-display font-extrabold text-sm mt-0.5">🎡 Curveball Survival</div>
+      </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- GAME 1: FAST-SPEECH DECODER (CONNECTED SPEECH & REDUCTIONS)         -->
+    <!-- =================================================================== -->
+    <section id="stage-1" class="space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 border border-emerald-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+              GAME 1 • NATIVE CONNECTED SPEECH & SOUND TRAPS
+            </span>
+            <h2 class="font-display font-black text-xl sm:text-2xl text-white mt-2">
+              🔗 What Did They Actually Say? (8 Rounds)
+            </h2>
+            <p class="text-sm text-slate-300 mt-1">
+              In fast meetings, native speakers glue words together (<span class="font-mono text-amber-300">"gonna"</span>, <span class="font-mono text-amber-300">"should've"</span>, <span class="font-mono text-amber-300">"iron 'em out"</span>). Hit <strong>Play Clip</strong>, avoid the red decoy traps, and reconstruct the exact sentence!
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="g1-mode-btn" onclick="toggleDecoderInputMode()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-mono font-bold text-sky-300 transition">
+              🧩 Mode: Word Tiles
+            </button>
+            <button onclick="openTeacherScriptPeek(getDecoderCurrentText())" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-slate-400 transition" title="Lewis: Peek at hidden sentence to read aloud!">
+              👀 Teacher Peek
+            </button>
+          </div>
+        </div>
+
+        <div id="decoder-container"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- GAME 2: DUBLIN VOICEMAIL & STANDUP INTEL LAB                        -->
+    <!-- =================================================================== -->
+    <section id="stage-2" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 border border-sky-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-sky-500/15 text-sky-300 border border-sky-400/30">
+              GAME 2 • REALISTIC WORK & SOCIAL VOICE NOTES
+            </span>
+            <h2 class="font-display font-black text-xl sm:text-2xl text-white mt-2">
+              📞 Dublin Voicemail & Angular Standup Intel Lab
+            </h2>
+            <p class="text-sm text-slate-300 mt-1">
+              Listen to 4 realistic Dublin clips (Recruiter Offer Call, Bank of America Angular Blocker, Friday Pub & Denmark Trip Chat, and Friday Pushback). Extract all 3 key details before revealing the transcript!
+            </p>
+          </div>
+          <div id="voicemail-tabs" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div id="voicemail-container"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- GAME 3: SPOT THE AUDIO GLITCH (2 TRUTHS & 1 MISHEARD TRAP)          -->
+    <!-- =================================================================== -->
+    <section id="stage-3" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 border border-amber-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">
+              GAME 3 • PRECISION LISTENING (NUMBERS, NEGATIVES & TENSES)
+            </span>
+            <h2 class="font-display font-black text-xl sm:text-2xl text-white mt-2">
+              🕵️‍♂️ Spot the Misheard Jira / Slack Note (6 Rounds)
+            </h2>
+            <p class="text-sm text-slate-300 mt-1">
+              A junior dev wrote 3 quick meeting notes while listening to the call—but <strong>ONE note misheard a crucial detail</strong> (<span class="font-mono text-rose-300">can vs. can't</span>, <span class="font-mono text-rose-300">15 vs. 50</span>, <span class="font-mono text-rose-300">used to vs. usually</span>). Listen and click the <strong>WRONG</strong> note!
+            </p>
+          </div>
+          <button onclick="openTeacherScriptPeek(getGlitchCurrentText())" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-slate-400 transition">
+            👀 Teacher Peek
+          </button>
+        </div>
+
+        <div id="glitch-container"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- GAME 4: 60-SECOND PHRASAL VERB EAR-RADAR BLITZ                      -->
+    <!-- =================================================================== -->
+    <section id="stage-4" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 border border-orange-500/25">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Left Briefing -->
+          <div class="lg:col-span-4 space-y-4">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-orange-500/15 text-orange-300 border border-orange-400/30">
+              GAME 4 • AUDIO-ONLY REFLEX CHALLENGE
+            </span>
+            <h2 class="font-display font-black text-2xl text-white">
+              ⚡ 60-Second Phrasal Ear-Blitz
+            </h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              No text on screen! When the timer starts, you'll hear a fast spoken sentence containing one of Diego's <strong>13 Core Tech Phrasal Verbs</strong>—often split with a pronoun sandwich (<span class="font-mono text-emerald-300">"iron them out"</span>, <span class="font-mono text-emerald-300">"roll it out"</span>).
+            </p>
+            <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2 text-xs text-slate-300">
+              <div class="font-bold text-amber-300">🎯 How to Score Big:</div>
+              <div>• Smash the matching Phrasal Verb + Meaning card!</div>
+              <div>• Hit <strong>🔊 Replay Clip</strong> anytime if you missed it.</div>
+              <div>• 3 in a row activates <strong class="text-orange-400">2x Combo Points</strong>!</div>
+            </div>
+            <div class="flex gap-2">
+              <button id="blitz-start-btn" onclick="startEarBlitz()" class="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-slate-950 font-display font-black text-sm shadow-lg shadow-orange-500/25 transition">
+                ▶️ Start 60s Ear Blitz
+              </button>
+              <button onclick="replayBlitzAudio()" class="py-3 px-4 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-sm transition" title="Replay Current Sentence">
+                🔊
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Blitz Arena -->
+          <div class="lg:col-span-8">
+            <div id="ear-blitz-arena" class="p-6 rounded-3xl bg-slate-950/90 border border-slate-800 space-y-5">
+              <!-- Top Bar -->
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="px-3.5 py-1.5 rounded-2xl bg-slate-900 border border-slate-700 font-mono font-black text-xl text-emerald-400" id="blitz-timer">
+                    60s
+                  </div>
+                  <div class="px-3 py-1 rounded-xl bg-orange-500/15 border border-orange-400/30 text-orange-300 font-mono font-bold text-xs" id="blitz-streak">
+                    Streak: 0 🔥
+                  </div>
+                </div>
+                <div class="text-xs font-mono text-slate-400" id="blitz-hits">
+                  Caught: 0 | Best Streak: 0
+                </div>
+              </div>
+
+              <!-- Center Audio Radar -->
+              <div id="blitz-prompt-box" class="py-8 px-4 rounded-2xl bg-slate-900/80 border border-slate-800 text-center space-y-3">
+                <div id="blitz-eq" class="flex items-end justify-center gap-1.5 h-8">
+                  <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+                </div>
+                <div id="blitz-status-text" class="font-display font-bold text-lg text-slate-200">
+                  Press "▶️ Start 60s Ear Blitz" to test your ear!
+                </div>
+                <div id="blitz-reveal-line" class="text-xs font-mono text-emerald-300 min-h-[1.25rem]"></div>
+              </div>
+
+              <!-- 4 Option Buttons -->
+              <div id="blitz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- GAME 5: CURVEBALL SURVIVAL SPIN-WHEEL (CLARIFICATION & BANTER)      -->
+    <!-- =================================================================== -->
+    <section id="stage-5" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 border border-purple-500/25">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Left: Spin Wheel -->
+          <div class="lg:col-span-5 flex flex-col items-center space-y-4">
+            <div class="relative">
+              <!-- Pointer -->
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 text-2xl drop-shadow-lg">🔻</div>
+              <canvas id="curveball-wheel" width="320" height="320" class="rounded-full shadow-2xl border-4 border-slate-800"></canvas>
+            </div>
+            <button onclick="spinCurveballWheel()" class="w-full max-w-xs py-3.5 px-6 rounded-2xl bg-gradient-to-r from-purple-500 via-indigo-500 to-sky-500 hover:opacity-95 text-white font-display font-black text-sm uppercase tracking-wider shadow-xl shadow-indigo-500/30 transition">
+              🎡 SPIN DUBLIN CURVEBALL!
+            </button>
+          </div>
+
+          <!-- Right: Active Curveball Challenge -->
+          <div class="lg:col-span-7" id="curveball-card-container"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TEACHER PEEK MODAL (SO LEWIS CAN READ LIVE WITHOUT SHOWING DIEGO) -->
+  <div id="peek-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card max-w-lg w-full rounded-3xl p-6 border border-slate-700 space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-mono font-bold uppercase text-amber-300">👀 Teacher Live-Read Script (Hidden from Main Screen)</span>
+        <button onclick="closeTeacherScriptPeek()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">✕ Close</button>
+      </div>
+      <p id="peek-script-text" class="font-display font-bold text-lg text-white leading-relaxed bg-slate-900 p-4 rounded-2xl border border-slate-800"></p>
+      <div class="text-xs text-slate-400">
+        Tip: If screen-sharing, click <strong>📋 Copy Hidden Script</strong> instead of opening this box, and paste it into your private chat/notes to read aloud in your Irish/British accent!
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="copyPeekScript()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">📋 Copy Script</button>
+        <button onclick="closeTeacherScriptPeek()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT ENGINE                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    // ---------------------------------------------------------------------
+    // 1. SCOREBOARD, AUDIO SYNTHS & SPEECH ENGINE
+    // ---------------------------------------------------------------------
+    let scores = { 1: 0, 2: 0 };
+    let activePlayer = 1;
+    let diegoStreak = 0;
+    let speechRate = 1.0;
+    let availableVoices = [];
+    let selectedVoiceURI = 'auto';
+    let teamsStaticEnabled = false;
+    let audioCtx = null;
+    let staticNoiseNode = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playChime(type) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      if (type === 'correct') {
+        [523.25, 659.25, 783.99].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+          gain.gain.setValueAtTime(0.12, now + idx * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.24);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.07);
+          osc.stop(now + idx * 0.07 + 0.25);
+        });
+      } else if (type === 'combo') {
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+          gain.gain.setValueAtTime(0.14, now + idx * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.30);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.06);
+          osc.stop(now + idx * 0.06 + 0.32);
+        });
+      } else if (type === 'buzzer') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(145, now);
+        osc.frequency.linearRampToValueAtTime(110, now + 0.35);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.4);
+      } else if (type === 'tick') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, now);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      }
+    }
+
+    function startBackgroundStatic() {
+      if (!teamsStaticEnabled) return;
+      stopBackgroundStatic();
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const bufferSize = ctx.sampleRate * 2;
+      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = (Math.random() * 2 - 1) * (Math.random() > 0.985 ? 0.5 : 0.12);
+      }
+      const whiteNoise = ctx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer;
+      whiteNoise.loop = true;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1200;
+      filter.Q.value = 1.4;
+
+      const gain = ctx.createGain();
+      gain.gain.value = 0.035;
+
+      whiteNoise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      whiteNoise.start();
+      staticNoiseNode = whiteNoise;
+    }
+
+    function stopBackgroundStatic() {
+      if (staticNoiseNode) {
+        try { staticNoiseNode.stop(); } catch (e) {}
+        staticNoiseNode = null;
+      }
+    }
+
+    function toggleTeamsStatic() {
+      teamsStaticEnabled = !teamsStaticEnabled;
+      const btn = document.getElementById('static-toggle-btn');
+      if (teamsStaticEnabled) {
+        btn.textContent = '📻 Teams Static ON';
+        btn.className = 'px-2.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/50 text-[11px] font-mono font-bold text-amber-300 transition';
+      } else {
+        stopBackgroundStatic();
+        btn.textContent = '📶 Clean Mic';
+        btn.className = 'px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[11px] font-mono font-bold text-slate-300 transition';
+      }
+      playChime('tick');
+    }
+
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const raw = window.speechSynthesis.getVoices();
+      const eng = raw.filter(v => /^en(-|_)/i.test(v.lang));
+      availableVoices = eng.length ? eng : raw;
+
+      // Sort Irish & UK voices first for Dublin realism!
+      availableVoices.sort((a, b) => {
+        const rank = v => {
+          if (/en-IE|Ireland|Irish|Moira|Orla|Sean/i.test(v.lang + ' ' + v.name)) return 0;
+          if (/en-GB|UK|British|Daniel|Libby|Ryan|Sonia/i.test(v.lang + ' ' + v.name)) return 1;
+          if (/Natural|Neural|Google|Online/i.test(v.name)) return 2;
+          return 3;
+        };
+        return rank(a) - rank(b);
+      });
+
+      const sel = document.getElementById('voice-select');
+      const prev = sel.value;
+      sel.innerHTML = `<option value="auto">🎙️ Auto (Dublin / UK First)</option>` +
+        availableVoices.slice(0, 18).map(v => {
+          const flag = /IE|Irish|Moira|Orla/i.test(v.lang + v.name) ? '🇮🇪' : (/GB|UK|British/i.test(v.lang + v.name) ? '🇬🇧' : '🇺🇸');
+          return `<option value="${v.voiceURI}">${flag} ${v.name.replace(/Microsoft |Google /g, '')}</option>`;
+        }).join('');
+      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    function onVoiceChange() {
+      selectedVoiceURI = document.getElementById('voice-select').value;
+    }
+
+    function setSpeechRate(rate) {
+      speechRate = rate;
+      const map = { '0.78': 'spd-078', '1': 'spd-100', '1.18': 'spd-118' };
+      ['spd-078', 'spd-100', 'spd-118'].forEach(id => {
+        document.getElementById(id).className = 'px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-mono font-bold text-slate-300 transition';
+      });
+      const activeId = map[String(rate)] || 'spd-100';
+      document.getElementById(activeId).className = 'px-2 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-mono font-bold transition';
+      playChime('tick');
+    }
+
+    function stopAllAudio() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      stopBackgroundStatic();
+      document.querySelectorAll('.eq-host').forEach(el => el.classList.remove('playing'));
+      const blitzEq = document.getElementById('blitz-eq');
+      if (blitzEq) blitzEq.classList.remove('playing');
+    }
+
+    function speakClip(text, eqElementId = null, customRate = null, pitchShift = 1.0) {
+      if (!('speechSynthesis' in window)) {
+        alert('Browser Speech Synthesis not detected—use 👀 Teacher Peek to read aloud live!');
+        return;
+      }
+      stopAllAudio();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = customRate || speechRate;
+      u.pitch = pitchShift;
+
+      if (selectedVoiceURI !== 'auto') {
+        const match = availableVoices.find(v => v.voiceURI === selectedVoiceURI);
+        if (match) u.voice = match;
+      } else if (availableVoices.length > 0) {
+        u.voice = availableVoices[0];
+      } else {
+        u.lang = 'en-GB';
+      }
+
+      const eqEl = eqElementId ? document.getElementById(eqElementId) : null;
+      u.onstart = () => {
+        if (eqEl) eqEl.classList.add('playing');
+        startBackgroundStatic();
+      };
+      u.onend = () => {
+        if (eqEl) eqEl.classList.remove('playing');
+        stopBackgroundStatic();
+      };
+      u.onerror = () => {
+        if (eqEl) eqEl.classList.remove('playing');
+        stopBackgroundStatic();
+      };
+
+      window.speechSynthesis.speak(u);
+    }
+
+    function fireConfetti(particleCount = 55) {
+      if (typeof confetti === 'function') {
+        confetti({ particleCount, spread: 70, origin: { y: 0.7 } });
+      }
+    }
+
+    function addScore(player, delta) {
+      scores[player] = Math.max(0, scores[player] + delta);
+      document.getElementById(`p${player}-score`).textContent = scores[player];
+      if (player === 1 && delta > 0) {
+        diegoStreak++;
+      } else if (player === 1 && delta < 0) {
+        diegoStreak = 0;
+      }
+      document.getElementById('streak-label').textContent = `🔥 Streak: ${diegoStreak}`;
+      if (delta > 0) playChime('correct');
+    }
+
+    function setActivePlayer(p) {
+      activePlayer = p;
+      const p1 = document.getElementById('p1-card');
+      const p2 = document.getElementById('p2-card');
+      const d1 = document.getElementById('p1-turn-dot');
+      const d2 = document.getElementById('p2-turn-dot');
+      if (p === 1) {
+        p1.classList.add('player-active-diego');
+        p2.classList.remove('player-active-lewis');
+        d1.classList.remove('hidden');
+        d2.classList.add('hidden');
+      } else {
+        p2.classList.add('player-active-lewis');
+        p1.classList.remove('player-active-diego');
+        d2.classList.remove('hidden');
+        d1.classList.add('hidden');
+      }
+    }
+
+    function toggleTurn() {
+      setActivePlayer(activePlayer === 1 ? 2 : 1);
+      playChime('tick');
+    }
+
+    function triggerSlipBuzzer() {
+      playChime('buzzer');
+      diegoStreak = 0;
+      document.getElementById('streak-label').textContent = `🔥 Streak: 0`;
+      const body = document.getElementById('app-body');
+      body.classList.add('shake-screen', 'flash-red');
+      setTimeout(() => body.classList.remove('shake-screen', 'flash-red'), 520);
+    }
+
+    // Teacher Peek Modal
+    let currentPeekText = '';
+    function openTeacherScriptPeek(txt) {
+      currentPeekText = txt;
+      document.getElementById('peek-script-text').textContent = txt;
+      document.getElementById('peek-modal').classList.remove('hidden');
+    }
+    function closeTeacherScriptPeek() {
+      document.getElementById('peek-modal').classList.add('hidden');
+    }
+    function copyPeekScript() {
+      navigator.clipboard.writeText(currentPeekText);
+    }
+
+    // ---------------------------------------------------------------------
+    // 2. TOP POWER CLARIFICATION PHRASES BAR
+    // ---------------------------------------------------------------------
+    const POWER_PHRASES = [
+      { id: 'cutout', short: 'Sorry, you cut out—did you say X or Y?', full: 'Sorry, the audio cut out for a second—did you say 75 or 85?' },
+      { id: 'catch', short: 'I didn’t quite catch that last word', full: 'Sorry, I didn’t quite catch that last word—could you run that by me again?' },
+      { id: 'samepage', short: 'Just to make sure we’re on the same page...', full: 'Just to make sure we’re on the same page, you mean rolling it out on Thursday?' },
+      { id: 'unpack', short: 'Could you unpack what you mean by...?', full: 'Could you unpack what you mean by that in the context of our sprint?' },
+      { id: 'think', short: 'Great question—let me think for a second', full: 'That’s a great question—let me think about the top three points for a second.' }
+    ];
+    const deployedPhrases = new Set();
+
+    function renderPowerPhrases() {
+      const bar = document.getElementById('power-phrases-bar');
+      bar.innerHTML = POWER_PHRASES.map(p => {
+        const used = deployedPhrases.has(p.id);
+        return `
+          <button onclick="togglePowerPhrase('${p.id}')" title="${p.full}"
+            class="phrase-pill px-2.5 py-1 rounded-full text-[11px] font-mono font-bold border ${
+              used ? 'deployed' : 'bg-slate-900/90 text-slate-300 border-slate-700 hover:border-emerald-400/60'
+            }">
+            ${used ? '✅ ' : '🎙️ '}${p.short}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function togglePowerPhrase(id) {
+      if (deployedPhrases.has(id)) {
+        deployedPhrases.delete(id);
+      } else {
+        deployedPhrases.add(id);
+        addScore(1, 2);
+        playChime('combo');
+        fireConfetti(45);
+      }
+      renderPowerPhrases();
+    }
+
+    // Stage Navigation
+    function switchStage(num) {
+      stopAllAudio();
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`stage-${i}`).classList.toggle('hidden', i !== num);
+        document.getElementById(`stage-btn-${i}`).classList.toggle('active', i === num);
+      }
+      if (num === 5) drawCurveballWheel();
+      playChime('tick');
+    }
+
+    // ---------------------------------------------------------------------
+    // 3. GAME 1: FAST-SPEECH DECODER (8 ROUNDS)
+    // ---------------------------------------------------------------------
+    const DECODER_ROUNDS = [
+      {
+        title: 'Round 1 • Fast Standup Phrasal Linking',
+        audioText: "We're going to have to iron them out before we roll it out on Friday.",
+        chunks: ["We're going to", "have to", "iron them out", "before we", "roll it out", "on Friday."],
+        decoys: ["iron out them", "roll out it", "used to"],
+        soundSecret: '🔊 Fast-Ear Key: Native speakers say "gonna hafta iron-em-out" (/ˈaɪərn əm ˈaʊt/) and "roll-it-out" (/ˈroʊl ɪt ˈaʊt/). Notice the Pronoun Sandwich!',
+        followUp: '🗣️ 15s Quick Reply: Tell your Dublin tech lead ONE bug you need to iron out before Friday!'
+      },
+      {
+        title: 'Round 2 • Recruiter Salary & Hybrid Offer',
+        audioText: "She told me the role pays eighty-five thousand per annum and it's three days on-site.",
+        chunks: ["She told me", "the role pays", "eighty-five thousand", "per annum", "and it's", "three days on-site."],
+        decoys: ["She said me", "presidential.", "eighty-five hundreds"],
+        soundSecret: '🔊 Fast-Ear Key: "Per annum" (/pər ˈænəm/) = per year! And remember: "She told me" (never "said me") + "on-site" (never "presidential").',
+        followUp: '🗣️ 15s Quick Reply: Would you rather do 3 days on-site in Dublin or 100% remote from Spain for €15k less?'
+      },
+      {
+        title: 'Round 3 • Past Modal Reduction ("Should\'ve")',
+        audioText: "We should've flagged it up earlier so QA could sign off on it.",
+        chunks: ["We should've", "flagged it up", "earlier", "so QA could", "sign off on it."],
+        decoys: ["We should of", "sign it off on.", "flagged up it"],
+        soundSecret: '🔊 Fast-Ear Key: "Should\'ve" sounds like "shoulda" (/ˈʃʊdə/) in fast speech! And 3-word verb "sign off on it" keeps "it" at the very end.',
+        followUp: '🗣️ 15s Quick Reply: When was the last time someone on your team should\'ve flagged up a blocker earlier?'
+      },
+      {
+        title: 'Round 4 • Present Routine vs. Past Trap',
+        audioText: "In Dublin, people are super sociable and usually grab a pint after work.",
+        chunks: ["In Dublin,", "people are", "super sociable", "and usually", "grab a pint", "after work."],
+        decoys: ["people is", "and used to", "take a beer"],
+        soundSecret: '🔊 Fast-Ear Key: "People are" blends into /ˈpiːpəl ər/, and present routine is ALWAYS "usually" ("used to" = dead past habit!).',
+        followUp: '🗣️ 15s Quick Reply: In Spain, what do coworkers usually do after work on a Thursday or Friday?'
+      },
+      {
+        title: 'Round 5 • Technical Angular Memory Leak',
+        audioText: "Have you ruled out a memory leak, or did you narrow it down to the state store?",
+        chunks: ["Have you", "ruled out", "a memory leak,", "or did you", "narrow it down", "to the state store?"],
+        decoys: ["narrow down it", "phased out", "Did you have"],
+        soundSecret: '🔊 Fast-Ear Key: "Did you" blends into "Didja" (/ˈdɪdʒə/), and "narrow it down" links smoothly with a soft flap-T (/ˈnæroʊ ɪt ˈdaʊn/).',
+        followUp: '🗣️ 15s Quick Reply: Answer the Tech Lead! How do you usually narrow down a performance lag in Angular?'
+      },
+      {
+        title: 'Round 6 • Numbers Trap: Fifteen vs. Fifty!',
+        audioText: "I only have a fifteen-day notice period, not fifty days, so I can kick off in January.",
+        chunks: ["I only have", "a fifteen-day", "notice period,", "not fifty days,", "so I can", "kick off in January."],
+        decoys: ["a fifteen-days", "so I can't", "fifty-day"],
+        soundSecret: '🔊 Fast-Ear Key: Listen for stress! "fif-TEEN" (stress on TEEN, long /iːn/) vs. "FIF-ty" (stress on FIF, short /ti/). Plus hyphenated "a fifteen-day notice" has NO plural -s!',
+        followUp: '🗣️ 15s Quick Reply: Pitch your 15-day notice period to the Bank of America manager as a huge advantage!'
+      },
+      {
+        title: 'Round 7 • Northern Europe Christmas Small Talk',
+        audioText: "What are you up to for Christmas? Are you still heading up to Denmark to see your friend?",
+        chunks: ["What are you", "up to", "for Christmas?", "Are you still", "heading up to", "Denmark to see your friend?"],
+        decoys: ["What do you", "for the Christmas?", "going in"],
+        soundSecret: '🔊 Fast-Ear Key: "What are you up to?" sounds like "Whatcha up to?" (/ˈwɒtʃə ˈʌp tuː/) — the #1 British & Irish Monday/Friday small-talk question!',
+        followUp: '🗣️ 15s Quick Reply: Answer naturally! What are you up to for Christmas this month?'
+      },
+      {
+        title: 'Round 8 • Irish Culture & Food Vocabulary Catch',
+        audioText: "After Flemish beef stew and reindeer jerky, you'll love a proper Irish stew in Dublin!",
+        chunks: ["After Flemish", "beef stew", "and reindeer jerky,", "you'll love", "a proper", "Irish stew in Dublin!"],
+        decoys: ["render meat,", "beef still", "you love will"],
+        soundSecret: '🔊 Fast-Ear Key: Callback to Dec 2! "Reindeer" (/ˈreɪndɪər/), "jerky" (dried meat), and "beef stew" (/stjuː/) — great travel storytelling vocab!',
+        followUp: '🗣️ 15s Quick Reply: What Spanish dish will you miss the most when you move to Ireland?'
+      }
+    ];
+
+    let decoderIdx = 0;
+    let decoderInputMode = 'tiles'; // 'tiles' or 'type'
+    let decoderSelected = [];
+    let decoderPool = [];
+    let decoderSolved = false;
+
+    function getDecoderCurrentText() {
+      return DECODER_ROUNDS[decoderIdx].audioText;
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function initDecoderRound(idx) {
+      decoderIdx = idx;
+      decoderSelected = [];
+      decoderSolved = false;
+      const r = DECODER_ROUNDS[idx];
+      const combined = [
+        ...r.chunks.map((t, i) => ({ id: `c-${i}`, text: t, isDecoy: false })),
+        ...r.decoys.map((t, i) => ({ id: `d-${i}`, text: t, isDecoy: true }))
+      ];
+      decoderPool = shuffleArray(combined);
+      renderDecoder();
+    }
+
+    function toggleDecoderInputMode() {
+      decoderInputMode = decoderInputMode === 'tiles' ? 'type' : 'tiles';
+      document.getElementById('g1-mode-btn').textContent =
+        decoderInputMode === 'tiles' ? '🧩 Mode: Word Tiles' : '⌨️ Mode: Pure Dictation';
+      renderDecoder();
+    }
+
+    function pickDecoderTile(tileId) {
+      if (decoderSolved) return;
+      const tile = decoderPool.find(t => t.id === tileId);
+      if (!tile || decoderSelected.some(s => s.id === tileId)) return;
+
+      const expectedChunk = DECODER_ROUNDS[decoderIdx].chunks[decoderSelected.length];
+      if (tile.text === expectedChunk) {
+        decoderSelected.push(tile);
+        playChime('tick');
+        if (decoderSelected.length === DECODER_ROUNDS[decoderIdx].chunks.length) {
+          decoderSolved = true;
+          addScore(1, 2);
+          fireConfetti(55);
+        }
+        renderDecoder();
+      } else {
+        triggerSlipBuzzer();
+      }
+    }
+
+    function checkTypedDictation() {
+      const inp = document.getElementById('decoder-type-input');
+      if (!inp) return;
+      const clean = s => s.toLowerCase().replace(/[^a-z0-9\s']/g, '').replace(/\s+/g, ' ').trim();
+      const target = clean(DECODER_ROUNDS[decoderIdx].audioText);
+      const user = clean(inp.value);
+
+      if (!user) return;
+      // Compute word overlap
+      const tWords = target.split(' ');
+      const uWords = user.split(' ');
+      let matches = 0;
+      tWords.forEach(w => { if (uWords.includes(w)) matches++; });
+      const ratio = matches / tWords.length;
+
+      if (ratio >= 0.82) {
+        decoderSolved = true;
+        addScore(1, 3);
+        fireConfetti(70);
+        renderDecoder();
+      } else {
+        triggerSlipBuzzer();
+        const hintEl = document.getElementById('type-feedback');
+        if (hintEl) {
+          hintEl.textContent = `Almost! Caught ${Math.round(ratio * 100)}% of words. Listen once more at 0.78x or switch to Word Tiles!`;
+        }
+      }
+    }
+
+    function renderDecoder() {
+      const r = DECODER_ROUNDS[decoderIdx];
+      const host = document.getElementById('decoder-container');
+
+      host.innerHTML = `
+        <div class="space-y-5">
+          <!-- Round Selector Pills -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-display font-bold text-base text-emerald-300">${r.title}</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${DECODER_ROUNDS.map((_, i) => `
+                <button onclick="initDecoderRound(${i})" class="w-8 h-8 rounded-xl font-mono font-bold text-xs transition ${
+                  i === decoderIdx ? 'bg-emerald-500 text-slate-950 font-black' : 'bg-slate-900 text-slate-400 border border-slate-800 hover:border-slate-600'
+                }">${i + 1}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Audio Player Box -->
+          <div class="p-5 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <button onclick="speakClip(DECODER_ROUNDS[${decoderIdx}].audioText, 'g1-eq')"
+                class="px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:opacity-95 text-slate-950 font-display font-black text-sm shadow-lg shadow-emerald-500/20 flex items-center gap-2 transition">
+                ▶️ Play Audio Clip
+              </button>
+              <button onclick="speakClip(DECODER_ROUNDS[${decoderIdx}].audioText, 'g1-eq', 0.75)"
+                class="px-3.5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-mono font-bold text-xs transition">
+                🐢 Slow (0.75x)
+              </button>
+              <div id="g1-eq" class="eq-host flex items-end gap-1 h-7 px-2">
+                <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+              </div>
+            </div>
+            <div class="text-xs font-mono text-slate-400">
+              ${decoderSolved ? '✅ Transcript Unlocked!' : '🔒 Transcript Hidden — Listen with your ears first!'}
+            </div>
+          </div>
+
+          ${decoderInputMode === 'tiles' ? `
+            <!-- Answer Dropzone -->
+            <div class="p-4 min-h-[76px] rounded-2xl bg-slate-900/90 border-2 border-dashed ${decoderSolved ? 'border-emerald-400 bg-emerald-950/20' : 'border-slate-700'} flex flex-wrap items-center gap-2">
+              ${decoderSelected.length === 0 ? `<span class="text-xs font-mono text-slate-500">Click the chunks below in the exact order you hear them...</span>` : ''}
+              ${decoderSelected.map(t => `
+                <span class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-semibold text-sm">
+                  ${t.text}
+                </span>
+              `).join('')}
+            </div>
+
+            <!-- Scrambled Word Tiles + Red Trap Decoys -->
+            <div class="space-y-2">
+              <div class="text-[11px] font-mono uppercase text-slate-400">
+                🧩 Click chunks in order (Watch out for ${r.decoys.length} Spanish-transfer / grammar traps!):
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${decoderPool.map(t => {
+                  const used = decoderSelected.some(s => s.id === t.id);
+                  return `
+                    <button onclick="pickDecoderTile('${t.id}')" ${used || decoderSolved ? 'disabled' : ''}
+                      class="word-tile px-3.5 py-2 rounded-xl font-medium text-sm border ${
+                        used
+                          ? 'bg-slate-900/40 text-slate-600 border-slate-800 cursor-not-allowed'
+                          : decoderSolved && t.isDecoy
+                            ? 'bg-rose-950/50 text-rose-300 border-rose-500/40 line-through'
+                            : 'bg-slate-800/90 hover:bg-slate-700 text-white border-slate-600 shadow'
+                      }">
+                      ${t.text}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : `
+            <!-- Pure Keyboard Dictation Mode -->
+            <div class="space-y-3">
+              <input id="decoder-type-input" type="text" placeholder="Type what you heard here and press Enter..."
+                onkeydown="if(event.key==='Enter') checkTypedDictation()"
+                class="w-full px-4 py-3.5 rounded-2xl bg-slate-900 border border-slate-700 focus:border-emerald-400 outline-none text-white text-sm font-medium" />
+              <div class="flex items-center justify-between gap-3">
+                <div id="type-feedback" class="text-xs font-mono text-amber-300"></div>
+                <div class="flex gap-2">
+                  <button onclick="decoderSolved=true; renderDecoder();" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">👁️ Reveal Answer</button>
+                  <button onclick="checkTypedDictation()" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs">✅ Check Dictation (+3 pts)</button>
+                </div>
+              </div>
+            </div>
+          `}
+
+          ${decoderSolved ? `
+            <div class="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-400/40 space-y-3">
+              <div class="font-display font-bold text-lg text-white">
+                ✅ "${r.audioText}"
+              </div>
+              <div class="text-xs sm:text-sm text-emerald-200 font-medium">
+                ${r.soundSecret}
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-900/90 border border-indigo-400/30 text-xs sm:text-sm text-indigo-200 font-semibold flex flex-wrap items-center justify-between gap-2">
+                <span>${r.followUp}</span>
+                ${decoderIdx < DECODER_ROUNDS.length - 1 ? `
+                  <button onclick="initDecoderRound(${decoderIdx + 1})" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs">
+                    Next Clip ▶
+                  </button>
+                ` : `<span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-xs">🏆 All 8 Decoded!</span>`}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------------------
+    // 4. GAME 2: DUBLIN VOICEMAIL & STANDUP INTEL LAB (4 SCENARIOS)
+    // ---------------------------------------------------------------------
+    const VOICEMAIL_SCENARIOS = [
+      {
+        id: 'aoife',
+        tabLabel: '1️⃣ Aoife (Dublin Recruiter)',
+        speaker: 'Aoife Byrne • Senior Tech Recruiter (Dublin)',
+        badge: '📞 Final Interview Reschedule & Offer Band',
+        pitch: 1.08,
+        script: "Hi Diego, Aoife calling from Dublin! Thanks a million for your patience. Good news — the Bank of America frontend panel loved your CV, and they can move Thursday's call from two P.M. to half five Spanish time, which is half four here in Dublin. Just so you're prepared, the hiring manager Ciaran will ask how you scaled up your document portal, and HR confirmed the package is eighty-two thousand five hundred euros per annum, plus a five-thousand-euro relocation bonus, with three days hybrid near Grand Canal Dock. Let me know if half five works for you!",
+        questions: [
+          {
+            q: '1. What exact time (in Spain!) did Aoife reschedule Thursday’s interview to?',
+            options: ['2:00 PM Spanish time', '4:30 PM Spanish time', '5:30 PM Spanish time ("half five")', '6:30 PM Spanish time'],
+            correct: 2,
+            explain: '🇮🇪 Irish/UK Time Alert! "Half five" ALWAYS means 5:30 (half past five) — NOT 4:30! (In German/Dutch "halb fünf" is 4:30, so watch out!)'
+          },
+          {
+            q: '2. What exact financial package did HR confirm?',
+            options: ['€75,000 per annum + no bonus', '€82,500 per annum + €5,000 relocation bonus', '€85,200 per annum + €15,000 bonus', '€80,000 per annum fully remote'],
+            correct: 1,
+            explain: '💶 Exact numbers caught: €82,500 base per annum + €5,000 relocation bonus!'
+          },
+          {
+            q: '3. Which project topic did Aoife warn that Ciaran will ask about?',
+            options: ['How Diego scaled up his document portal', 'Why Diego left Amsterdam', 'Writing backend Python scripts', 'Working every Saturday'],
+            correct: 0,
+            explain: '🎯 Phrasal verb spotted: "how you scaled up your document portal"!'
+          }
+        ],
+        speakPrompt: '🎙️ Live Roleplay Reply (30s): Leave a crisp voice note back to Aoife confirming 5:30 PM CET, thanking her ("Thanks for sorting this out!"), and mentioning your 15-day notice period.'
+      },
+      {
+        id: 'ciaran',
+        tabLabel: '2️⃣ Ciaran (Angular Tech Lead)',
+        speaker: 'Ciaran Murphy • Bank of America Frontend Lead',
+        badge: '💻 Daily Standup Audio Update',
+        pitch: 0.96,
+        script: "Morning team, quick update before our ten-thirty standup. Yesterday evening we noticed the dashboard was lagging when loading more than fifty client portfolios. Initially we thought it was the API gateway, so we looked into that first, but we've completely ruled it out. We narrowed it down to two unsubscribed RxJS streams firing redundant change detection cycles. If we switch those components to OnPush and iron out the unit tests today, QA can sign off on it tomorrow morning and we'll roll it out right after lunch.",
+        questions: [
+          {
+            q: '1. What did the team initially suspect—and what happened with that theory?',
+            options: ['They blamed the database and restarted it', 'They suspected the API gateway, looked into it, and ruled it out', 'They blamed CSS animations and deleted them', 'They rolled back the entire Angular version'],
+            correct: 1,
+            explain: '🔍 Phrasal combo: "looked into" (investigated) ➡️ "ruled it out" (eliminated it as the cause)!'
+          },
+          {
+            q: '2. What was the ACTUAL root cause they narrowed it down to?',
+            options: ['Fifty broken links on the login page', 'Fifteen missing TypeScript interfaces', 'Two unsubscribed RxJS streams triggering extra change detection', 'An expired SSL certificate'],
+            correct: 2,
+            explain: '⚡ Notice the numbers too: lagging over 50 portfolios, caused by 2 unsubscribed RxJS streams!'
+          },
+          {
+            q: '3. When will they actually roll it out to production?',
+            options: ['Tonight at midnight', 'Tomorrow right after lunch (once QA signs off on it)', 'Next Monday morning', 'They put it off indefinitely'],
+            correct: 1,
+            explain: '🚀 Sequence: Iron out unit tests today ➡️ QA signs off tomorrow morning ➡️ Roll it out right after lunch!'
+          }
+        ],
+        speakPrompt: '🎙️ Live Standup Reply (30s): Jump in as the new Senior Angular Dev! Suggest one extra safeguard using "flag up" or "break down".'
+      },
+      {
+        id: 'liam',
+        tabLabel: '3️⃣ Liam (Friday Pub & Travel)',
+        speaker: 'Liam O’Connor • Senior UI Engineer (Dublin)',
+        badge: '🍺 Workplace Social & Christmas Plans',
+        pitch: 1.02,
+        script: "Hey Diego, welcome aboard mate! Listen, a few of us usually head to Kehoe's pub on Friday around quarter past five for a quiet pint — steer clear of Temple Bar unless you fancy paying eleven euros for a Guinness! By the way, Ciaran mentioned you're organizing a Christmas trip up to Denmark and visiting a mate in Germany. Fair play! Are you planning to split the Airbnb with your friends, or are you staying at your friend's place?",
+        questions: [
+          {
+            q: '1. Where and when does the team usually go on Fridays (and why avoid Temple Bar)?',
+            options: ['Temple Bar at 5:00 PM because it is cheap', 'Kehoe’s pub around 5:15 PM ("quarter past five"); Temple Bar charges €11 for a Guinness!', 'An Italian restaurant at 4:45 PM', 'The office kitchen at 6:15 PM'],
+            correct: 1,
+            explain: '🍺 "Quarter past five" = 5:15 PM, and "steer clear of" = avoid!'
+          },
+          {
+            q: '2. What Irish phrase did Liam say that means "Nice one / Well done / Respect!"?',
+            options: ['Sweet nothings!', 'Fair play!', 'Throw under the bus!', 'Per annum!'],
+            correct: 1,
+            explain: '🇮🇪 Dublin Survival Gem: You will hear "Fair play!" (or "Fair play to ya!") 10 times a day in Ireland — it means "Nice one / Good for you!"'
+          },
+          {
+            q: '3. What exact question did Liam ask you at the end?',
+            options: ['Whether you eat reindeer jerky', 'Whether you are splitting an Airbnb with friends or staying at your friend’s place', 'Whether you prefer React or Angular', 'How much tax you pay in Spain'],
+            correct: 1,
+            explain: '✈️ Always catch the final question hook in social small talk so you can answer smoothly!'
+          }
+        ],
+        speakPrompt: '🎙️ Social Banter Reply (30s): Reply to Liam! Say you\'re keen for a pint on Friday, laugh about €11 Guinness, and answer his Denmark/Germany accommodation question!'
+      },
+      {
+        id: 'pushback',
+        tabLabel: '4️⃣ Urgent Friday Pushback',
+        speaker: ' Rachel Vance • Product Director (London/Dublin Call)',
+        badge: '🚨 High-Pressure Release Call',
+        pitch: 1.12,
+        script: "Diego, sorry to jump on unannounced — I know it's twenty to five on a Friday, but the commercial team really wants to spin up the new client onboarding flow tonight before the weekend. That said, if there's still a risk of customer data not syncing properly, I don't want to throw your team under the bus on Monday morning. Give me your honest take: can we ship a stripped-down version tonight, or should we put it off until Monday at nine A.M.?",
+        questions: [
+          {
+            q: '1. What time on Friday is Rachel calling you?',
+            options: ['4:20 PM', '4:40 PM ("twenty to five")', '5:20 PM', '3:45 PM'],
+            correct: 1,
+            explain: '⏰ "Twenty to five" = 20 minutes before 5:00 = 4:40 PM!'
+          },
+          {
+            q: '2. What does Rachel mean by "I don\'t want to throw your team under the bus"?',
+            options: ['Make the team take public transport in Dublin', 'Blame or sacrifice your team if something goes wrong on Monday', 'Cancel the project completely', 'Hire more developers from Spain'],
+            correct: 1,
+            explain: '🚌 Callback idiom from Nov 25: "throw someone under the bus" = blame/sacrifice them to save yourself!'
+          },
+          {
+            q: '3. What two options is Rachel asking you to choose between?',
+            options: ['Ship a stripped-down version tonight OR put it off until Monday 9:00 AM', 'Work all Sunday OR quit', 'Switch to React OR keep Angular', 'Lower the price OR cancel'],
+            correct: 0,
+            explain: '⚖️ "A stripped-down version" (minimal safe features) vs. "put it off until Monday at 9 AM".'
+          }
+        ],
+        speakPrompt: '🎙️ Top-3 Leadership Reply (40s): Buy 2 seconds ("Great question, let me think about the safest option..."), give your Top 3 reasons, and recommend putting it off or rolling out a stripped-down flag!'
+      }
+    ];
+
+    let vmIdx = 0;
+    let vmAnswers = {};
+    let vmTranscriptVisible = false;
+
+    function selectVoicemail(idx) {
+      stopAllAudio();
+      vmIdx = idx;
+      vmTranscriptVisible = false;
+      renderVoicemailTabs();
+      renderVoicemailScenario();
+    }
+
+    function renderVoicemailTabs() {
+      const bar = document.getElementById('voicemail-tabs');
+      bar.innerHTML = VOICEMAIL_SCENARIOS.map((s, i) => `
+        <button onclick="selectVoicemail(${i})" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+          i === vmIdx ? 'bg-sky-500 text-slate-950 font-black' : 'bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600'
+        }">${s.tabLabel}</button>
+      `).join('');
+    }
+
+    function answerVmQuestion(qIdx, optIdx) {
+      const s = VOICEMAIL_SCENARIOS[vmIdx];
+      const key = `${s.id}-${qIdx}`;
+      if (vmAnswers[key] !== undefined) return;
+      vmAnswers[key] = optIdx;
+      if (optIdx === s.questions[qIdx].correct) {
+        addScore(1, 2);
+        fireConfetti(40);
+      } else {
+        triggerSlipBuzzer();
+      }
+      renderVoicemailScenario();
+    }
+
+    function highlightTranscript(text) {
+      const terms = [
+        'half five', 'half four', 'scaled up', 'per annum', 'three days hybrid',
+        'looked into', 'ruled it out', 'narrowed it down', 'iron out', 'sign off on it', 'roll it out',
+        'usually', 'quarter past five', 'steer clear of', 'Fair play',
+        'twenty to five', 'spin up', 'throw your team under the bus', 'stripped-down', 'put it off'
+      ];
+      let out = text;
+      terms.forEach(t => {
+        const reg = new RegExp(`(${t})`, 'gi');
+        out = out.replace(reg, '<span class="px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 font-bold border border-emerald-400/30">$1</span>');
+      });
+      return out;
+    }
+
+    function renderVoicemailScenario() {
+      const s = VOICEMAIL_SCENARIOS[vmIdx];
+      const host = document.getElementById('voicemail-container');
+
+      host.innerHTML = `
+        <div class="space-y-5">
+          <!-- Audio Header Card -->
+          <div class="p-5 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-mono text-sky-400 font-bold">${s.badge}</div>
+              <div class="font-display font-black text-lg text-white mt-0.5">${s.speaker}</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="speakClip(VOICEMAIL_SCENARIOS[${vmIdx}].script, 'g2-eq', null, ${s.pitch})"
+                class="px-5 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:opacity-95 text-white font-display font-black text-sm shadow-lg shadow-sky-500/25 transition">
+                ▶️ Play Voice Note
+              </button>
+              <button onclick="vmTranscriptVisible = !vmTranscriptVisible; renderVoicemailScenario();"
+                class="px-3.5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-mono font-bold text-slate-200 transition">
+                ${vmTranscriptVisible ? '🙈 Hide Transcript' : '👁️ Reveal Transcript'}
+              </button>
+              <button onclick="openTeacherScriptPeek(VOICEMAIL_SCENARIOS[${vmIdx}].script)"
+                class="px-3 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-mono text-slate-400" title="Lewis Live Read">
+                👀
+              </button>
+              <div id="g2-eq" class="eq-host flex items-end gap-1 h-7 px-2">
+                <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+              </div>
+            </div>
+          </div>
+
+          ${vmTranscriptVisible ? `
+            <div class="p-5 rounded-2xl bg-slate-900/95 border border-sky-500/30 text-sm sm:text-base text-slate-100 leading-relaxed">
+              <div class="text-[11px] font-mono uppercase text-sky-300 mb-2">📜 Annotated Audio Script (Key Listening Chunks Highlighted):</div>
+              ${highlightTranscript(s.script)}
+            </div>
+          ` : ''}
+
+          <!-- 3 Intel Extraction Questions -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${s.questions.map((qObj, qIdx) => {
+              const key = `${s.id}-${qIdx}`;
+              const chosen = vmAnswers[key];
+              return `
+                <div class="p-4 rounded-2xl bg-slate-900/85 border border-slate-800 flex flex-col justify-between space-y-3">
+                  <div class="font-display font-bold text-sm text-white">${qObj.q}</div>
+                  <div class="space-y-2">
+                    ${qObj.options.map((opt, oIdx) => {
+                      let cls = 'bg-slate-950/80 hover:bg-slate-800 border-slate-700 text-slate-200';
+                      if (chosen !== undefined) {
+                        if (oIdx === qObj.correct) cls = 'bg-emerald-500/20 border-emerald-400 text-emerald-200 font-bold';
+                        else if (oIdx === chosen) cls = 'bg-rose-500/20 border-rose-400 text-rose-200 line-through';
+                        else cls = 'bg-slate-950/40 border-slate-800 text-slate-500';
+                      }
+                      return `
+                        <button onclick="answerVmQuestion(${qIdx}, ${oIdx})" ${chosen !== undefined ? 'disabled' : ''}
+                          class="w-full text-left px-3 py-2 rounded-xl border text-xs transition ${cls}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${chosen !== undefined ? `
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-[11px] text-emerald-300">
+                      ${qObj.explain}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Speaking Follow-Up -->
+          <div class="p-4 rounded-2xl bg-indigo-950/50 border border-indigo-400/30 text-sm text-indigo-100 font-semibold">
+            ${s.speakPrompt}
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------------------
+    // 5. GAME 3: SPOT THE AUDIO GLITCH (6 ROUNDS)
+    // ---------------------------------------------------------------------
+    const GLITCH_ROUNDS = [
+      {
+        title: 'Case #1 • Can vs. Can’t (Negative Contraction Trap)',
+        audio: "Look, we can deploy the UI header fix this afternoon, but we can't touch the authentication service until security signs off on it.",
+        notes: [
+          '✅ The UI header fix can go live this afternoon.',
+          '✅ The authentication service is ready to deploy this afternoon too.',
+          '✅ Security still needs to sign off on the authentication service.'
+        ],
+        fakeIdx: 1,
+        explanation: '🎯 Ear Trap: In British/Irish English, "can" is weak (/kən/ — "we k\'n deploy"), while "can\'t" has a long stressed vowel (/kɑːnt/ or /kænt/ — "we CAN\'T touch auth")!'
+      },
+      {
+        title: 'Case #2 • Used To vs. Usually (Past vs. Present Habit)',
+        audio: "We used to run two-hour sprint retrospectives every Friday, which everyone hated, so now we usually wrap them up in thirty minutes.",
+        notes: [
+          '✅ The team currently runs 2-hour sprint retrospectives every Friday.',
+          '✅ Everyone hated the old 2-hour Friday meetings.',
+          '✅ Nowadays, they usually wrap up retrospectives in a half-hour meeting.'
+        ],
+        fakeIdx: 0,
+        explanation: '🎯 Ear Trap: "We USED TO run two-hour retros" means it is 100% OVER in the past! Now they "usually wrap them up in 30 minutes".'
+      },
+      {
+        title: 'Case #3 • Ruled Out vs. Haven’t Ruled Out',
+        audio: "We haven't completely ruled out hiring a second Angular contractor in Q2, though right now our top priority is onboarding Diego.",
+        notes: [
+          '✅ Onboarding Diego is currently the #1 priority.',
+          '✅ They have 100% eliminated the possibility of hiring another Angular contractor in Q2.',
+          '✅ A second contractor in Q2 is still a possibility.'
+        ],
+        fakeIdx: 1,
+        explanation: '🎯 Ear Trap: Listen for the weak negative auxiliary! "We HAVEN\'T completely ruled out..." means the door is still open!'
+      },
+      {
+        title: 'Case #4 • Numbers & Notice Period (14 vs. 40 / 78k vs. 87k)',
+        audio: "The candidate has fourteen days left on his Spanish contract, and we've budgeted seventy-eight thousand euros base plus health insurance.",
+        notes: [
+          '✅ Health insurance is included on top of the base salary.',
+          '✅ He has 14 days remaining on his current Spanish contract.',
+          '✅ The budgeted base salary is €87,000.'
+        ],
+        fakeIdx: 2,
+        explanation: '🎯 Ear Trap: Digit reversal in fast speech! The speaker said "SEVENTY-eight thousand" (€78,000), not €87,000 (and 14 days, not 40)!'
+      },
+      {
+        title: 'Case #5 • UK vs. Spain Self-Employed Tax Story (Callback to Dec 2!)',
+        audio: "In Spain, self-employed people hate paying two hundred euros every single month even if they make zero profit, whereas in the UK you don't pay tax until you make a profit.",
+        notes: [
+          '✅ In Spain, self-employed workers pay around €200/month regardless of profit.',
+          '✅ In the UK, you also have to pay €200 every month even with zero profit.',
+          '✅ UK companies aren’t taxed on corporation profit unless they actually make profit.'
+        ],
+        fakeIdx: 1,
+        explanation: '🎯 Callback to Lewis & Diego’s Dec 2 chat! "Whereas in the UK you DON\'T pay tax until you make a profit."'
+      },
+      {
+        title: 'Case #6 • Subtle Conditional ("Would\'ve" vs. "Will")',
+        audio: "Honestly, if QA hadn't flagged up that Safari bug at four P.M., we would've rolled out a broken checkout page to thirty thousand users.",
+        notes: [
+          '✅ QA caught and flagged up a Safari bug at 4:00 PM.',
+          '✅ They accidentally rolled out a broken checkout page to 30,000 users.',
+          '✅ The broken checkout rollout was prevented in time.'
+        ],
+        fakeIdx: 1,
+        explanation: '🎯 Ear Trap: Third Conditional! "We WOULD\'VE rolled out (/ˈwʊdəv/)..." means it DID NOT happen — QA saved them!'
+      }
+    ];
+
+    let glitchIdx = 0;
+    let glitchPicked = null;
+
+    function getGlitchCurrentText() {
+      return GLITCH_ROUNDS[glitchIdx].audio;
+    }
+
+    function pickGlitchNote(idx) {
+      if (glitchPicked !== null) return;
+      glitchPicked = idx;
+      if (idx === GLITCH_ROUNDS[glitchIdx].fakeIdx) {
+        addScore(1, 2);
+        fireConfetti(50);
+      } else {
+        triggerSlipBuzzer();
+      }
+      renderGlitchRound();
+    }
+
+    function goToGlitchRound(idx) {
+      stopAllAudio();
+      glitchIdx = idx;
+      glitchPicked = null;
+      renderGlitchRound();
+    }
+
+    function renderGlitchRound() {
+      const r = GLITCH_ROUNDS[glitchIdx];
+      const host = document.getElementById('glitch-container');
+
+      host.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-display font-bold text-base text-amber-300">${r.title}</div>
+            <div class="flex gap-1.5">
+              ${GLITCH_ROUNDS.map((_, i) => `
+                <button onclick="goToGlitchRound(${i})" class="w-8 h-8 rounded-xl font-mono font-bold text-xs ${
+                  i === glitchIdx ? 'bg-amber-400 text-slate-950 font-black' : 'bg-slate-900 text-slate-400 border border-slate-800'
+                }">${i + 1}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <button onclick="speakClip(GLITCH_ROUNDS[${glitchIdx}].audio, 'g3-eq')"
+                class="px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-display font-black text-sm shadow-lg transition">
+                ▶️ Play Spoken Update
+              </button>
+              <div id="g3-eq" class="eq-host flex items-end gap-1 h-7 px-2">
+                <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+              </div>
+            </div>
+            <div class="text-xs font-mono text-slate-400">
+              Click the ONE summary note below that <strong class="text-rose-400">CONTRADICTS</strong> the audio!
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${r.notes.map((note, idx) => {
+              let cls = 'bg-slate-900/90 hover:bg-slate-800 border-slate-700 text-slate-100';
+              if (glitchPicked !== null) {
+                if (idx === r.fakeIdx) cls = 'bg-emerald-500/20 border-emerald-400 text-emerald-200 font-bold';
+                else if (idx === glitchPicked) cls = 'bg-rose-500/20 border-rose-400 text-rose-200';
+                else cls = 'bg-slate-950/50 border-slate-800 text-slate-500';
+              }
+              return `
+                <button onclick="pickGlitchNote(${idx})" ${glitchPicked !== null ? 'disabled' : ''}
+                  class="w-full text-left p-4 rounded-2xl border text-sm transition flex items-center justify-between gap-3 ${cls}">
+                  <span>${note}</span>
+                  ${glitchPicked !== null && idx === r.fakeIdx ? `<span class="px-2.5 py-1 rounded-full bg-rose-500 text-white font-mono font-bold text-[10px]">🚨 MISHEARD GLITCH!</span>` : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${glitchPicked !== null ? `
+            <div class="p-4 rounded-2xl bg-slate-900 border border-amber-400/40 space-y-2">
+              <div class="text-xs font-mono text-slate-400">Exact Spoken Line: <span class="text-white">"${r.audio}"</span></div>
+              <div class="text-sm font-semibold text-amber-200">${r.explanation}</div>
+              ${glitchIdx < GLITCH_ROUNDS.length - 1 ? `
+                <div class="pt-1 flex justify-end">
+                  <button onclick="goToGlitchRound(${glitchIdx + 1})" class="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs">
+                    Next Case ▶
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------------------
+    // 6. GAME 4: 60-SECOND PHRASAL VERB EAR-RADAR BLITZ
+    // ---------------------------------------------------------------------
+    const BLITZ_ITEMS = [
+      { verb: 'iron out', meaning: 'Resolve / polish bugs & wrinkles', clip: "There are still two styling glitches on mobile, let's iron them out before standup." },
+      { verb: 'roll out', meaning: 'Deploy / launch gradually to users', clip: "Once Dublin approves the build, we'll roll it out to ten percent of customers." },
+      { verb: 'rule out', meaning: 'Eliminate as a possibility or cause', clip: "We checked the CORS headers and ruled them out right away." },
+      { verb: 'narrow down', meaning: 'Reduce a big list to the exact cause/choices', clip: "We had fifty applicants, and we narrowed them down to the top three engineers." },
+      { verb: 'put off', meaning: 'Postpone / delay until later', clip: "Since half the team is flying to Denmark, let's put it off until Monday." },
+      { verb: 'sign off on', meaning: 'Give official approval', clip: "We cannot merge to main until the security architect signs off on it." },
+      { verb: 'flag up', meaning: 'Highlight a risk or warning early', clip: "If the deadline looks unrealistic, please flag it up in standup straight away." },
+      { verb: 'spin up', meaning: 'Quickly initialize a server/environment', clip: "Can you spin up a fresh Docker container so we can test the fix?" },
+      { verb: 'scale up', meaning: 'Expand capacity or team size', clip: "Bank of America wants to scale up the Dublin frontend squad next quarter." },
+      { verb: 'break down', meaning: 'Split a complex epic into small tasks', clip: "This epic is way too huge—let's break it down into four smaller tickets." },
+      { verb: 'phase out', meaning: 'Gradually retire legacy tech', clip: "Over the next six months, we're going to phase out the legacy AngularJS views." },
+      { verb: 'kick off', meaning: 'Start a meeting, sprint, or project', clip: "Everyone's on the call now, so let's kick off with Diego's architecture update." },
+      { verb: 'bring up', meaning: 'Introduce / mention a topic in conversation', clip: "Don't forget to bring up your fifteen-day notice period when HR calls." }
+    ];
+
+    let blitzRunning = false;
+    let blitzSeconds = 60;
+    let blitzInterval = null;
+    let blitzCurrent = null;
+    let blitzStreak = 0;
+    let blitzBestStreak = 0;
+    let blitzCaught = 0;
+
+    function startEarBlitz() {
+      stopAllAudio();
+      if (blitzInterval) clearInterval(blitzInterval);
+      blitzRunning = true;
+      blitzSeconds = 60;
+      blitzStreak = 0;
+      blitzCaught = 0;
+      document.getElementById('blitz-start-btn').textContent = '🔄 Restart 60s Blitz';
+      document.getElementById('blitz-reveal-line').textContent = '';
+      updateBlitzHUD();
+      nextBlitzQuestion();
+
+      blitzInterval = setInterval(() => {
+        blitzSeconds--;
+        updateBlitzHUD();
+        if (blitzSeconds <= 0) {
+          endEarBlitz();
+        }
+      }, 1000);
+    }
+
+    function updateBlitzHUD() {
+      document.getElementById('blitz-timer').textContent = `${blitzSeconds}s`;
+      document.getElementById('blitz-streak').textContent = `Streak: ${blitzStreak} ${blitzStreak >= 3 ? '🔥 2x!' : '🔥'}`;
+      document.getElementById('blitz-hits').textContent = `Caught: ${blitzCaught} | Best Streak: ${blitzBestStreak}`;
+    }
+
+    function nextBlitzQuestion() {
+      if (!blitzRunning) return;
+      const pool = shuffleArray(BLITZ_ITEMS);
+      blitzCurrent = pool[0];
+      const options = shuffleArray(pool.slice(0, 4));
+
+      document.getElementById('blitz-status-text').textContent = '🎧 Listen closely! Which Phrasal Verb did you hear?';
+      const optHost = document.getElementById('blitz-options');
+      optHost.innerHTML = options.map(o => `
+        <button onclick="pickBlitzAnswer('${o.verb}')"
+          class="p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-orange-400 text-left transition group">
+          <div class="font-mono font-black text-base text-orange-300 group-hover:text-orange-200">${o.verb}</div>
+          <div class="text-xs text-slate-400 mt-0.5">${o.meaning}</div>
+        </button>
+      `).join('');
+
+      speakClip(blitzCurrent.clip, 'blitz-eq');
+    }
+
+    function replayBlitzAudio() {
+      if (blitzCurrent) speakClip(blitzCurrent.clip, 'blitz-eq');
+    }
+
+    function pickBlitzAnswer(verb) {
+      if (!blitzRunning || !blitzCurrent) return;
+      if (verb === blitzCurrent.verb) {
+        blitzStreak++;
+        blitzCaught++;
+        if (blitzStreak > blitzBestStreak) blitzBestStreak = blitzStreak;
+        const pts = blitzStreak >= 3 ? 2 : 1;
+        addScore(1, pts);
+        document.getElementById('blitz-reveal-line').textContent = `✅ "${blitzCurrent.clip}" (+${pts} pt)`;
+        updateBlitzHUD();
+        setTimeout(nextBlitzQuestion, 450);
+      } else {
+        blitzStreak = 0;
+        triggerSlipBuzzer();
+        updateBlitzHUD();
+      }
+    }
+
+    function endEarBlitz() {
+      blitzRunning = false;
+      clearInterval(blitzInterval);
+      stopAllAudio();
+      fireConfetti(90);
+      playChime('combo');
+      document.getElementById('blitz-status-text').textContent = `🏆 Time's Up! Diego caught ${blitzCaught} spoken phrasal verbs (Best Streak: ${blitzBestStreak})!`;
+      document.getElementById('blitz-options').innerHTML = '';
+    }
+
+    // ---------------------------------------------------------------------
+    // 7. GAME 5: DUBLIN CURVEBALL SURVIVAL WHEEL (6 WEDGES)
+    // ---------------------------------------------------------------------
+    const CURVEBALL_TOPICS = [
+      {
+        short: '🇮🇪 Irish Slang',
+        color: '#059669',
+        title: '🇮🇪 Fast Dublin Greeting: "What’s the craic? Grand job!"',
+        clip: "Story Diego! What's the craic? Listen, that Angular PR you pushed yesterday was a grand job altogether — zero comments from me, I already signed off on it!",
+        meaningHint: '💡 Irish Decoder: "Story! / What\'s the craic?" = How\'s it going / What\'s news? • "Grand job altogether" = Great work completely! (Remember: "altogether" = completely; "all together" = in a group!)',
+        challenge: '🎙️ Live Survival Task: Respond warmly in 20 seconds without freezing! Thank him ("Cheers! Appreciate you signing off on it so fast") and ask how his week is going.'
+      },
+      {
+        short: '📶 Hotspot Cut-Out',
+        color: '#0284c7',
+        title: '📶 Glitchy Hotspot Mid-Question (Tactical Clarification!)',
+        clip: "So Diego, for the Bank of America migration we're torn between keeping NgRx or moving to... kzzt-bzzzt... before Q3. Which approach would you lean towards?",
+        meaningHint: '💡 Notice the deliberate audio dropout right on the second technology! Never say "Sorry my English is bad." Blame the connection like a native!',
+        challenge: '🎙️ Live Survival Task: Use a Green Power-Phrase from the top bar ("Sorry, you cut out right after NgRx—could you repeat that second option?") and then give a Top-3 Angular state answer!'
+      },
+      {
+        short: '💶 Salary Curveball',
+        color: '#d97706',
+        title: '💶 Fast HR Offer & Notice Check (Don’t Lowball Yourself!)',
+        clip: "We'd love to bring you on board at seventy-eight thousand per annum if you can start on the fifth of January, or eighty-three thousand if you lead the accessibility module too. How does that sound?",
+        meaningHint: '💡 Two numbers + two conditions! Catch both (€78k standard vs €83k leading accessibility, Jan 5th start) and verify your 15-day notice timeline.',
+        challenge: '🎙️ Live Survival Task: Confirm the two figures back to HR ("Just to make sure we\'re on the same page, €83k per annum includes leading accessibility...") and pitch why you\'d love the €83k scope!'
+      },
+      {
+        short: '🍺 Buying Rounds',
+        color: '#7c3aed',
+        title: '🍺 Dublin Pub Etiquette: Rounds vs. Splitting the Bill!',
+        clip: "Put your card away Diego, don't worry about splitting the bill! It's my round now — Sean's getting the next one, and you can grab the third round if we're still standing!",
+        meaningHint: '💡 Culture Catch: Unlike Amsterdam ("splitting the bill / Tikkie"), Ireland & the UK buy drinks in "rounds" (one person buys for the table, next person buys the next round).',
+        challenge: '🎙️ Live Survival Task: React naturally! Laugh, accept the pint gracefully, and joke about Dutch bill-splitting vs. Spanish or Irish rounds!'
+      },
+      {
+        short: '🔥 Prod Incident',
+        color: '#e11d48',
+        title: '🔥 Fast Stakeholder Panic: "Are We Rolling Back?"',
+        clip: "Diego, customer support just flagged up twelve failed logins from iOS Safari users in the last ten minutes! Should we wipe out the latest release and roll back, or can you push a hotfix?",
+        meaningHint: '💡 Catch the exact scope: ONLY 12 failed logins, ONLY on iOS Safari, in the last 10 minutes.',
+        challenge: '🎙️ Live Survival Task: Calm the stakeholder down! Repeat the scope you heard (12 iOS Safari users), explain how you\'ll narrow it down in 15 minutes, and use 2 phrasal verbs!'
+      },
+      {
+        short: '🎄 Sweet Nothings',
+        color: '#ea580c',
+        title: '🎄 End-of-Interview Rapport ("Thank You For Your Time")',
+        clip: "Alright Diego, we're just about out of time — honestly it's been lovely chatting with you. Before we wrap up, have you got any questions for us about Dublin or the team?",
+        meaningHint: '💡 Callback to Dec 2! Irish & British panels love warm polite closing remarks + 2 curious questions back to them.',
+        challenge: '🎙️ Live Survival Task: Deliver your warm closing ("First off, thank you so much for your time today, I really enjoyed meeting the team...") and ask 2 sharp questions about their journey & next steps!'
+      }
+    ];
+
+    let wheelAngle = 0;
+    let wheelSpinning = false;
+    let activeCurveballIdx = 0;
+
+    function drawCurveballWheel() {
+      const canvas = document.getElementById('curveball-wheel');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const r = cx - 8;
+      const arc = (2 * Math.PI) / CURVEBALL_TOPICS.length;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      CURVEBALL_TOPICS.forEach((t, i) => {
+        const start = wheelAngle + i * arc;
+        const end = start + arc;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.closePath();
+        ctx.fillStyle = t.color;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#0f172a';
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + arc / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(t.short, r - 14, 4);
+        ctx.restore();
+      });
+
+      // Center hub
+      ctx.beginPath();
+      ctx.arc(cx, cy, 24, 0, 2 * Math.PI);
+      ctx.fillStyle = '#0f172a';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#38bdf8';
+      ctx.stroke();
+    }
+
+    function spinCurveballWheel() {
+      if (wheelSpinning) return;
+      stopAllAudio();
+      wheelSpinning = true;
+      const extraSpins = 5 + Math.random() * 3;
+      const targetDelta = extraSpins * 2 * Math.PI;
+      const startAngle = wheelAngle;
+      const duration = 2300;
+      const startTime = performance.now();
+
+      function frame(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / duration);
+        const easeOut = 1 - Math.pow(1 - t, 3);
+        wheelAngle = startAngle + targetDelta * easeOut;
+        drawCurveballWheel();
+
+        if (t < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          wheelSpinning = false;
+          const arc = (2 * Math.PI) / CURVEBALL_TOPICS.length;
+          // Pointer is at top (-PI/2)
+          let norm = ((-Math.PI / 2 - wheelAngle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+          activeCurveballIdx = Math.floor(norm / arc) % CURVEBALL_TOPICS.length;
+          playChime('combo');
+          renderCurveballCard(false);
+          speakClip(CURVEBALL_TOPICS[activeCurveballIdx].clip, 'g5-eq');
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function renderCurveballCard(revealScript = false) {
+      const item = CURVEBALL_TOPICS[activeCurveballIdx];
+      const host = document.getElementById('curveball-card-container');
+      host.innerHTML = `
+        <div class="p-6 rounded-3xl bg-slate-950/90 border border-slate-800 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-400/30">
+              ACTIVE CURVEBALL • LISTEN & RESPOND LIVE
+            </span>
+            <div class="flex gap-1.5">
+              ${CURVEBALL_TOPICS.map((_, idx) => `
+                <button onclick="activeCurveballIdx=${idx}; renderCurveballCard(false);" class="w-7 h-7 rounded-lg text-xs font-mono font-bold ${
+                  idx === activeCurveballIdx ? 'bg-purple-500 text-white' : 'bg-slate-900 text-slate-400 border border-slate-800'
+                }">${idx + 1}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <h3 class="font-display font-black text-xl text-white">${item.title}</h3>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="speakClip(CURVEBALL_TOPICS[${activeCurveballIdx}].clip, 'g5-eq')"
+              class="px-5 py-3 rounded-2xl bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-display font-black text-sm shadow-lg transition">
+              ▶️ Play Curveball Audio
+            </button>
+            <button onclick="renderCurveballCard(${!revealScript})"
+              class="px-3.5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-mono font-bold text-slate-200 transition">
+              ${revealScript ? '🙈 Hide Script' : '👁️ Reveal Script & Decoder'}
+            </button>
+            <div id="g5-eq" class="eq-host flex items-end gap-1 h-7 px-2">
+              <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+            </div>
+          </div>
+
+          ${revealScript ? `
+            <div class="p-4 rounded-2xl bg-slate-900 border border-purple-500/30 space-y-2">
+              <div class="text-sm text-white font-medium">"${item.clip}"</div>
+              <div class="text-xs text-emerald-300">${item.meaningHint}</div>
+            </div>
+          ` : ''}
+
+          <div class="p-4 rounded-2xl bg-indigo-950/60 border border-indigo-400/30 text-sm text-indigo-100 font-semibold leading-relaxed">
+            ${item.challenge}
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------------------
+    // INIT ON LOAD
+    // ---------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      populateVoices();
+      setTimeout(populateVoices, 400);
+      renderPowerPhrases();
+      initDecoderRound(0);
+      renderVoicemailTabs();
+      renderVoicemailScenario();
+      renderGlitchRound();
+      drawCurveballWheel();
+      renderCurveballCard(false);
+    });
+  </script>
+</body>
+</html>

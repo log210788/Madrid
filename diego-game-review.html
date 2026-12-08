@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diego's Game Critic Ear Lab 🎮 | Video Game Review Listening Exercise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Outfit"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 12% 12%, rgba(168, 85, 247, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.14) 0%, transparent 42%),
+        #070b14;
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .eq-bar {
+      width: 5px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(to top, #a855f7, #38bdf8);
+    }
+    .playing .eq-bar:nth-child(odd) { animation: bounce 0.45s infinite ease-in-out; }
+    .playing .eq-bar:nth-child(even) { animation: bounce 0.6s infinite ease-in-out 0.15s; }
+    @keyframes bounce {
+      0%, 100% { height: 7px; opacity: 0.5; }
+      50% { height: 26px; opacity: 1; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased pb-16">
+
+  <!-- TOP AUDIO STUDIO HEADER -->
+  <header class="sticky top-0 z-40 glass border-b border-slate-800 shadow-xl">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-purple-500 via-pink-500 to-amber-500 flex items-center justify-center text-xl shadow-lg">
+          🎮
+        </div>
+        <div>
+          <h1 class="font-display font-black text-base sm:text-lg text-white">
+            VIDEO GAME REVIEW: LISTENING LAB
+          </h1>
+          <p class="text-xs text-slate-400">"Vice City Returns: 48-Hour Honest Review (Console Launch vs. Waiting for PC)"</p>
+        </div>
+      </div>
+
+      <!-- Audio Controls + Score -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="px-3 py-1.5 rounded-xl bg-slate-900 border border-orange-500/40 font-mono font-bold text-xs text-orange-300">
+          🇪🇸 Diego Score: <span id="score-val" class="text-white text-sm font-black">0</span> / 16
+        </div>
+        <select id="voice-select" class="rounded-xl px-2.5 py-1.5 bg-slate-900 border border-slate-700 text-xs font-mono text-slate-200 max-w-[165px]">
+          <option value="auto">🎙️ Auto Best Voice</option>
+        </select>
+        <div class="flex rounded-xl bg-slate-900 border border-slate-700 p-0.5 text-[11px] font-mono font-bold">
+          <button id="rate-08" onclick="setRate(0.82)" class="px-2 py-1 rounded-lg text-slate-400">0.82x</button>
+          <button id="rate-10" onclick="setRate(1.0)" class="px-2 py-1 rounded-lg bg-purple-600 text-white">1.0x</button>
+          <button id="rate-115" onclick="setRate(1.15)" class="px-2 py-1 rounded-lg text-amber-300">1.15x ⚡</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-6 space-y-6">
+
+    <!-- MASTER AUDIO PLAYER CARD -->
+    <section class="glass rounded-3xl p-5 sm:p-6 border border-purple-500/30 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-400/30">
+            🎧 YOUTUBE / IGN TECH CRITIC PODCAST CLIP (~75 SECONDS)
+          </span>
+          <h2 class="font-display font-black text-xl sm:text-2xl text-white mt-2">
+            "Is It Worth €80 on Day One — Or Should PC Gamers Wait?"
+          </h2>
+        </div>
+        <div id="main-eq" class="flex items-end gap-1 h-7 px-2">
+          <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+        </div>
+      </div>
+
+      <!-- Play Full or Play by Part -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="playSegment('all')" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-purple-500 to-indigo-500 hover:opacity-95 text-white font-display font-black text-sm shadow-lg shadow-purple-500/25 transition">
+          ▶️ Play Full Review
+        </button>
+        <button onclick="playSegment(0)" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-mono font-bold text-slate-200">
+          🔉 Part 1 (Intro & Price)
+        </button>
+        <button onclick="playSegment(1)" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-mono font-bold text-slate-200">
+          🔉 Part 2 (FPS & Bugs)
+        </button>
+        <button onclick="playSegment(2)" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-mono font-bold text-slate-200">
+          🔉 Part 3 (Cloud Traps & Verdict)
+        </button>
+        <button onclick="stopAudio()" class="px-3.5 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-xs font-mono font-bold text-rose-300">
+          ⏹️ Stop
+        </button>
+        <button onclick="toggleTranscript()" id="transcript-btn" class="ml-auto px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono font-bold text-slate-400">
+          👁️ Reveal Full Transcript (After Exercises!)
+        </button>
+      </div>
+
+      <div id="full-transcript-box" class="hidden p-4 rounded-2xl bg-slate-950/90 border border-purple-400/30 text-sm text-slate-200 leading-relaxed space-y-2">
+        <div class="text-xs font-mono uppercase text-purple-300 font-bold">📜 Full Critic Script:</div>
+        <p><strong>[Part 1]</strong> "Alright everyone, after ten years of massive hype, I’ve finally put fifty hours into the new open-world Vice City blockbuster on PS5 — and honestly, for the most part, it’s <strong>lived up to</strong> the hype. The map is jaw-dropping, the NPCs react to everything, and they’ve completely <strong>cut down on</strong> loading screens. That said, eighty euros for the standard edition feels pretty steep."</p>
+        <p><strong>[Part 2]</strong> "Performance-wise, here’s the catch. If you’re used to a high-end PC running at a hundred and twenty frames per second, console performance mode is capped at sixty FPS — and during heavy rainstorms downtown, it dips down to forty-five. The studio already <strong>rolled out</strong> a twelve-gigabyte day-one patch to <strong>iron out</strong> the worst crashes, and they’ve <strong>narrowed down</strong> the stuttering to a memory leak in crowd density."</p>
+        <p><strong>[Part 3]</strong> "What really annoys me, though, is that they’ve <strong>ruled out</strong> a PC release until late next year, and your cloud saves are completely locked to your console account — so you can’t carry your progress over to Steam later. My verdict? I’m giving it an <strong>eight point five out of ten</strong>. If you own a PS5 and want to dodge spoilers, grab it now; otherwise, <strong>put it off</strong> for twelve months until they iron out the bugs on PC."</p>
+      </div>
+    </section>
+
+    <!-- ROUND 1: GIST & NUMBERS CATCH (3 QUICK CARDS) -->
+    <section class="glass rounded-3xl p-5 sm:p-6 border border-slate-800 space-y-4">
+      <div>
+        <span class="text-xs font-mono font-bold uppercase text-emerald-400">Round 1 • First Listen (Numbers & Main Verdict)</span>
+        <h3 class="font-display font-extrabold text-lg text-white">🎯 Catch the Reviewer's Hard Numbers (Don't open transcript!)</h3>
+      </div>
+      <div id="round1-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ROUND 2: PHRASAL VERB EAR CLOZE (CLICK WORD BANK TO FILL 8 GAPS) -->
+    <section class="glass rounded-3xl p-5 sm:p-6 border border-slate-800 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase text-sky-400">Round 2 • Second Listen (Phrasal Verb & Idiom Gap-Fill)</span>
+          <h3 class="font-display font-extrabold text-lg text-white">🧩 Click a Blank, Then Click the Exact Expression You Heard</h3>
+        </div>
+        <button onclick="checkCloze()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-black text-xs">
+          ✅ Check All 8 Blanks
+        </button>
+      </div>
+
+      <!-- Word Bank -->
+      <div id="word-bank" class="flex flex-wrap gap-2 p-3.5 rounded-2xl bg-slate-950/85 border border-slate-800"></div>
+
+      <!-- Cloze Text -->
+      <div id="cloze-passage" class="p-5 rounded-2xl bg-slate-900/85 border border-slate-800 text-sm sm:text-base leading-loose text-slate-200 space-y-3"></div>
+      <div id="cloze-feedback" class="text-xs font-mono text-emerald-300"></div>
+    </section>
+
+    <!-- ROUND 3: TRUE / FALSE / TRAP DETAIL CHECK -->
+    <section class="glass rounded-3xl p-5 sm:p-6 border border-slate-800 space-y-4">
+      <div>
+        <span class="text-xs font-mono font-bold uppercase text-amber-400">Round 3 • Precision Ear Traps (15 vs 50, Can vs Can't, FPS)</span>
+        <h3 class="font-display font-extrabold text-lg text-white">🕵️‍♂️ True or False According to the Critic?</h3>
+      </div>
+      <div id="tf-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ROUND 4: DIEGO'S 60-SECOND GAME CRITIC MIC -->
+    <section class="glass rounded-3xl p-5 sm:p-6 border border-pink-500/30 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase text-pink-400">Round 4 • Live Speaking Payoff (70% Diego Talk-Time!)</span>
+          <h3 class="font-display font-extrabold text-xl text-white">🎙️ Diego's 60-Second Honest Game Review</h3>
+          <p class="text-sm text-slate-300 mt-0.5">
+            Pick any game you've played deeply (<strong>EA FC / FIFA</strong>, <strong>GTA V</strong>, <strong>Zelda</strong>, or an indie gem) and deliver a 60-second IGN-style review using at least <strong>3 expressions</strong> from today's audio!
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2 text-xs sm:text-sm text-slate-200">
+          <div class="font-bold text-amber-300">📋 4-Step Critic Blueprint:</div>
+          <div><strong>1. The Hook:</strong> <em>"I've put around [X] hours into [Game], and overall it really lived up to / didn't live up to the hype."</em></div>
+          <div><strong>2. What Stands Out:</strong> Graphics, gameplay loop, physics, or story.</div>
+          <div><strong>3. The Catch / Gripe:</strong> Bugs they need to <em>iron out</em>, greedy microtransactions, or cloud-save traps.</div>
+          <div><strong>4. Final Score:</strong> <em>"I'd give it a [X / 10] — grab it now / put it off until a Steam sale!"</em></div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+          <div class="text-xs font-mono uppercase text-emerald-300 font-bold">🔥 Click Each Expression Diego Uses Live (+1 Bonus Pt):</div>
+          <div id="critic-checklist" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const SEGMENTS = [
+      "Alright everyone, after ten years of massive hype, I’ve finally put fifty hours into the new open-world Vice City blockbuster on PS5 — and honestly, for the most part, it’s lived up to the hype. The map is jaw-dropping, the NPCs react to everything, and they’ve completely cut down on loading screens. That said, eighty euros for the standard edition feels pretty steep.",
+      "Performance-wise, here’s the catch. If you’re used to a high-end PC running at a hundred and twenty frames per second, console performance mode is capped at sixty FPS — and during heavy rainstorms downtown, it dips down to forty-five. The studio already rolled out a twelve-gigabyte day-one patch to iron out the worst crashes, and they’ve narrowed down the stuttering to a memory leak in crowd density.",
+      "What really annoys me, though, is that they’ve ruled out a PC release until late next year, and your cloud saves are completely locked to your console account — so you can’t carry your progress over to Steam later. My verdict? I’m giving it an eight point five out of ten. If you own a PS5 and want to dodge spoilers, grab it now; otherwise, put it off for twelve months until they iron out the bugs on PC."
+    ];
+
+    let score = 0;
+    let rate = 1.0;
+    let voices = [];
+
+    function addPts(n) {
+      score += n;
+      document.getElementById('score-val').textContent = score;
+      if (typeof confetti === 'function' && n > 0) {
+        confetti({ particleCount: 35, spread: 60, origin: { y: 0.75 } });
+      }
+    }
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const all = window.speechSynthesis.getVoices();
+      voices = all.filter(v => /^en(-|_)/i.test(v.lang));
+      if (!voices.length) voices = all;
+      voices.sort((a, b) => {
+        const r = v => /IE|GB|UK|Irish|British|Natural|Neural/i.test(v.lang + v.name) ? 0 : 1;
+        return r(a) - r(b);
+      });
+      const sel = document.getElementById('voice-select');
+      sel.innerHTML = `<option value="auto">🎙️ Auto Best Voice</option>` +
+        voices.slice(0, 15).map(v => `<option value="${v.voiceURI}">${v.name.replace(/Microsoft |Google /g, '')}</option>`).join('');
+    }
+    if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = loadVoices;
+
+    function setRate(r) {
+      rate = r;
+      const ids = { '0.82': 'rate-08', '1': 'rate-10', '1.15': 'rate-115' };
+      ['rate-08', 'rate-10', 'rate-115'].forEach(id => {
+        document.getElementById(id).className = 'px-2 py-1 rounded-lg text-slate-400';
+      });
+      document.getElementById(ids[String(r)]).className = 'px-2 py-1 rounded-lg bg-purple-600 text-white';
+    }
+
+    function stopAudio() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('main-eq').classList.remove('playing');
+    }
+
+    function playSegment(which) {
+      if (!('speechSynthesis' in window)) return;
+      stopAudio();
+      const txt = which === 'all' ? SEGMENTS.join(' ') : SEGMENTS[which];
+      const u = new SpeechSynthesisUtterance(txt);
+      u.rate = rate;
+      const chosen = document.getElementById('voice-select').value;
+      if (chosen !== 'auto') {
+        const found = voices.find(v => v.voiceURI === chosen);
+        if (found) u.voice = found;
+      } else if (voices[0]) {
+        u.voice = voices[0];
+      }
+      const eq = document.getElementById('main-eq');
+      u.onstart = () => eq.classList.add('playing');
+      u.onend = () => eq.classList.remove('playing');
+      u.onerror = () => eq.classList.remove('playing');
+      window.speechSynthesis.speak(u);
+    }
+
+    function toggleTranscript() {
+      const box = document.getElementById('full-transcript-box');
+      const btn = document.getElementById('transcript-btn');
+      const hidden = box.classList.toggle('hidden');
+      btn.textContent = hidden ? '👁️ Reveal Full Transcript (After Exercises!)' : '🙈 Hide Full Transcript';
+    }
+
+    // ROUND 1 DATA
+    const R1_QUESTIONS = [
+      {
+        q: '1. How many hours did the reviewer put into the game—and how much does the standard edition cost?',
+        opts: ['15 hours • €70', '50 hours • €80', '50 hours • €90', '15 hours • €85'],
+        ans: 1,
+        note: 'FIF-ty hours (50, not 15!) and €80 ("feels pretty steep").'
+      },
+      {
+        q: '2. What happens to the PS5 frame rate during heavy downtown rainstorms?',
+        opts: ['Drops from 120 FPS to 60 FPS', 'Stays locked at 60 FPS', 'Dips from 60 FPS down to 45 FPS', 'Crashes to 15 FPS'],
+        ans: 2,
+        note: 'Console performance mode is capped at 60 FPS and dips to 45 FPS in heavy rain!'
+      },
+      {
+        q: '3. What final score out of 10 did the reviewer give?',
+        opts: ['7.5 / 10', '8.0 / 10', '8.5 / 10', '9.5 / 10'],
+        ans: 2,
+        note: '"Eight point five out of ten" (8.5 / 10)!'
+      }
+    ];
+    const r1Picked = {};
+
+    function renderRound1() {
+      const grid = document.getElementById('round1-grid');
+      grid.innerHTML = R1_QUESTIONS.map((item, qIdx) => {
+        const p = r1Picked[qIdx];
+        return `
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between space-y-3">
+            <div class="font-display font-bold text-sm text-white">${item.q}</div>
+            <div class="space-y-1.5">
+              ${item.opts.map((o, oIdx) => {
+                let cls = 'bg-slate-950 hover:bg-slate-800 border-slate-700 text-slate-200';
+                if (p !== undefined) {
+                  if (oIdx === item.ans) cls = 'bg-emerald-500/20 border-emerald-400 text-emerald-200 font-bold';
+                  else if (oIdx === p) cls = 'bg-rose-500/20 border-rose-400 text-rose-300 line-through';
+                  else cls = 'bg-slate-950/40 border-slate-800 text-slate-500';
+                }
+                return `<button onclick="pickR1(${qIdx}, ${oIdx})" ${p !== undefined ? 'disabled' : ''} class="w-full text-left px-3 py-2 rounded-xl border text-xs transition ${cls}">${o}</button>`;
+              }).join('')}
+            </div>
+            ${p !== undefined ? `<div class="text-[11px] font-mono text-emerald-300">💡 ${item.note}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pickR1(qIdx, oIdx) {
+      if (r1Picked[qIdx] !== undefined) return;
+      r1Picked[qIdx] = oIdx;
+      if (oIdx === R1_QUESTIONS[qIdx].ans) addPts(1);
+      renderRound1();
+    }
+
+    // ROUND 2 CLOZE DATA
+    const CLOZE_ANSWERS = [
+      'lived up to',
+      'cut down on',
+      'rolled out',
+      'iron out',
+      'narrowed down',
+      'ruled out',
+      'carry over',
+      'put it off'
+    ];
+    const WORD_BANK = ['iron out', 'put it off', 'lived up to', 'ruled out', 'rolled out', 'cut down on', 'narrowed down', 'carry over', 'phased out (decoy)', 'used to (decoy)'];
+    let activeBlank = 0;
+    let userBlanks = Array(8).fill('');
+    let clozeChecked = false;
+
+    function selectBlank(idx) {
+      activeBlank = idx;
+      renderCloze();
+    }
+
+    function chooseBankWord(word) {
+      if (activeBlank === null) return;
+      userBlanks[activeBlank] = word.replace(' (decoy)', '');
+      // Advance to next empty blank
+      const nextEmpty = userBlanks.findIndex((v, i) => i > activeBlank && !v);
+      if (nextEmpty !== -1) activeBlank = nextEmpty;
+      else {
+        const anyEmpty = userBlanks.findIndex(v => !v);
+        if (anyEmpty !== -1) activeBlank = anyEmpty;
+      }
+      clozeChecked = false;
+      renderCloze();
+    }
+
+    function blankBtn(idx) {
+      const val = userBlanks[idx];
+      const isSelected = activeBlank === idx;
+      let style = isSelected
+        ? 'border-purple-400 bg-purple-500/20 text-purple-200 ring-2 ring-purple-400/40'
+        : 'border-slate-600 bg-slate-950 text-sky-300';
+      if (clozeChecked) {
+        style = val === CLOZE_ANSWERS[idx]
+          ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200'
+          : 'border-rose-400 bg-rose-500/20 text-rose-200';
+      }
+      return `<button onclick="selectBlank(${idx})" class="inline-flex items-center px-2.5 py-0.5 mx-1 rounded-lg border font-mono font-bold text-xs sm:text-sm transition ${style}">[${idx + 1}] ${val || '________'}</button>`;
+    }
+
+    function renderCloze() {
+      const bankEl = document.getElementById('word-bank');
+      bankEl.innerHTML = WORD_BANK.map(w => {
+        const clean = w.replace(' (decoy)', '');
+        const used = userBlanks.includes(clean);
+        return `
+          <button onclick="chooseBankWord('${clean}')" class="px-3 py-1.5 rounded-xl font-mono font-bold text-xs border transition ${
+            used ? 'bg-slate-900 text-slate-500 border-slate-800' : 'bg-slate-800 hover:bg-purple-600 text-white border-slate-600'
+          }">${clean}</button>
+        `;
+      }).join('');
+
+      document.getElementById('cloze-passage').innerHTML = `
+        <p>1. "...for the most part, it’s ${blankBtn(0)} the hype, and they’ve completely ${blankBtn(1)} loading screens."</p>
+        <p>2. "The studio already ${blankBtn(2)} a 12GB day-one patch to ${blankBtn(3)} the worst crashes, and they’ve ${blankBtn(4)} the stuttering to a memory leak in crowd density."</p>
+        <p>3. "They’ve ${blankBtn(5)} a PC release until late next year, so you can’t ${blankBtn(6)} your console saves to Steam later. Otherwise, ${blankBtn(7)} for twelve months!"</p>
+      `;
+    }
+
+    let clozeAwarded = false;
+    function checkCloze() {
+      clozeChecked = true;
+      let right = 0;
+      userBlanks.forEach((v, i) => { if (v === CLOZE_ANSWERS[i]) right++; });
+      if (!clozeAwarded && right > 0) {
+        addPts(right);
+        clozeAwarded = true;
+      }
+      document.getElementById('cloze-feedback').textContent = `🎯 You nailed ${right} / 8 expressions! ${right < 8 ? 'Click any red blank to fix it and listen again!' : 'Perfect ear!'}`;
+      renderCloze();
+    }
+
+    // ROUND 3 TRUE/FALSE DATA
+    const TF_ITEMS = [
+      { s: '1. The reviewer thinks €80 for the standard edition is a bargain (cheap).', ans: false, why: 'False! He said "eighty euros feels pretty steep" (steep = expensive).' },
+      { s: '2. The day-one patch fixed 100% of the downtown rainstorm stuttering.', ans: false, why: 'False! It ironed out the worst crashes, and they narrowed down the stuttering to a crowd-density memory leak, so bugs still remain.' },
+      { s: '3. The studio confirmed there is zero chance of a PC release before late next year.', ans: true, why: 'True! "They’ve ruled out a PC release until late next year."' },
+      { s: '4. Players CAN transfer their PS5 cloud saves over to Steam next year.', ans: false, why: 'False! Listen for negative "can\'t": "cloud saves are locked... so you CAN\'T carry your progress over to Steam."' },
+      { s: '5. He recommends buying it now on PS5 ONLY if you already own a PS5 and want to avoid spoilers.', ans: true, why: 'True! Otherwise, he advises PC gamers to "put it off for twelve months."' }
+    ];
+    const tfPicked = {};
+
+    function renderTF() {
+      const host = document.getElementById('tf-list');
+      host.innerHTML = TF_ITEMS.map((item, idx) => {
+        const p = tfPicked[idx];
+        return `
+          <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs sm:text-sm text-slate-100 font-medium flex-1">${item.s}</div>
+            <div class="flex items-center gap-2">
+              <button onclick="pickTF(${idx}, true)" ${p !== undefined ? 'disabled' : ''}
+                class="px-3 py-1.5 rounded-xl text-xs font-mono font-bold border ${
+                  p === undefined ? 'bg-slate-950 hover:bg-slate-800 border-slate-700 text-emerald-300' :
+                  (item.ans === true ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200' : (p === true ? 'bg-rose-500/25 border-rose-400 text-rose-200' : 'opacity-40 border-slate-800'))
+                }">TRUE</button>
+              <button onclick="pickTF(${idx}, false)" ${p !== undefined ? 'disabled' : ''}
+                class="px-3 py-1.5 rounded-xl text-xs font-mono font-bold border ${
+                  p === undefined ? 'bg-slate-950 hover:bg-slate-800 border-slate-700 text-rose-300' :
+                  (item.ans === false ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200' : (p === false ? 'bg-rose-500/25 border-rose-400 text-rose-200' : 'opacity-40 border-slate-800'))
+                }">FALSE</button>
+            </div>
+            ${p !== undefined ? `<div class="w-full text-xs font-mono text-amber-300 pt-1">${item.why}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pickTF(idx, val) {
+      if (tfPicked[idx] !== undefined) return;
+      tfPicked[idx] = val;
+      if (val === TF_ITEMS[idx].ans) addPts(1);
+      renderTF();
+    }
+
+    // ROUND 4 CRITIC CHECKLIST
+    const CRITIC_VERBS = ['lived up to the hype', 'feels pretty steep', 'iron out the bugs', 'rolled out a patch', 'cut down on', 'put it off', 'capped at 60 FPS'];
+    const usedCritic = new Set();
+
+    function renderCriticChecklist() {
+      document.getElementById('critic-checklist').innerHTML = CRITIC_VERBS.map(v => {
+        const on = usedCritic.has(v);
+        return `
+          <button onclick="toggleCritic('${v}')" class="px-3 py-1.5 rounded-xl font-mono font-bold text-xs border transition ${
+            on ? 'bg-pink-500 text-white border-pink-300 shadow-lg' : 'bg-slate-950 text-slate-300 border-slate-700 hover:border-pink-400'
+          }">${on ? '🔥 ' : '⬜ '}${v}</button>
+        `;
+      }).join('');
+    }
+
+    function toggleCritic(v) {
+      if (!usedCritic.has(v)) {
+        usedCritic.add(v);
+        addPts(1);
+      } else {
+        usedCritic.delete(v);
+      }
+      renderCriticChecklist();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadVoices();
+      setTimeout(loadVoices, 400);
+      renderRound1();
+      renderCloze();
+      renderTF();
+      renderCriticChecklist();
+    });
+  </script>
+</body>
+</html>
