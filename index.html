@@ -541,14 +541,26 @@
       studentName: "Diego",
       lessonNumber: "Latest Lesson",
       lessonDate: "December 16, 2026",
-      lessonSubtitle: "Krisp AI Synced Transcript • 82 Turns • 4 Key Vocabulary Items",
+      lessonSubtitle: "Krisp AI Synced Transcript • 515 Turns • 11 Key Vocabulary Items",
       l1FlagAndLabel: "🇪🇸 Conexión en español:",
       heroHeadingHtml: `Welcome, Diego — Your <span class="text-autumn-700 italic font-semibold">Peaceful Sanctuary</span> for English Reflection`,
-      heroIntroText: "Here is your tidy transcript from December 16, 2026 with exact timestamps and 4 flagged B2–C2 vocabulary items ready for review.",
-      defaultSpotlightKey: "absolutely"
+      heroIntroText: "Here is your tidy transcript from December 16, 2026 with exact timestamps and 11 flagged B2–C2 vocabulary items ready for review.",
+      defaultSpotlightKey: "obviously"
     };
 
     const VOCAB_DB = {
+    "obviously":  {
+                      "word":  "obviously",
+                      "ipa":  "/ˈɒb.vi.əs.li/",
+                      "pos":  "adverb",
+                      "level":  "B2",
+                      "cat":  "abstract",
+                      "def":  "In a way that is easy to see or understand.",
+                      "quote":  "Speaker 1 (10:54): \"In England, they\u0027re super common. We have them just before Christmas dinner. And inside they have a gift and a joke and a hat. Those three t...\"",
+                      "es":  "obviously",
+                      "turnId":  "turn-139",
+                      "time":  "10:54"
+                  },
     "absolutely":  {
                        "word":  "absolutely",
                        "ipa":  "/ˌæb.səˈluːt.li/",
@@ -561,6 +573,42 @@
                        "turnId":  "turn-2",
                        "time":  "00:16"
                    },
+    "especially":  {
+                       "word":  "especially",
+                       "ipa":  "/ɪˈspeʃ.əl.i/",
+                       "pos":  "adverb",
+                       "level":  "B2",
+                       "cat":  "abstract",
+                       "def":  "Particularly; above all others.",
+                       "quote":  "Speaker 1 (09:05): \"All. That\u0027s useful for this time of year. Okay, especially for this time of year. Take turns is a very common saying. You can use this to sa...\"",
+                       "es":  "especially",
+                       "turnId":  "turn-133",
+                       "time":  "09:05"
+                   },
+    "actually":  {
+                     "word":  "actually",
+                     "ipa":  "/ˈæk.tʃu.ə.li/",
+                     "pos":  "adverb",
+                     "level":  "B2",
+                     "cat":  "abstract",
+                     "def":  "In fact or really—often used to clarify or gently correct.",
+                     "quote":  "Speaker 1 (05:40): \"No no actually i don\u0027t think we\u0027ve had this before i don\u0027t think we\u0027ve had rule out no no no i don\u0027t think so i\u0027m sure i\u0027m pretty sure it\u0027s ...\"",
+                     "es":  "actually",
+                     "turnId":  "turn-119",
+                     "time":  "05:40"
+                 },
+    "comfortable":  {
+                        "word":  "comfortable",
+                        "ipa":  "/ˈkʌm.fə.tə.bəl/",
+                        "pos":  "adjective",
+                        "level":  "B2",
+                        "cat":  "emotions",
+                        "def":  "Feeling relaxed, at ease, and free from stress.",
+                        "quote":  "Diego (04:34): \"Okay, settling is to be the last one. To get comfortable in a new place.\"",
+                        "es":  "comfortable",
+                        "turnId":  "turn-112",
+                        "time":  "04:34"
+                    },
     "experience":  {
                        "word":  "experience",
                        "ipa":  "/ɪkˈspɪə.ri.əns/",
@@ -596,7 +644,43 @@
                         "es":  "fair enough",
                         "turnId":  "turn-41",
                         "time":  "05:33"
-                    }
+                    },
+    "hang-out":  {
+                     "word":  "hang out",
+                     "ipa":  "/hæŋ aʊt/",
+                     "pos":  "phrasal verb",
+                     "level":  "B2",
+                     "cat":  "idioms",
+                     "def":  "To spend time relaxing or socializing casually.",
+                     "quote":  "Speaker 1 (60:48): \"To be honest, I\u0027ll probably put Barcelona on if it\u0027s happening now. Probably. And I thought, you know, in Spain, maybe it\u0027s because it\u0027s col...\"",
+                     "es":  "hang out",
+                     "turnId":  "turn-513",
+                     "time":  "60:48"
+                 },
+    "work-out":  {
+                     "word":  "work out",
+                     "ipa":  "/wɜːk aʊt/",
+                     "pos":  "phrasal verb",
+                     "level":  "B2",
+                     "cat":  "idioms",
+                     "def":  "To exercise, or to find a solution / turn out well.",
+                     "quote":  "Speaker 1 (10:54): \"In England, they\u0027re super common. We have them just before Christmas dinner. And inside they have a gift and a joke and a hat. Those three t...\"",
+                     "es":  "work out",
+                     "turnId":  "turn-139",
+                     "time":  "10:54"
+                 },
+    "schedule":  {
+                     "word":  "schedule",
+                     "ipa":  "/ˈʃed.juːl/",
+                     "pos":  "noun",
+                     "level":  "B2",
+                     "cat":  "rhythm",
+                     "def":  "A plan of times when events or tasks will happen.",
+                     "quote":  "Speaker 1 (51:16): \"Who was it to pause it? Yes. What do you mean? Sorry. Can I? Yeah, yeah, of course. Of course. Yeah. Well, you can, first, there\u0027s two ways....\"",
+                     "es":  "schedule",
+                     "turnId":  "turn-465",
+                     "time":  "51:16"
+                 }
 };
     const TRANSCRIPT_TURNS = [
     {
@@ -761,8 +845,8 @@
     },
     {
         "id":  "turn-21",
-        "chapterId":  "chap-2",
-        "chapterTitle":  "Chapter II • Core Discussion (03:18)",
+        "chapterId":  "",
+        "chapterTitle":  "",
         "speaker":  "Speaker 1",
         "time":  "03:18",
         "html":  "It\u0027s a tourist attraction. I\u0027ll put it there."
@@ -929,8 +1013,8 @@
     },
     {
         "id":  "turn-42",
-        "chapterId":  "chap-3",
-        "chapterTitle":  "Chapter III • Deep Dive \u0026 Vocabulary (05:47)",
+        "chapterId":  "",
+        "chapterTitle":  "",
         "speaker":  "Diego",
         "time":  "05:47",
         "html":  "What did you say?"
@@ -1049,8 +1133,8 @@
     },
     {
         "id":  "turn-57",
-        "chapterId":  "",
-        "chapterTitle":  "",
+        "chapterId":  "chap-2",
+        "chapterTitle":  "Chapter II • Core Discussion (07:40)",
         "speaker":  "Speaker 1",
         "time":  "07:43",
         "html":  "And so I finished that, but since I finished it, what I\u0027ve been doing is I\u0027ve been sorting out my networking on my computers. So I love to go to a cafe and play video games on my phone, but from my PC remote play. And so I have been rebuilding my remote play and you know, when it goes Oh my gosh, it\u0027s, it\u0027s absolutely, it works so well. When it goes into the mode, it changes everything that\u0027s happening on the PC. It puts it into performance mode. It chooses, I set up all different connections through Tailscale, Tailscale, direct Wi-Fi, local Wi-Fi, 5G cellular, everything is optimized. And oh, wow, yeah. Yeah, great, great. It\u0027s great. It\u0027s well worth it, well worth it. Okay, okay. What are you using? AI for yourself? Do you have any of your own projects? For."
@@ -1089,8 +1173,8 @@
     },
     {
         "id":  "turn-62",
-        "chapterId":  "chap-4",
-        "chapterTitle":  "Chapter IV • Wrap-Up \u0026 Next Steps (09:46)",
+        "chapterId":  "",
+        "chapterTitle":  "",
         "speaker":  "Diego",
         "time":  "09:46",
         "html":  "It was It was an easy very easy application I\u0027m looking for it sorry This gross application I was using no And now yes and now I I\u0027m building this application."
@@ -1254,6 +1338,3470 @@
         "speaker":  "Diego",
         "time":  "13:36",
         "html":  "One? Yes, the Sudlab."
+    },
+    {
+        "id":  "turn-83",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "00:00",
+        "html":  "Sorry about that. I keep on writing my own, like, libraries and plugins and refer to this, blah, blah, blah. But I have some vocabulary here, share, share."
+    },
+    {
+        "id":  "turn-84",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "00:15",
+        "html":  "Okay."
+    },
+    {
+        "id":  "turn-85",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "00:17",
+        "html":  "And hopefully you can see it well. And all you have to do is match the, uh, correct word on the left with the, explanation on the right. So, just let me know which one goes with which which. Okay."
+    },
+    {
+        "id":  "turn-86",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "00:45",
+        "html":  "Okay. I\u0027m thinking."
+    },
+    {
+        "id":  "turn-87",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "01:01",
+        "html":  "Yeah, that\u0027s okay."
+    },
+    {
+        "id":  "turn-88",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "01:28",
+        "html":  "Okay, let\u0027s see, what we got in start."
+    },
+    {
+        "id":  "turn-89",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "01:35",
+        "html":  "Sure thing."
+    },
+    {
+        "id":  "turn-90",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "01:36",
+        "html":  "Yes, I don\u0027t know."
+    },
+    {
+        "id":  "turn-91",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "01:53",
+        "html":  "It\u0027s okay to guess. Yeah. Yeah, it\u0027s okay to guess. Yeah."
+    },
+    {
+        "id":  "turn-92",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "01:58",
+        "html":  "Okay. Okay, meet the deadline, to do something earlier than needed."
+    },
+    {
+        "id":  "turn-93",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "02:21",
+        "html":  "Okay, to do something earlier than needed, yeah, oh, no. No, no, no, no, not quite."
+    },
+    {
+        "id":  "turn-94",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "02:29",
+        "html":  "Oh, to finish on time."
+    },
+    {
+        "id":  "turn-95",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "02:32",
+        "html":  "Yes, yes, exactly, to finish on time. Yeah."
+    },
+    {
+        "id":  "turn-96",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "02:35",
+        "html":  "But it\u0027s more or less the same."
+    },
+    {
+        "id":  "turn-97",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "02:38",
+        "html":  "Not quite. To get ahead, get ahead of is to finish something earlier. Yeah, because it\u0027s before you\u0027re supposed to, but the deadline is."
+    },
+    {
+        "id":  "turn-98",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "02:53",
+        "html":  "When you\u0027re supposed to. To go before, huh?"
+    },
+    {
+        "id":  "turn-99",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "02:56",
+        "html":  "Yeah, yeah, exactly."
+    },
+    {
+        "id":  "turn-100",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "02:59",
+        "html":  "Okay, put my money on is to say something is not possible."
+    },
+    {
+        "id":  "turn-101",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "03:12",
+        "html":  "No, no, no. Why would you put your money on something in sports? Why would you put your money on something?"
+    },
+    {
+        "id":  "turn-102",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "03:25",
+        "html":  "Ah, to bet some that\u0027s something will succeed."
+    },
+    {
+        "id":  "turn-103",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "03:29",
+        "html":  "Yeah, exactly. Yeah, exactly. Will you do the EuroMillions this New Year\u0027s? Will you do the EuroMillions? Will you play the EuroLottery this New Year\u0027s or Christmas? It\u0027ll be huge, right? Normally it\u0027s huge. Probably."
+    },
+    {
+        "id":  "turn-104",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "03:45",
+        "html":  "Do you know that my best friend will need 2 years ago?"
+    },
+    {
+        "id":  "turn-105",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "03:52",
+        "html":  "No way. No way. Good for him. Good for him. Did he win a."
+    },
+    {
+        "id":  "turn-106",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "03:57",
+        "html":  "Lot? You probably don\u0027t know him."
+    },
+    {
+        "id":  "turn-107",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "04:01",
+        "html":  "No, no, no, no, no. But did he, did he win a substantial?"
+    },
+    {
+        "id":  "turn-108",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "04:07",
+        "html":  "I\u0027m rude."
+    },
+    {
+        "id":  "turn-109",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "04:08",
+        "html":  "Good. You know. Yeah, yeah. Good for him. Good for him. What country does he live in? Eh? Do you know where he lives?"
+    },
+    {
+        "id":  "turn-110",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "04:19",
+        "html":  "He lives in Madrid."
+    },
+    {
+        "id":  "turn-111",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "04:21",
+        "html":  "Ah, yes, nice, nice. Okay."
+    },
+    {
+        "id":  "turn-112",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "04:34",
+        "html":  "Okay, settling is to be the last one. To get \u003cspan class=\"vocab-mark\" data-vkey=\"comfortable\" onclick=\"inspectVocab(\u0027comfortable\u0027)\"\u003ecomfortable\u003c/span\u003e in a new place."
+    },
+    {
+        "id":  "turn-113",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "04:41",
+        "html":  "Exactly."
+    },
+    {
+        "id":  "turn-114",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "04:51",
+        "html":  "Tu slow down gradually before yes is rule out."
+    },
+    {
+        "id":  "turn-115",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "04:59",
+        "html":  "Rule out is which one."
+    },
+    {
+        "id":  "turn-116",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "05:00",
+        "html":  "To slow down gradually."
+    },
+    {
+        "id":  "turn-117",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "05:04",
+        "html":  "To slow down gradually no no no to rule out rule out rule out this is this is rule out when you literally it means to like put a line through something you put a line through something."
+    },
+    {
+        "id":  "turn-118",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "05:22",
+        "html":  "I think yes we had seen this meaning before. The first one to do something one."
+    },
+    {
+        "id":  "turn-119",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "05:40",
+        "html":  "No no \u003cspan class=\"vocab-mark\" data-vkey=\"actually\" onclick=\"inspectVocab(\u0027actually\u0027)\"\u003eactually\u003c/span\u003e i don\u0027t think we\u0027ve had this before i don\u0027t think we\u0027ve had rule out no no no i don\u0027t think so i\u0027m sure i\u0027m pretty sure it\u0027s new rule out."
+    },
+    {
+        "id":  "turn-120",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "05:57",
+        "html":  "I think i i\u0027ve seen it before i don\u0027t remember okay."
+    },
+    {
+        "id":  "turn-121",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "06:03",
+        "html":  "So rule outs is yeah to say something is not possible okay but it\u0027s not to say it\u0027s impossible."
+    },
+    {
+        "id":  "turn-122",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "06:13",
+        "html":  "Okay."
+    },
+    {
+        "id":  "turn-123",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "06:14",
+        "html":  "So i\u0027ll give you an idea you have your team okay you have your subordinates yeah and and they\u0027re talking and they\u0027re that you\u0027re trying to come up with a plan and one of them says oh i think we should do do it this way and you go i\u0027m gonna rule that out okay because of some consideration some things within the company i\u0027m gonna rule it out and they go okay we go a different way so it\u0027s not impossible you\u0027re just saying we can\u0027t go in that direction but."
+    },
+    {
+        "id":  "turn-124",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "06:45",
+        "html":  "You don\u0027t know Alejandro 100%."
+    },
+    {
+        "id":  "turn-125",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "06:51",
+        "html":  "You know why oh you you probably know why when you rule something out it\u0027s basically because of your experience or you get you\u0027ve been told something."
+    },
+    {
+        "id":  "turn-126",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "07:01",
+        "html":  "Okay. These three, I don\u0027t really know."
+    },
+    {
+        "id":  "turn-127",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "07:27",
+        "html":  "So, let\u0027s start with, which one do you think the grass is greener? Grass is greener."
+    },
+    {
+        "id":  "turn-128",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "07:37",
+        "html":  "Other places, it\u0027s always seemed better."
+    },
+    {
+        "id":  "turn-129",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "07:40",
+        "html":  "Exactly. The other place always seems better. So the reason we say the grass is greener is because when you look at your neighbor\u0027s garden, because in England we have gardens, we have grass. Oh, my neighbor\u0027s garden is greener, right? My neighbor\u0027s garden is greener. Something is always better. But it\u0027s not true, right? It\u0027s not true. Yeah. Yeah, you\u0027re always chasing something. Okay. So what about take turns? Which one do you think take turns is?"
+    },
+    {
+        "id":  "turn-130",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "08:11",
+        "html":  "I think going down is to slow down gradually before a break."
+    },
+    {
+        "id":  "turn-131",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "08:17",
+        "html":  "Exactly. So now normally companies are winding down. They\u0027re in a wind down. They\u0027re winding down companies for Christmas. And then take turns. Imagine. Yeah. So it has two meanings. The first meaning is, you know, when you were younger and you played video games or you play FIFA, right, with your friends and you take turns, right? So one person plays, then another person. One after the other. And so it\u0027s to do something one after the other. Normally with people, people take turns. Children, okay? Yeah, yeah. Which ones? So you didn\u0027t know wind down. Okay, that\u0027s..."
+    },
+    {
+        "id":  "turn-132",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "09:04",
+        "html":  "No, yeah, no, that\u0027s."
+    },
+    {
+        "id":  "turn-133",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "09:05",
+        "html":  "All. That\u0027s useful for this time of year. Okay, \u003cspan class=\"vocab-mark\" data-vkey=\"especially\" onclick=\"inspectVocab(\u0027especially\u0027)\"\u003eespecially\u003c/span\u003e for this time of year. Take turns is a very common saying. You can use this to say to children, to people, just take turns. We\u0027ll take turns. Or say if you and your girlfriend and another couple you cook for each other, you have dinners together, you can say we take turns cooking. Or even you and your girlfriend, we take turns cooking or we take turns hosting. Okay. Okay. Rule outs is a very good one for work. We can\u0027t, we can\u0027t think about that. That possibility is not an option. Okay. I\u0027m going to rule out going to Denmark on holiday. Okay. I\u0027m going to rule out going to Denmark. I\u0027m going to rule out going to China, right? For example. Cecil A. You were correct. Yeah. Put my money on. So literally, who would you."
+    },
+    {
+        "id":  "turn-134",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "10:03",
+        "html":  "I know that meaning, man. Yeah, yeah."
+    },
+    {
+        "id":  "turn-135",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "10:06",
+        "html":  "Can I head up, right? Finish before. Finish before. Meet a deadline. On the deadline. Okay. You met the deadline. The grass is greener. Okay. Like I said, the neighbor\u0027s garden is always better. Right. It\u0027s not true. It just seems it that way. Okay. Okay, good. Okay. Next. We\u0027re just going to do a few of these. But have some crackers. Do you know what Christmas crackers are?"
+    },
+    {
+        "id":  "turn-136",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "10:39",
+        "html":  "Yeah."
+    },
+    {
+        "id":  "turn-137",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "10:40",
+        "html":  "Cool, cool, cool. Do you have them at Christmas dinner? Yeah. Do you have crackers at Christmas dinner? These crackers? No. So please can you..."
+    },
+    {
+        "id":  "turn-138",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "10:51",
+        "html":  "It\u0027s not very common here."
+    },
+    {
+        "id":  "turn-139",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "10:54",
+        "html":  "In England, they\u0027re super common. We have them just before Christmas dinner. And inside they have a gift and a joke and a hat. Those three things. And the jokes are very bad. Okay. So can you choose one of these? And we\u0027re going to get a joke and then we\u0027re going to see if you it\u0027s okay if you don\u0027t know the answer because it\u0027s just a joke, right? But we\u0027re going to see if you can \u003cspan class=\"vocab-mark\" data-vkey=\"work-out\" onclick=\"inspectVocab(\u0027work-out\u0027)\"\u003ework out\u003c/span\u003e the meaning a little bit. Okay. And they\u0027re \u003cspan class=\"vocab-mark\" data-vkey=\"obviously\" onclick=\"inspectVocab(\u0027obviously\u0027)\"\u003eobviously\u003c/span\u003e Christmas themed. So, which one would you like?"
+    },
+    {
+        "id":  "turn-140",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "11:28",
+        "html":  "Three, for example."
+    },
+    {
+        "id":  "turn-141",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "11:29",
+        "html":  "Yeah, sure thing. So, what do you get if you cross a bell with a skunk? And do."
+    },
+    {
+        "id":  "turn-142",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "11:39",
+        "html":  "You know."
+    },
+    {
+        "id":  "turn-143",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "11:39",
+        "html":  "What a."
+    },
+    {
+        "id":  "turn-144",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "11:39",
+        "html":  "Skunk."
+    },
+    {
+        "id":  "turn-145",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "11:40",
+        "html":  "No problem. A skunk is a mammal, an animal. Like a small bear, kind of. And it\u0027s black, and it\u0027s a bit white, and it stinks. It shoots gas out, and people are like, oh!."
+    },
+    {
+        "id":  "turn-146",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "12:01",
+        "html":  "I know."
+    },
+    {
+        "id":  "turn-147",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "12:02",
+        "html":  "Yeah, yeah. So what do you think the joke is? It\u0027s okay if you don\u0027t know, because we\u0027ll go through the meaning."
+    },
+    {
+        "id":  "turn-148",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "12:09",
+        "html":  "I don\u0027t really know."
+    },
+    {
+        "id":  "turn-149",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "12:11",
+        "html":  "So here we go."
+    },
+    {
+        "id":  "turn-150",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "12:14",
+        "html":  "Okay. So."
+    },
+    {
+        "id":  "turn-151",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "12:16",
+        "html":  "Why is it funny?"
+    },
+    {
+        "id":  "turn-152",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "12:20",
+        "html":  "Because the skunk is made very bad."
+    },
+    {
+        "id":  "turn-153",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "12:29",
+        "html":  "Yeah, yeah, exactly. Yeah, it\u0027s Jingle Bells, right? Jingle Bells. Yeah."
+    },
+    {
+        "id":  "turn-154",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "12:33",
+        "html":  "Yeah, yeah."
+    },
+    {
+        "id":  "turn-155",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "12:35",
+        "html":  "Good, good, good. And which one would you like next? Eight. Eight. Okay, very good. What do snowmen eat for breakfast?"
+    },
+    {
+        "id":  "turn-156",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "12:49",
+        "html":  "Snowmen."
+    },
+    {
+        "id":  "turn-157",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "12:51",
+        "html":  "What do snowmen eat for breakfast? You may have eaten this. You might have eaten it as a child, maybe. I don\u0027t know. It\u0027s okay, here we go. Do you know this cereal, Frosties?"
+    },
+    {
+        "id":  "turn-158",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "13:09",
+        "html":  "Yeah. Yeah."
+    },
+    {
+        "id":  "turn-159",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "13:11",
+        "html":  "Yeah. So why is it."
+    },
+    {
+        "id":  "turn-160",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "13:13",
+        "html":  "Funny? Ah, it\u0027s normal."
+    },
+    {
+        "id":  "turn-161",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "13:14",
+        "html":  "Yeah, yeah. Why is it funny?"
+    },
+    {
+        "id":  "turn-162",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "13:20",
+        "html":  "Because of the meaning, no?"
+    },
+    {
+        "id":  "turn-163",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "13:23",
+        "html":  "Because there\u0027s a snowman called Frosty. Snowman. There\u0027s a famous snowman called Frosty. Frosty the snowman."
+    },
+    {
+        "id":  "turn-164",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "13:32",
+        "html":  "I didn\u0027t catch it then."
+    },
+    {
+        "id":  "turn-165",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "13:34",
+        "html":  "No problem at all. No problem at all. Okay. One last one. Which one would you like? Which number?"
+    },
+    {
+        "id":  "turn-166",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "13:41",
+        "html":  "Five."
+    },
+    {
+        "id":  "turn-167",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "13:42",
+        "html":  "Five. Okay, here we go. Why is it why is it always so cold at Christmas? Why? Yeah, exactly. Yeah, yeah, exactly. Good, good, good. Okay. And why is it funny? Why is it funny?"
+    },
+    {
+        "id":  "turn-168",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "14:04",
+        "html":  "Because it means so cold, no?"
+    },
+    {
+        "id":  "turn-169",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "14:08",
+        "html":  "Yeah, because it\u0027s December and it\u0027s December."
+    },
+    {
+        "id":  "turn-170",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "14:10",
+        "html":  "Low temperatures."
+    },
+    {
+        "id":  "turn-171",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "14:11",
+        "html":  "Yeah. Okay, good, good, good, good. All right, all right. Moving on next. So we have this. How do I copy it again? What can I copy it?"
+    },
+    {
+        "id":  "turn-172",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "14:43",
+        "html":  "I just bought my new car."
+    },
+    {
+        "id":  "turn-173",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "14:47",
+        "html":  "You want a new car?"
+    },
+    {
+        "id":  "turn-174",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "14:49",
+        "html":  "Yeah. Finally."
+    },
+    {
+        "id":  "turn-175",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "14:51",
+        "html":  "Oh, nice, nice. Which car was it again?"
+    },
+    {
+        "id":  "turn-176",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "14:54",
+        "html":  "BYD."
+    },
+    {
+        "id":  "turn-177",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "14:56",
+        "html":  "Oh, nice. Ah, yes, yes. How is it?"
+    },
+    {
+        "id":  "turn-178",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "14:59",
+        "html":  "No, I follow, I just paid. I\u0027m probably the next week. I will go. Yes, to catch it."
+    },
+    {
+        "id":  "turn-179",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "15:13",
+        "html":  "So awesome. That\u0027s absolutely awesome. And is it possible? What\u0027s the range on the car? What\u0027s the range on the car?"
+    },
+    {
+        "id":  "turn-180",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "15:25",
+        "html":  "The."
+    },
+    {
+        "id":  "turn-181",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "15:26",
+        "html":  "Weight. Range. The range."
+    },
+    {
+        "id":  "turn-182",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "15:30",
+        "html":  "What do you mean?"
+    },
+    {
+        "id":  "turn-183",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "15:31",
+        "html":  "Range. Oh, sorry. One second. Is how far it can go. How far? Yeah, yeah. How far?"
+    },
+    {
+        "id":  "turn-184",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "15:44",
+        "html":  "You mean the kilometers, no?"
+    },
+    {
+        "id":  "turn-185",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "15:47",
+        "html":  "Yeah."
+    },
+    {
+        "id":  "turn-186",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "15:49",
+        "html":  "It said that. 1000 kilometers."
+    },
+    {
+        "id":  "turn-187",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "15:55",
+        "html":  "Oh, wow."
+    },
+    {
+        "id":  "turn-188",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "15:57",
+        "html":  "Or but you mean the velocity, no?"
+    },
+    {
+        "id":  "turn-189",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "16:03",
+        "html":  "No, no, no, like in one charge, how far can it go?"
+    },
+    {
+        "id":  "turn-190",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "16:08",
+        "html":  "100 kilometers, no, 1000."
+    },
+    {
+        "id":  "turn-191",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "16:11",
+        "html":  "Wow, wow, that\u0027s really good."
+    },
+    {
+        "id":  "turn-192",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "16:16",
+        "html":  "1000, 100. Like something like that."
+    },
+    {
+        "id":  "turn-193",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "16:21",
+        "html":  "Do they drive themselves? Do BYDs drive themselves in Europe? Is it self-driving?"
+    },
+    {
+        "id":  "turn-194",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "16:32",
+        "html":  "No, here in Spain it\u0027s impossible."
+    },
+    {
+        "id":  "turn-195",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "16:39",
+        "html":  "In Vietnam as well."
+    },
+    {
+        "id":  "turn-196",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "16:41",
+        "html":  "For sure. Yeah, you know. Yeah."
+    },
+    {
+        "id":  "turn-197",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "16:43",
+        "html":  "It\u0027s too crazy."
+    },
+    {
+        "id":  "turn-198",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "16:43",
+        "html":  "In the UK, I think it\u0027s the same, no?"
+    },
+    {
+        "id":  "turn-199",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "16:48",
+        "html":  "I think it\u0027s okay. You can drive a little bit, I think."
+    },
+    {
+        "id":  "turn-200",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "16:51",
+        "html":  "Yes, yeah, in some countries you can use a little, I think."
+    },
+    {
+        "id":  "turn-201",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "16:58",
+        "html":  "Yeah, exactly. Oh, motorways. We can use it on motorways. Yeah. Here we go. Sorry, it\u0027s not. As nice as blink. Here we go. So you should be able to see the canvas. The watch. The canvas. Can you see the..."
+    },
+    {
+        "id":  "turn-202",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "17:16",
+        "html":  "Ah, yeah, yeah, yeah."
+    },
+    {
+        "id":  "turn-203",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "17:17",
+        "html":  "Yeah, okay, let me just tie this up. Okay. Right, it\u0027s a bit, a little bit messy this week, but it should be okay. Well, no, no, no, one second. Okay, flush this up. See, ah, that\u0027s why there\u0027s no F. Ugh. There we go. I\u0027m just tidying it up. It got a bit wonky. Because obviously I made a program, but Vibe coded it to make it easier but it\u0027s not easier. Set the response. Okay, here we go, here we go. So same as last week, but this is different. Okay, this one. So let me just get my list. Oh, okay. Can I do that? Okay. So here we go. Peace best old. Peace best old."
+    },
+    {
+        "id":  "turn-204",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "18:54",
+        "html":  "What do you say?"
+    },
+    {
+        "id":  "turn-205",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "18:56",
+        "html":  "Peace best. No, no, no, not at all. Peace best old."
+    },
+    {
+        "id":  "turn-206",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "19:14",
+        "html":  "At best repeat."
+    },
+    {
+        "id":  "turn-207",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "19:18",
+        "html":  "Peace best old. Oh, sorry, I should get closer."
+    },
+    {
+        "id":  "turn-208",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "19:24",
+        "html":  "Best."
+    },
+    {
+        "id":  "turn-209",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "19:27",
+        "html":  "Best old. Peace best old. Old. Peace best old. Very good, very good. Next one. Choose though cat. Choose though cat. Though, uh, though cat. Choose though cat. Choose though cat. Choose though cat. Choose good, good. So you\u0027ve got one, two mistakes there. Choose though cat. Yeah. Choose though cat."
+    },
+    {
+        "id":  "turn-210",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "20:25",
+        "html":  "Choose."
+    },
+    {
+        "id":  "turn-211",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "20:26",
+        "html":  "Though."
+    },
+    {
+        "id":  "turn-212",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "20:27",
+        "html":  "Cat."
+    },
+    {
+        "id":  "turn-213",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "20:29",
+        "html":  "Exactly, yeah, yeah. And one more mistake. Choose though cat. Choose though cat. Exactly. Good job, good job. So one second, let me. Praying the notepad. One second. Though."
+    },
+    {
+        "id":  "turn-214",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "20:53",
+        "html":  "What is d6 though?"
+    },
+    {
+        "id":  "turn-215",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "20:56",
+        "html":  "Though, so you know when you make pizza? Yeah. You know the thing? The dough? You know, and they... It\u0027s that thing. That\u0027s the dough. That\u0027s the dough. Dough the bread, dough the pizza, dough. Yeah, yeah. Anything else I guess dough? Yeah, pasta. Pasta dough as well. Yeah. Okay, next one. Oh, very yes peace. Very yes peace. Very yes peace. Very yes peace. Very yes peace. Okay, you have one mistake. Very yes peace."
+    },
+    {
+        "id":  "turn-216",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "21:50",
+        "html":  "Okay, okay. Entendi."
+    },
+    {
+        "id":  "turn-217",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "21:57",
+        "html":  "B1. Yeah, yeah, exactly. Good job, though. Very good job. Okay. Next, we have... Okay. Juice They Rice Art. Juice They Rice Art. Juice They Rice Art. Juice They Rice Art."
+    },
+    {
+        "id":  "turn-218",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "22:32",
+        "html":  "Rice L."
+    },
+    {
+        "id":  "turn-219",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "22:36",
+        "html":  "Juice They Rice Art."
+    },
+    {
+        "id":  "turn-220",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "22:42",
+        "html":  "One moment. Now it\u0027s juice, no? Yeah."
+    },
+    {
+        "id":  "turn-221",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "22:49",
+        "html":  "Sorry, sorry, sorry, Vietnamese. No, no, no, no. You already have juice. You already have juice first. Yeah, sorry, juice, they, rice, art."
+    },
+    {
+        "id":  "turn-222",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "23:02",
+        "html":  "Rice, yeah, that\u0027s the one. Cifer."
+    },
+    {
+        "id":  "turn-223",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "23:05",
+        "html":  "Good, good. And then juice, they, rice, art. Juice, they, rice, art. Arpon. Juice, they, rice, art."
+    },
+    {
+        "id":  "turn-224",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "23:24",
+        "html":  "Okay."
+    },
+    {
+        "id":  "turn-225",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "23:25",
+        "html":  "Good, yep, very good, very good, yep. Okay."
+    },
+    {
+        "id":  "turn-226",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "23:31",
+        "html":  "Now it\u0027s difficult to find."
+    },
+    {
+        "id":  "turn-227",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "23:35",
+        "html":  "Which one? Yeah, sorry, sorry, let me, let me, I can quickly tie this up."
+    },
+    {
+        "id":  "turn-228",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "23:43",
+        "html":  "Maybe if you, if you, maybe, got prompt in."
+    },
+    {
+        "id":  "turn-229",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "23:48",
+        "html":  "ChatGPT. Yeah, yeah, yeah, exactly."
+    },
+    {
+        "id":  "turn-230",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "23:54",
+        "html":  "Now I\u0027m like a snake."
+    },
+    {
+        "id":  "turn-231",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "23:57",
+        "html":  "Yeah, yeah, easier to paste into canvas they are not. Separated. World only. Okay. No problem, Utsu. Should I do it now? Yeah. Who did I last do this with? The last student I did this with was he\u0027s from Thailand. And pharmacist actually, a pharmacist. And he\u0027s quite effective, this one. He couldn\u0027t do, he couldn\u0027t really pinpoint anything, but just going over it, because the next step is that you take the ones that you didn\u0027t do, you know, you didn\u0027t, that you didn\u0027t do well in, and then we concentrate on them. Here we go. So what\u0027s it giving me now?"
+    },
+    {
+        "id":  "turn-232",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "25:07",
+        "html":  "But I think I really make mistakes in very similar words."
+    },
+    {
+        "id":  "turn-233",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "25:16",
+        "html":  "Yeah, yes, but yeah, exactly, exactly. But some of the words you don\u0027t know. So, for example, if you didn\u0027t know what dough meant, then you\u0027re going to get confused with the other though or something. I do the same in Vietnamese, right? I think it\u0027s something, but it\u0027s actually something else."
+    },
+    {
+        "id":  "turn-234",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "25:43",
+        "html":  "Not sure whether."
+    },
+    {
+        "id":  "turn-235",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "25:46",
+        "html":  "Okay, let\u0027s go over this."
+    },
+    {
+        "id":  "turn-236",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "25:50",
+        "html":  "Okay. Okay."
+    },
+    {
+        "id":  "turn-237",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "25:54",
+        "html":  "Is that the right one? Okay. Yeah, yeah, it\u0027s right."
+    },
+    {
+        "id":  "turn-238",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "25:58",
+        "html":  "Okay. I do assume."
+    },
+    {
+        "id":  "turn-239",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "26:03",
+        "html":  "Okay, this one is Old Doe Yes Peace. Old Doe Yes Peace. Old Doe Yes Peace."
+    },
+    {
+        "id":  "turn-240",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "26:22",
+        "html":  "Now it\u0027s."
+    },
+    {
+        "id":  "turn-241",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "26:23",
+        "html":  "T6, no?"
+    },
+    {
+        "id":  "turn-242",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "26:26",
+        "html":  "What\u0027s the next one?"
+    },
+    {
+        "id":  "turn-243",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "26:27",
+        "html":  "Yes, peace. Old Doe Yes Peace."
+    },
+    {
+        "id":  "turn-244",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "26:34",
+        "html":  "Doe, I think, D, you know."
+    },
+    {
+        "id":  "turn-245",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "26:41",
+        "html":  "Old Doe Yes Peace. Where is it? Where is it? Okay."
+    },
+    {
+        "id":  "turn-246",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "26:54",
+        "html":  "Yeah. Peace."
+    },
+    {
+        "id":  "turn-247",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "26:56",
+        "html":  "Yeah, oh, do, yes, peace."
+    },
+    {
+        "id":  "turn-248",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "27:02",
+        "html":  "Peace, okay."
+    },
+    {
+        "id":  "turn-249",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "27:07",
+        "html":  "Oh, do, yeah, exactly. See, you\u0027re already auto-correcting yourself before you even get to, yeah, yeah. Here we go, next one. Okay, that one\u0027s okay."
+    },
+    {
+        "id":  "turn-250",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "27:19",
+        "html":  "Very, the other is soul, no?"
+    },
+    {
+        "id":  "turn-251",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "27:22",
+        "html":  "Yeah, though, although, do you know what, do you use though, like, although, uh, he has no legs. But."
+    },
+    {
+        "id":  "turn-252",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "27:32",
+        "html":  "More, I use although, no?"
+    },
+    {
+        "id":  "turn-253",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "27:35",
+        "html":  "Yeah, although, yeah. Though he didn\u0027t have any legs, he still went to the shops. Yeah, yeah. It\u0027s like kind of like however, right? Connecting word however. Okay, very at they bag."
+    },
+    {
+        "id":  "turn-254",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "27:52",
+        "html":  "Okay."
+    },
+    {
+        "id":  "turn-255",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "27:53",
+        "html":  "Very at they bag. Very Yeah, no problem. Very at they bag."
+    },
+    {
+        "id":  "turn-256",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "28:07",
+        "html":  "One moment, please."
+    },
+    {
+        "id":  "turn-257",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "28:10",
+        "html":  "What is it? Very at they bag."
+    },
+    {
+        "id":  "turn-258",
+        "chapterId":  "chap-3",
+        "chapterTitle":  "Chapter III • Deep Dive \u0026 Vocabulary (28:16)",
+        "speaker":  "Diego",
+        "time":  "28:16",
+        "html":  "But I can\u0027t find at."
+    },
+    {
+        "id":  "turn-259",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "28:23",
+        "html":  "Very at they bag. Okay."
+    },
+    {
+        "id":  "turn-260",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "28:29",
+        "html":  "Okay, B5, no?"
+    },
+    {
+        "id":  "turn-261",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "28:34",
+        "html":  "Yeah. Very at they bag."
+    },
+    {
+        "id":  "turn-262",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "28:42",
+        "html":  "And the last one?"
+    },
+    {
+        "id":  "turn-263",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "28:45",
+        "html":  "Very at they bag."
+    },
+    {
+        "id":  "turn-264",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "28:51",
+        "html":  "Can you repeat the last one?"
+    },
+    {
+        "id":  "turn-265",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "28:53",
+        "html":  "Yeah, no problem. Very at they bag."
+    },
+    {
+        "id":  "turn-266",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "28:59",
+        "html":  "Bag, okay."
+    },
+    {
+        "id":  "turn-267",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "29:07",
+        "html":  "Good, yeah, very good, very good. Okay, next one."
+    },
+    {
+        "id":  "turn-268",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "29:15",
+        "html":  "Okay, I\u0027m too late because I don\u0027t, I don\u0027t find it."
+    },
+    {
+        "id":  "turn-269",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "29:26",
+        "html":  "Back old use day. Back old use day."
+    },
+    {
+        "id":  "turn-270",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "29:36",
+        "html":  "Back old okay."
+    },
+    {
+        "id":  "turn-271",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "29:42",
+        "html":  "Can you repeat? Yeah, no problem. Back old use day. Back old use day. Back old use day. Where is it? Can you repeat, please? Yeah, no problem. Back old use day."
+    },
+    {
+        "id":  "turn-272",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "30:14",
+        "html":  "Use or use?"
+    },
+    {
+        "id":  "turn-273",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "30:16",
+        "html":  "What do you think? Which one do you think it is? Back old use day."
+    },
+    {
+        "id":  "turn-274",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "30:23",
+        "html":  "Use dina."
+    },
+    {
+        "id":  "turn-275",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "30:26",
+        "html":  "Yeah, yeah, yeah. Yeah, very good, very good."
+    },
+    {
+        "id":  "turn-276",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "30:30",
+        "html":  "And the last one?"
+    },
+    {
+        "id":  "turn-277",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "30:32",
+        "html":  "Day."
+    },
+    {
+        "id":  "turn-278",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "30:33",
+        "html":  "Day, no? A6."
+    },
+    {
+        "id":  "turn-279",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "30:35",
+        "html":  "Yeah, very good. B6, yeah, B6, B6."
+    },
+    {
+        "id":  "turn-280",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "30:47",
+        "html":  "B6, ah, day, day."
+    },
+    {
+        "id":  "turn-281",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "30:49",
+        "html":  "Yeah, yeah, yeah, yeah. Okay, sorry. Sorry, sorry. One second, day, day. Okay, next."
+    },
+    {
+        "id":  "turn-282",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "30:56",
+        "html":  "Some days I can\u0027t hear."
+    },
+    {
+        "id":  "turn-283",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "31:01",
+        "html":  "Fine, no? Oh, sorry, sorry. Next one, price old cat yes doe."
+    },
+    {
+        "id":  "turn-284",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "31:13",
+        "html":  "Okay, can you repeat?"
+    },
+    {
+        "id":  "turn-285",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "31:15",
+        "html":  "Price old cat yes doe."
+    },
+    {
+        "id":  "turn-286",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "31:20",
+        "html":  "Now it\u0027s difficult."
+    },
+    {
+        "id":  "turn-287",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "31:27",
+        "html":  "Price. Old cat."
+    },
+    {
+        "id":  "turn-288",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "31:31",
+        "html":  "We have the same the other day."
+    },
+    {
+        "id":  "turn-289",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "31:34",
+        "html":  "Yeah, yeah, yeah. Oh, no, no, no, no, not quite, not quite, not quite, yeah. Some of them are purpose, I purposely picked a few of them. And then the next one is the next slot. Price, old cap, yes, dough. Can you repeat? Yeah, no problem. Price, old cap, yes, dough."
+    },
+    {
+        "id":  "turn-290",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "32:04",
+        "html":  "Another time."
+    },
+    {
+        "id":  "turn-291",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "32:05",
+        "html":  "Please. Yeah, no problem. Price, old cap, yes."
+    },
+    {
+        "id":  "turn-292",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "32:10",
+        "html":  "Dough."
+    },
+    {
+        "id":  "turn-293",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "32:12",
+        "html":  "Okay. Price, old cap, yes, dough."
+    },
+    {
+        "id":  "turn-294",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "32:20",
+        "html":  "Another time, please."
+    },
+    {
+        "id":  "turn-295",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "32:21",
+        "html":  "Yeah, price, old cap, yes, dough."
+    },
+    {
+        "id":  "turn-296",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "32:26",
+        "html":  "I think it\u0027s B2."
+    },
+    {
+        "id":  "turn-297",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "32:30",
+        "html":  "Okay. Price, old cap, yes, dough."
+    },
+    {
+        "id":  "turn-298",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "32:36",
+        "html":  "Yes, now I think, okay, what is."
+    },
+    {
+        "id":  "turn-299",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "32:42",
+        "html":  "Price, old cap, yes, dough. Price, old cap, yes, dough. Price, cap, sorry, price, old cap, yes, dough. Okay, you\u0027ve got one mistake. That one was correct for dough, D6. D6 was correct. Ah, yeah. Yeah. But you do have one mistake. Price, old, cap, yes."
+    },
+    {
+        "id":  "turn-300",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "33:21",
+        "html":  "Price."
+    },
+    {
+        "id":  "turn-301",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "33:23",
+        "html":  "Price is okay. Price is okay."
+    },
+    {
+        "id":  "turn-302",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "33:25",
+        "html":  "Okay, okay."
+    },
+    {
+        "id":  "turn-303",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "33:27",
+        "html":  "Price, old, cap, yes, dough."
+    },
+    {
+        "id":  "turn-304",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "33:34",
+        "html":  "Can you repeat another."
+    },
+    {
+        "id":  "turn-305",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "33:35",
+        "html":  "Time? Yeah, no problem. Price, old, cap, yes, dough. Price, old, cap, yes, dough. A2. Yes, exactly, exactly."
+    },
+    {
+        "id":  "turn-306",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "33:55",
+        "html":  "They are basic, yeah."
+    },
+    {
+        "id":  "turn-307",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "33:57",
+        "html":  "Yes, yes, yes. Okay, good, very good, very good. You\u0027re getting D6 down. D6 is getting good, though and dough. Yeah. Though, though, yeah. Okay, next one. It\u0027s good, it\u0027s good. Because you\u0027re not going to forget, right? I mean, it\u0027s going to scar you now. Yeah, yeah. Rise, bag, shoes, vest, though. Rise, bag, shoes, vest, though."
+    },
+    {
+        "id":  "turn-308",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "34:35",
+        "html":  "It\u0027s difficult."
+    },
+    {
+        "id":  "turn-309",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "34:37",
+        "html":  "Yeah, yeah. Rise, bag, shoes."
+    },
+    {
+        "id":  "turn-310",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "34:41",
+        "html":  "Before."
+    },
+    {
+        "id":  "turn-311",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "34:44",
+        "html":  "Very good, very good. Rise, bag, shoes, vest, though. Rise, bag, shoes, vest, though. Good. Rise, bag, shoes, vest, though."
+    },
+    {
+        "id":  "turn-312",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "35:10",
+        "html":  "Vest, though. One moment. Vest. Okay, C1."
+    },
+    {
+        "id":  "turn-313",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "35:19",
+        "html":  "Rise, bag, shoes, vest, though. Good, good, good, good. Rise, bag, shoes, vest, though. Rise, bag, shoes, vest, though."
+    },
+    {
+        "id":  "turn-314",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "35:40",
+        "html":  "D6."
+    },
+    {
+        "id":  "turn-315",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "35:43",
+        "html":  "Rise, bag, shoes, vest."
+    },
+    {
+        "id":  "turn-316",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "35:47",
+        "html":  "Though."
+    },
+    {
+        "id":  "turn-317",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "35:49",
+        "html":  "So you can tell, right? You can tell a good cheat. In this here and in real life, if I\u0027m going to say though, my tongue comes out though, though, but though. It\u0027s more."
+    },
+    {
+        "id":  "turn-318",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "36:03",
+        "html":  "Emphasis."
+    },
+    {
+        "id":  "turn-319",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "36:04",
+        "html":  "Now. Yeah, yeah. The tongue comes out because the D, the tongue has to go up. It goes up. So tongue out on though. Though, though, and though. Though."
+    },
+    {
+        "id":  "turn-320",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "36:19",
+        "html":  "Yes, it\u0027s more with T, no?"
+    },
+    {
+        "id":  "turn-321",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "36:23",
+        "html":  "Yeah."
+    },
+    {
+        "id":  "turn-322",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "36:23",
+        "html":  "Though. Low T."
+    },
+    {
+        "id":  "turn-323",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "36:25",
+        "html":  "No? Exactly, exactly. Okay, here we go. Get ready for this one. I will not continuously say it. It\u0027s not that difficult, this one, but you know, all right, here we go. Prize, rice. Prize, rice, rise, price. Okay, I\u0027ll say it again. I\u0027ll say it again. There you go. Prize, rice, rise, price."
+    },
+    {
+        "id":  "turn-324",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "37:09",
+        "html":  "I heard you."
+    },
+    {
+        "id":  "turn-325",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "37:13",
+        "html":  "Which one do you think is best?"
+    },
+    {
+        "id":  "turn-326",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "37:15",
+        "html":  "Now it\u0027s before."
+    },
+    {
+        "id":  "turn-327",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "37:17",
+        "html":  "Good, good, very good. Okay, prize, rice, rise, price. Can you repeat? Yeah, I wrote prize, rice, rise, price."
+    },
+    {
+        "id":  "turn-328",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "37:41",
+        "html":  "Good, good, good. Now."
+    },
+    {
+        "id":  "turn-329",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "37:44",
+        "html":  "A4, no? Yeah, exactly, exactly. Good, good, good. Nice, nice. Listen, not bad, that one. Price, okay, here we go. Price, price, price. Price. Price."
+    },
+    {
+        "id":  "turn-330",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "38:05",
+        "html":  "Okay. For this one, it\u0027s... It\u0027s easier to know because of the... The accent, no?"
+    },
+    {
+        "id":  "turn-331",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "38:17",
+        "html":  "Yeah, yeah."
+    },
+    {
+        "id":  "turn-332",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "38:21",
+        "html":  "I don\u0027t know the word now."
+    },
+    {
+        "id":  "turn-333",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "38:23",
+        "html":  "The tone, the tone, like, for example."
+    },
+    {
+        "id":  "turn-334",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "38:30",
+        "html":  "If you have another word, yeah."
+    },
+    {
+        "id":  "turn-335",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "38:32",
+        "html":  "Yeah, like rice. Like the thing you eat, rice. Yeah. Rice. Rice. I hate it in Vietnamese, right? That to sit down is uptone. Right? To say, so, sit down in English. Sit down. It\u0027s going down. Rise, stand up, right? In English, it kind of makes sense. But in Vietnamese, like sit down is like, swam. It\u0027s like, it sounds like you\u0027re saying stand up, but you\u0027re saying sit down. I hate it. I absolutely hate it in Vietnamese. Okay, okay. Here we go. So we have Oh, first of all, are there any words that you don\u0027t know the meaning of on there? Any words?"
+    },
+    {
+        "id":  "turn-336",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "39:28",
+        "html":  "Yeah, life right now."
+    },
+    {
+        "id":  "turn-337",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "39:30",
+        "html":  "Yeah. Is there any words that you don\u0027t know the meaning of? Yeah. So you know the meaning of yeah, you know the meaning of everything there, yeah? You know berry, you know the meaning of berry? Yeah, yeah. Yeah, okay, yeah, yeah, yeah, you."
+    },
+    {
+        "id":  "turn-338",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "39:56",
+        "html":  "Know. Berry with bean, huh?"
+    },
+    {
+        "id":  "turn-339",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "39:58",
+        "html":  "Yeah, yeah. Yeah. Yeah, like the fruit."
+    },
+    {
+        "id":  "turn-340",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "40:02",
+        "html":  "Yeah. No, but I know that means it\u0027s like cherry, small cherry."
+    },
+    {
+        "id":  "turn-341",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "40:13",
+        "html":  "You. Yeah, yeah, yeah, yeah. Okay, here we go. So, rights, so though."
+    },
+    {
+        "id":  "turn-342",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "40:25",
+        "html":  "You put the same at the final."
+    },
+    {
+        "id":  "turn-343",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "40:31",
+        "html":  "Yes. Oh, sorry, thank you very much. Thank you. Thank you very much. Thank you. Okay, though."
+    },
+    {
+        "id":  "turn-344",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "40:53",
+        "html":  "This is going to be difficult."
+    },
+    {
+        "id":  "turn-345",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "40:58",
+        "html":  "Though."
+    },
+    {
+        "id":  "turn-346",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "41:01",
+        "html":  "Is with left."
+    },
+    {
+        "id":  "turn-347",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "41:04",
+        "html":  "Good, very good. Cap."
+    },
+    {
+        "id":  "turn-348",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "41:08",
+        "html":  "Cap. Right."
+    },
+    {
+        "id":  "turn-349",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "41:10",
+        "html":  "No, left. Left. Cap. Right, like cap on the head, right? Cap. Okay. Berry. Berry. Berry."
+    },
+    {
+        "id":  "turn-350",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "41:24",
+        "html":  "Right."
+    },
+    {
+        "id":  "turn-351",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "41:25",
+        "html":  "Yeah, yeah. So just, just, I\u0027m sure you know. We\u0027re going with the lips. B. Berry. And then very. Very. Next. Back. Back."
+    },
+    {
+        "id":  "turn-352",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "41:42",
+        "html":  "L."
+    },
+    {
+        "id":  "turn-353",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "41:44",
+        "html":  "Juice. Juice. Good. Day. Day."
+    },
+    {
+        "id":  "turn-354",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "41:53",
+        "html":  "Right."
+    },
+    {
+        "id":  "turn-355",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "41:54",
+        "html":  "Good. Price. Price."
+    },
+    {
+        "id":  "turn-356",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "41:59",
+        "html":  "Left."
+    },
+    {
+        "id":  "turn-357",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "42:00",
+        "html":  "Good. Rise. Rise. Left. No, right. Rise. Rise. The left one is rice. Rice. But the right one, rise. Rise."
+    },
+    {
+        "id":  "turn-358",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "42:19",
+        "html":  "But in the same phrase, this is impossible."
+    },
+    {
+        "id":  "turn-359",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "42:23",
+        "html":  "Well."
+    },
+    {
+        "id":  "turn-360",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "42:25",
+        "html":  "Dough and rice for me is impossible in the same phrase."
+    },
+    {
+        "id":  "turn-361",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "42:30",
+        "html":  "I think you could get it. I think you could get it. Soon I think you\u0027ll have it down. So just on rice and rice, rice, rice, rice, rice, rice."
+    },
+    {
+        "id":  "turn-362",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "42:43",
+        "html":  "But depending on the meaning of, you know, of the phrase, I think."
+    },
+    {
+        "id":  "turn-363",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "42:52",
+        "html":  "I think you\u0027ll get it by the end of this today. I think you\u0027ll get it. So if we go back to the beginning, dough. Dough."
+    },
+    {
+        "id":  "turn-364",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "43:02",
+        "html":  "No, it\u0027s right."
+    },
+    {
+        "id":  "turn-365",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "43:04",
+        "html":  "Good, very good. Cab. Cab. Right. Good. Very. Very. Very. Very."
+    },
+    {
+        "id":  "turn-366",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "43:21",
+        "html":  "Left."
+    },
+    {
+        "id":  "turn-367",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "43:22",
+        "html":  "Good. Bag. Bag. Right. Good. Use. Use."
+    },
+    {
+        "id":  "turn-368",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "43:31",
+        "html":  "Lift."
+    },
+    {
+        "id":  "turn-369",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "43:32",
+        "html":  "Good. Day. Day."
+    },
+    {
+        "id":  "turn-370",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "43:36",
+        "html":  "Lift."
+    },
+    {
+        "id":  "turn-371",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "43:37",
+        "html":  "No. Right. Day. Left would be they. So my tongue comes out. They. They. They. Yeah. But the right, day. Today\u0027s day is. The 15th, right, for you. The 16th, yes. Okay. Prize. Prize. Prize. Right. Good, good. Rise. Rise."
+    },
+    {
+        "id":  "turn-372",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "44:11",
+        "html":  "The same."
+    },
+    {
+        "id":  "turn-373",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "44:12",
+        "html":  "Right. Good, good. So, rise, rise, and rise. There\u0027s the reverb, right, in on the right-hand side, there\u0027s the reverb. Okay, though. Though."
+    },
+    {
+        "id":  "turn-374",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "44:28",
+        "html":  "Left."
+    },
+    {
+        "id":  "turn-375",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "44:29",
+        "html":  "Good. Cap. Cap."
+    },
+    {
+        "id":  "turn-376",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "44:32",
+        "html":  "Left."
+    },
+    {
+        "id":  "turn-377",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "44:33",
+        "html":  "Good. Berry. Berry."
+    },
+    {
+        "id":  "turn-378",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "44:38",
+        "html":  "Right."
+    },
+    {
+        "id":  "turn-379",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "44:39",
+        "html":  "Good. Bag. Bag. Good. Juice. Juice. Good. They. Left. Good. Price."
+    },
+    {
+        "id":  "turn-380",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "44:53",
+        "html":  "Left."
+    },
+    {
+        "id":  "turn-381",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "44:54",
+        "html":  "Rise."
+    },
+    {
+        "id":  "turn-382",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "44:59",
+        "html":  "Pivot."
+    },
+    {
+        "id":  "turn-383",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "45:01",
+        "html":  "Rise."
+    },
+    {
+        "id":  "turn-384",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "45:02",
+        "html":  "Right."
+    },
+    {
+        "id":  "turn-385",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "45:03",
+        "html":  "Good. Go."
+    },
+    {
+        "id":  "turn-386",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "45:07",
+        "html":  "Right."
+    },
+    {
+        "id":  "turn-387",
+        "chapterId":  "chap-4",
+        "chapterTitle":  "Chapter IV • Wrap-Up \u0026 Next Steps (45:09)",
+        "speaker":  "Speaker 1",
+        "time":  "45:09",
+        "html":  "Cap. Cap."
+    },
+    {
+        "id":  "turn-388",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "45:16",
+        "html":  "Now we write."
+    },
+    {
+        "id":  "turn-389",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "45:19",
+        "html":  "Cap. Cap. So add the um. Yeah. Yeah."
+    },
+    {
+        "id":  "turn-390",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "45:25",
+        "html":  "I know is up or up."
+    },
+    {
+        "id":  "turn-391",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "45:28",
+        "html":  "Yeah. So you\u0027re, you\u0027re cap. It\u0027s like when I, I let out a little bit of air."
+    },
+    {
+        "id":  "turn-392",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "45:34",
+        "html":  "Depends on the, on the sound. Too much. Yeah. Yeah."
+    },
+    {
+        "id":  "turn-393",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "45:39",
+        "html":  "Very."
+    },
+    {
+        "id":  "turn-394",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "45:42",
+        "html":  "Yeah, right."
+    },
+    {
+        "id":  "turn-395",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "45:43",
+        "html":  "Very."
+    },
+    {
+        "id":  "turn-396",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "45:45",
+        "html":  "Very."
+    },
+    {
+        "id":  "turn-397",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "45:46",
+        "html":  "Yeah. Yeah. Yeah. Back."
+    },
+    {
+        "id":  "turn-398",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "45:52",
+        "html":  "Left."
+    },
+    {
+        "id":  "turn-399",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "45:53",
+        "html":  "Good. Use. Left. Day."
+    },
+    {
+        "id":  "turn-400",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "46:01",
+        "html":  "Right. Yeah."
+    },
+    {
+        "id":  "turn-401",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "46:04",
+        "html":  "Prize. Right. Rice. Left. Though."
+    },
+    {
+        "id":  "turn-402",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "46:14",
+        "html":  "Right."
+    },
+    {
+        "id":  "turn-403",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "46:15",
+        "html":  "Yeah. Though. Yeah. Yeah. Yeah. Though. Yeah. Though. Though. Yeah. Cap. Cap."
+    },
+    {
+        "id":  "turn-404",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "46:31",
+        "html":  "Now is."
+    },
+    {
+        "id":  "turn-405",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "46:32",
+        "html":  "Left. Good. Barry. Barry. Left. Right. Right. No problem. No problem. Bag. Bag."
+    },
+    {
+        "id":  "turn-406",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "46:51",
+        "html":  "Right."
+    },
+    {
+        "id":  "turn-407",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "46:52",
+        "html":  "Good. Juice. Right. Good. V."
+    },
+    {
+        "id":  "turn-408",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "46:59",
+        "html":  "Left."
+    },
+    {
+        "id":  "turn-409",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "47:01",
+        "html":  "Prize."
+    },
+    {
+        "id":  "turn-410",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "47:04",
+        "html":  "Now it\u0027s right."
+    },
+    {
+        "id":  "turn-411",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "47:05",
+        "html":  "Good. Rise."
+    },
+    {
+        "id":  "turn-412",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "47:08",
+        "html":  "Right too."
+    },
+    {
+        "id":  "turn-413",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "47:09",
+        "html":  "Good. Now please can you do it? Can you say them? And I guess."
+    },
+    {
+        "id":  "turn-414",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "47:16",
+        "html":  "Okay."
+    },
+    {
+        "id":  "turn-415",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "47:19",
+        "html":  "Though. Left."
+    },
+    {
+        "id":  "turn-416",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "47:23",
+        "html":  "Yeah, though. Though."
+    },
+    {
+        "id":  "turn-417",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "47:26",
+        "html":  "Oh, though. Oh, right. Right. Okay. Yeah. Okay."
+    },
+    {
+        "id":  "turn-418",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "47:31",
+        "html":  "But. What do you want?"
+    },
+    {
+        "id":  "turn-419",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "47:35",
+        "html":  "So now you do it to me. You do it to me. Okay. I listen and I guess."
+    },
+    {
+        "id":  "turn-420",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "47:41",
+        "html":  "I guess."
+    },
+    {
+        "id":  "turn-421",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "47:41",
+        "html":  "Okay. Yeah, sorry. Yeah. Sorry. It\u0027s okay. It\u0027s okay. Though. Right."
+    },
+    {
+        "id":  "turn-422",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "47:51",
+        "html":  "Yeah. You know."
+    },
+    {
+        "id":  "turn-423",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "48:00",
+        "html":  "Cap. Left. Very. Left."
+    },
+    {
+        "id":  "turn-424",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "48:09",
+        "html":  "Back."
+    },
+    {
+        "id":  "turn-425",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "48:11",
+        "html":  "Left."
+    },
+    {
+        "id":  "turn-426",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "48:16",
+        "html":  "Use."
+    },
+    {
+        "id":  "turn-427",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "48:18",
+        "html":  "Left."
+    },
+    {
+        "id":  "turn-428",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "48:21",
+        "html":  "Use. Yeah."
+    },
+    {
+        "id":  "turn-429",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "48:25",
+        "html":  "Choo. Choo. Choo. Choo. Yeah, that\u0027s. Choo. Yeah, choo. Right. Yeah, choo. Yeah. Choo. V. Left."
+    },
+    {
+        "id":  "turn-430",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "48:40",
+        "html":  "Price."
+    },
+    {
+        "id":  "turn-431",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "48:41",
+        "html":  "Right. Yeah."
+    },
+    {
+        "id":  "turn-432",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "48:45",
+        "html":  "Right."
+    },
+    {
+        "id":  "turn-433",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "48:47",
+        "html":  "Can you say it again?"
+    },
+    {
+        "id":  "turn-434",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "48:48",
+        "html":  "Right."
+    },
+    {
+        "id":  "turn-435",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "48:51",
+        "html":  "Right."
+    },
+    {
+        "id":  "turn-436",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "48:53",
+        "html":  "You have doubt?"
+    },
+    {
+        "id":  "turn-437",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "48:59",
+        "html":  "Is it correct?"
+    },
+    {
+        "id":  "turn-438",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "49:03",
+        "html":  "It\u0027s hard for you too."
+    },
+    {
+        "id":  "turn-439",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "49:05",
+        "html":  "Yeah. Yeah, it\u0027s true. It\u0027s true. Was it the right one? Yeah, yeah. Okay, good, good. All right. So now I would take over again. So. Go."
+    },
+    {
+        "id":  "turn-440",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "49:20",
+        "html":  "Right."
+    },
+    {
+        "id":  "turn-441",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "49:21",
+        "html":  "Good. Cab."
+    },
+    {
+        "id":  "turn-442",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "49:24",
+        "html":  "Right."
+    },
+    {
+        "id":  "turn-443",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "49:26",
+        "html":  "Very."
+    },
+    {
+        "id":  "turn-444",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "49:29",
+        "html":  "Can you repeat?"
+    },
+    {
+        "id":  "turn-445",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "49:31",
+        "html":  "Very."
+    },
+    {
+        "id":  "turn-446",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "49:33",
+        "html":  "Left."
+    },
+    {
+        "id":  "turn-447",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "49:35",
+        "html":  "Bag."
+    },
+    {
+        "id":  "turn-448",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "49:37",
+        "html":  "Right."
+    },
+    {
+        "id":  "turn-449",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "49:39",
+        "html":  "Use."
+    },
+    {
+        "id":  "turn-450",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "49:41",
+        "html":  "Right."
+    },
+    {
+        "id":  "turn-451",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "49:44",
+        "html":  "Use."
+    },
+    {
+        "id":  "turn-452",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "49:45",
+        "html":  "Use. Okay, it\u0027s already left. Okay."
+    },
+    {
+        "id":  "turn-453",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "49:49",
+        "html":  "They."
+    },
+    {
+        "id":  "turn-454",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "49:52",
+        "html":  "Right."
+    },
+    {
+        "id":  "turn-455",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "49:53",
+        "html":  "They."
+    },
+    {
+        "id":  "turn-456",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "49:57",
+        "html":  "Okay."
+    },
+    {
+        "id":  "turn-457",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "49:58",
+        "html":  "Yeah. Yeah. They. They. Yeah. So the other one is the, the, the, the day. This is they. They. Yeah. They. Okay. Next. Oh, sorry. Price."
+    },
+    {
+        "id":  "turn-458",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "50:15",
+        "html":  "Left."
+    },
+    {
+        "id":  "turn-459",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "50:16",
+        "html":  "Good. Rice."
+    },
+    {
+        "id":  "turn-460",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "50:21",
+        "html":  "Rice. Is right."
+    },
+    {
+        "id":  "turn-461",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "50:23",
+        "html":  "Left. Rice. Left. Right. Yeah. So rice. I don\u0027t know. Rice. Yeah. Rice. Yeah. Yeah. Yeah. Okay. Okay. Okay. So we\u0027ll come back to this."
+    },
+    {
+        "id":  "turn-462",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "50:38",
+        "html":  "It\u0027s difficult. Yeah."
+    },
+    {
+        "id":  "turn-463",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "50:40",
+        "html":  "Yeah. Because maybe I should put this here. Really, you can hear that. I like that. I think there\u0027s one more thing."
+    },
+    {
+        "id":  "turn-464",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "50:54",
+        "html":  "One thing, like, yeah, I\u0027m going to say the last the last week of the month how can we do with the with the classes."
+    },
+    {
+        "id":  "turn-465",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "51:16",
+        "html":  "Who was it to pause it? Yes. What do you mean? Sorry. Can I? Yeah, yeah, of course. Of course. Yeah. Well, you can, first, there\u0027s two ways. You can pause your subscription. So for, yeah, 20 days or something, but you can also, yes, but so that\u0027s no problem. Plus, I believe, I believe I can move your \u003cspan class=\"vocab-mark\" data-vkey=\"schedule\" onclick=\"inspectVocab(\u0027schedule\u0027)\"\u003eschedule\u003c/span\u003e, your classes into the future. So if I move them, so we\u0027ll do both pause and move. So whatever is at your convenience, whatever is handy to you, have a look. We can have a look now if you\u0027d like. To pause it, to pause it, you go into, you click on my name and you press pause. In like your settings or something. I can\u0027t see, you know, your side. It\u0027s asymmetrical."
+    },
+    {
+        "id":  "turn-466",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "52:13",
+        "html":  "Yes, because on 24th you can."
+    },
+    {
+        "id":  "turn-467",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "52:19",
+        "html":  "Yeah."
+    },
+    {
+        "id":  "turn-468",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "52:20",
+        "html":  "Or you prefer other."
+    },
+    {
+        "id":  "turn-469",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "52:21",
+        "html":  "Day. It\u0027s up to you. It\u0027s up to you. Not sure. I mean, you\u0027re not going to have Christmas Eve with your girlfriend. On the 24th."
+    },
+    {
+        "id":  "turn-470",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "52:31",
+        "html":  "No, by the way, we celebrated that at night."
+    },
+    {
+        "id":  "turn-471",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "52:37",
+        "html":  "Oh, okay. Yeah, sure. I can do the 24th. That\u0027s no problem at all. Yeah, yeah, no problem."
+    },
+    {
+        "id":  "turn-472",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "52:43",
+        "html":  "Yes. Going to Manchester from 28th from 31."
+    },
+    {
+        "id":  "turn-473",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "52:53",
+        "html":  "28 to."
+    },
+    {
+        "id":  "turn-474",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "52:55",
+        "html":  "Yeah, probably until week of the 4th."
+    },
+    {
+        "id":  "turn-475",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "53:04",
+        "html":  "Yeah, yeah, yeah. So you\u0027re going."
+    },
+    {
+        "id":  "turn-476",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "53:06",
+        "html":  "To have... Yeah, probably... I don\u0027t know."
+    },
+    {
+        "id":  "turn-477",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "53:12",
+        "html":  "I think this is the best way. Pause your subscription. Pause it. And then anything you want to move after, I will move. No problem. Yeah. So pause it because it\u0027s going to pause it. Keeps your credits. And then if, because, you know, we don\u0027t know what\u0027s going to happen over Christmas. You might want some more time off or something, you know. And then I have to."
+    },
+    {
+        "id":  "turn-478",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "53:44",
+        "html":  "I think 27 or more or less. Maybe I pause it, but I don\u0027t know. Until when?"
+    },
+    {
+        "id":  "turn-479",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "53:53",
+        "html":  "Oh, yeah, well, that\u0027s the good thing, you know. Pause it and then if you need to unpause it, you just unpause it. But then after that, it\u0027s say it goes even more. Just tell me and I can move them. Yeah, yeah, yeah, for sure. No problem at all. Yeah, yeah. Remember, it\u0027s not Christmas here. So it doesn\u0027t matter to me, you know. My girlfriend\u0027s going to be like, what? You know, she has no idea. She has, you know, we have a tree. That\u0027s it. That\u0027s it. You."
+    },
+    {
+        "id":  "turn-480",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "54:26",
+        "html":  "Will, will you be in? Inbedna or Christmas?"
+    },
+    {
+        "id":  "turn-481",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "54:31",
+        "html":  "Well, Christmas Day, I\u0027ll drive to China. So I\u0027ll just drive to China. Yeah, yeah, yeah. And yeah, have."
+    },
+    {
+        "id":  "turn-482",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "54:41",
+        "html":  "A... It\u0027s so far from there or."
+    },
+    {
+        "id":  "turn-483",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "54:43",
+        "html":  "No? It\u0027s about six hours. Six hours. Not too bad. It\u0027s okay. But I get to drive on my motorbike, right? I get to drive into China. Yeah, yeah. And then I\u0027ll do my lessons in China for a while. And like do a little bit of traveling because as you know, everyone is going on holiday. So I have more time. So I will drive from, my aim is to go to one city in China to drive there. And I\u0027m also going to see two preppy students. So two, uh, students I have, they\u0027re flying to China. So I, I\u0027m trying to meet them. We\u0027re trying to meet up. Yeah. Yeah. Yeah. Yeah. Yeah. Yeah. Yeah. It\u0027s a bit crazy. One\u0027s from China and the other one is from Poland, but she\u0027s, um, yeah, but she\u0027s, um, doing a, uh, student exchange at university. Uh, yeah. Yeah. She just got a scholarship. So, so, uh, yeah. So, uh, hopefully we\u0027ll meet up and then, uh, I speak no Chinese. Well, I mean, it\u0027s not true. I speak Chinese, but I don\u0027t know what I\u0027m saying. Sorry, I don\u0027t know that I know it because Vietnamese and Chinese have the same history."
+    },
+    {
+        "id":  "turn-484",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "56:04",
+        "html":  "It\u0027s similar."
+    },
+    {
+        "id":  "turn-485",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "56:08",
+        "html":  "Well, the scientific words, like all the medicine terms. So I understand when Chinese people are talking about medicine and evolution and lasers and."
+    },
+    {
+        "id":  "turn-486",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "56:22",
+        "html":  "Not too much, no?"
+    },
+    {
+        "id":  "turn-487",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "56:25",
+        "html":  "Not too much. I can understand what they\u0027re saying, like the transformation biology, astronomy, I can\u0027t say it in English, I understand genetics, but I don\u0027t know how to say hello. I have no idea. It\u0027s crazy. Yeah, yeah."
+    },
+    {
+        "id":  "turn-488",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "56:45",
+        "html":  "It\u0027s Nihal."
+    },
+    {
+        "id":  "turn-489",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "56:46",
+        "html":  "No? No idea. I\u0027ll find out. And I\u0027ve already been to China. And I\u0027ve already been to China. I have no idea. But I\u0027ll find out. Yeah, yeah. But I have one more thing before you go. I just want to see. I\u0027m going to play something. And I\u0027m just going to see Oh, no, I\u0027ll say it. I\u0027ll say. I\u0027m going to say something, and can you count how many words it is? Okay. What? I\u0027m going to say a sentence, and can you count how many words I say? Okay, here we go. What are you going to do about it? Okay, I\u0027ll say it a few times, don\u0027t worry. What are you going to do about it? What are you going to do about it? Okay, take your time. What are you going to do about it?"
+    },
+    {
+        "id":  "turn-490",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "57:45",
+        "html":  "Eight."
+    },
+    {
+        "id":  "turn-491",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "57:46",
+        "html":  "Close, close. I\u0027ll say a little bit slower. What are you going to do about it?"
+    },
+    {
+        "id":  "turn-492",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "57:52",
+        "html":  "What do you do?"
+    },
+    {
+        "id":  "turn-493",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "57:54",
+        "html":  "Yeah. What are you going to do about it?"
+    },
+    {
+        "id":  "turn-494",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "57:58",
+        "html":  "Yes. But you gonna?"
+    },
+    {
+        "id":  "turn-495",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "58:05",
+        "html":  "Yeah. Seven. Seven. What are you."
+    },
+    {
+        "id":  "turn-496",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "58:09",
+        "html":  "Gonna? Yeah. Yeah. I can\u0027t too."
+    },
+    {
+        "id":  "turn-497",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "58:12",
+        "html":  "Yeah."
+    },
+    {
+        "id":  "turn-498",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "58:13",
+        "html":  "Yeah. Gonna."
+    },
+    {
+        "id":  "turn-499",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "58:14",
+        "html":  "Yeah. Yeah, yeah. Good, good, good. One more, because that was pretty good. That was pretty good. Let\u0027s get rid of that. Did you get a chance to look at it? Did you get a chance to look at it? Did you get a chance to look at it? Did you get a chance to look at it? Did you get a chance to look at it?"
+    },
+    {
+        "id":  "turn-500",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "58:48",
+        "html":  "Eight."
+    },
+    {
+        "id":  "turn-501",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "58:49",
+        "html":  "Close, close. Did you get a chance? Yeah, nine. Yeah. Did."
+    },
+    {
+        "id":  "turn-502",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "58:57",
+        "html":  "To look at it? Yeah."
+    },
+    {
+        "id":  "turn-503",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "59:00",
+        "html":  "Yeah, exactly. Yeah, nine words, nine words, nine words. Do one more. You\u0027re doing well. You\u0027re doing well. This is pretty good. Okay, here we go. Okay, huff. You should have flagged it up earlier. Oh, sorry, sorry, sorry. Let me say that again. I should have flagged it up earlier. I should have flagged it up earlier. I should have flagged it up earlier. Seven. I understand why you think it\u0027s seven. I understand why. I should have flagged it up earlier. I should have should have so it\u0027s not should have not should have."
+    },
+    {
+        "id":  "turn-504",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "59:45",
+        "html":  "But you can\u0027t should not or no?"
+    },
+    {
+        "id":  "turn-505",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "59:49",
+        "html":  "I should of should of should of this word here should."
+    },
+    {
+        "id":  "turn-506",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "59:53",
+        "html":  "Of yeah I understand shouldn\u0027t."
+    },
+    {
+        "id":  "turn-507",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "59:56",
+        "html":  "I should of okay yeah okay it\u0027s okay we\u0027ll come back to it we\u0027ll come back to it it\u0027s good though it\u0027s very good yes."
+    },
+    {
+        "id":  "turn-508",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "60:03",
+        "html":  "But yes like on drastion so half it\u0027s difficult to."
+    },
+    {
+        "id":  "turn-509",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "60:08",
+        "html":  "Understand exactly exactly that\u0027s why we\u0027re doing it that\u0027s why we\u0027re doing it yeah yeah it\u0027s good though you\u0027re doing well you\u0027re doing well Should have, yeah. Okay. I\u0027ll keep these on the canvas so you can have a look, and I\u0027ll update your notes as well. What are you going to do next? Where are you actually tonight?"
+    },
+    {
+        "id":  "turn-510",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "60:27",
+        "html":  "Today? I don\u0027t know. Probably see how much mother. Barcelona puede jugar now."
+    },
+    {
+        "id":  "turn-511",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "60:40",
+        "html":  "Ah, Mike Pettarone. Ah, Mike Pettarone can go to sleep, I think."
+    },
+    {
+        "id":  "turn-512",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "60:45",
+        "html":  "One of both two."
+    },
+    {
+        "id":  "turn-513",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "60:48",
+        "html":  "To be honest, I\u0027ll probably put Barcelona on if it\u0027s happening now. Probably. And I thought, you know, in Spain, maybe it\u0027s because it\u0027s cold. I thought in Spain, everyone goes out every night late, you know, you all \u003cspan class=\"vocab-mark\" data-vkey=\"hang-out\" onclick=\"inspectVocab(\u0027hang-out\u0027)\"\u003ehang out\u003c/span\u003e. Fair enough, fair enough."
+    },
+    {
+        "id":  "turn-514",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Diego",
+        "time":  "61:06",
+        "html":  "Not."
+    },
+    {
+        "id":  "turn-515",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "61:07",
+        "html":  "Everybody. Not every day, not every day. Okay, well, good job. You did very well. Thank you. You did very well with the words. Okay, very good, and I\u0027ll see you soon. Take care. See you. Bye. Bye. Very good. 20."
     }
 ];
     const STUDENT_STRENGTHS = [
@@ -1264,22 +4812,22 @@
         "quote":  "Diego: \"Very confident, young man. Yes, yeah. So have you ever been wrong about anything? We\u0027re looking at the absolutely.\""
     },
     {
-        "time":  "🕒 04:04",
+        "time":  "🕒 01:28",
         "phrase":  "Natural Spoken Fluency",
-        "desc":  "Expressed ideas clearly in real-time conversation at 04:04.",
-        "quote":  "Diego: \"I think there are two matches Everton, Manchester City. And United, Sunderland, but I think the first is better.\""
+        "desc":  "Expressed ideas clearly in real-time conversation at 01:28.",
+        "quote":  "Diego: \"Okay, let\u0027s see, what we got in start.\""
     },
     {
-        "time":  "🕒 09:46",
+        "time":  "🕒 23:43",
         "phrase":  "Natural Spoken Fluency",
-        "desc":  "Expressed ideas clearly in real-time conversation at 09:46.",
-        "quote":  "Diego: \"It was It was an easy very easy application I\u0027m looking for it sorry This gross application I was using no And now yes and now I I...\""
+        "desc":  "Expressed ideas clearly in real-time conversation at 23:43.",
+        "quote":  "Diego: \"Maybe if you, if you, maybe, got prompt in.\""
     },
     {
-        "time":  "🕒 13:22",
+        "time":  "🕒 60:27",
         "phrase":  "Natural Spoken Fluency",
-        "desc":  "Expressed ideas clearly in real-time conversation at 13:22.",
-        "quote":  "Diego: \"For example, the page shared with you, I use Impeccable.\""
+        "desc":  "Expressed ideas clearly in real-time conversation at 60:27.",
+        "quote":  "Diego: \"Today? I don\u0027t know. Probably see how much mother. Barcelona puede jugar now.\""
     }
 ];
     const GENTLE_POLISHES = [
@@ -1307,7 +4855,7 @@
     "meta":  "12-16-2026",
     "badge":  "Lesson Overview",
     "title":  "Full Session Transcript \u0026 Vocabulary",
-    "desc":  "Complete speaker-labeled transcript synced from Krisp AI with 82 speaking turns and 4 highlighted B2–C2 vocabulary items.",
+    "desc":  "Complete speaker-labeled transcript synced from Krisp AI with 515 speaking turns and 11 highlighted B2–C2 vocabulary items.",
     "quote":  "\"Practice reviewing 5 highlighted words from today\u0027s conversation before our next class.\"",
     "tags":  [
                  "transcript",
@@ -1317,44 +4865,44 @@
 };
     const QUIZ_QUESTIONS = [
     {
-        "q":  "1. Which word or phrase from today\u0027s lesson means: \"Completely and without any doubt.\"?",
+        "q":  "1. Which word or phrase from today\u0027s lesson means: \"In a way that is easy to see or understand.\"?",
+        "options":  [
+                        "obviously",
+                        "absolutely",
+                        "especially"
+                    ],
+        "correct":  0,
+        "explain":  "\u0027obviously\u0027 (B2) — In a way that is easy to see or understand."
+    },
+    {
+        "q":  "2. Which word or phrase from today\u0027s lesson means: \"Completely and without any doubt.\"?",
         "options":  [
                         "absolutely",
-                        "experience",
-                        "understand"
+                        "especially",
+                        "actually"
                     ],
         "correct":  0,
         "explain":  "\u0027absolutely\u0027 (B2) — Completely and without any doubt."
     },
     {
-        "q":  "2. Which word or phrase from today\u0027s lesson means: \"Knowledge or skill gained from doing something over time.\"?",
+        "q":  "3. Which word or phrase from today\u0027s lesson means: \"Particularly; above all others.\"?",
         "options":  [
-                        "experience",
-                        "understand",
-                        "fair enough"
+                        "especially",
+                        "actually",
+                        "comfortable"
                     ],
         "correct":  0,
-        "explain":  "\u0027experience\u0027 (B2) — Knowledge or skill gained from doing something over time."
+        "explain":  "\u0027especially\u0027 (B2) — Particularly; above all others."
     },
     {
-        "q":  "3. Which word or phrase from today\u0027s lesson means: \"To grasp the meaning, reason, or feeling of something.\"?",
+        "q":  "4. Which word or phrase from today\u0027s lesson means: \"In fact or really—often used to clarify or gently correct.\"?",
         "options":  [
-                        "understand",
-                        "fair enough",
-                        "resilience"
+                        "actually",
+                        "comfortable",
+                        "experience"
                     ],
         "correct":  0,
-        "explain":  "\u0027understand\u0027 (B2) — To grasp the meaning, reason, or feeling of something."
-    },
-    {
-        "q":  "4. Which word or phrase from today\u0027s lesson means: \"Used to accept someone\u0027s point or explanation as reasonable.\"?",
-        "options":  [
-                        "fair enough",
-                        "perspective",
-                        "resilience"
-                    ],
-        "correct":  0,
-        "explain":  "\u0027fair enough\u0027 (B2) — Used to accept someone\u0027s point or explanation as reasonable."
+        "explain":  "\u0027actually\u0027 (B2) — In fact or really—often used to clarify or gently correct."
     }
 ];
     const FLASHCARD_KEYS = Object.keys(VOCAB_DB).slice(0, 12);

@@ -1,32 +1,22 @@
 # Preply Canvas Kit: Ear Gym (Diego)
-*Copy-paste each block onto the Preply Canvas. No answers in here: they're in `Lesson_12-15-2026_Teacher_Key.md` (keep that one to yourself). The page `diego-ear-gym.html` has the same blocks behind its 📋 Copy for Preply buttons.*
+*Copy-paste each block onto the Preply Canvas. 🖼 **Tip for the grids and Left/Right:** use the page's **🖼 Copy as image** button instead: it pastes a clean, aligned picture. No answers in here: they're in `Lesson_12-15-2026_Teacher_Key.md` (keep that one to yourself). The page `diego-ear-gym.html` has the same blocks behind its 📋 Copy for Preply buttons.*
 
 ---
 
 ## Block 1: Pairs Grid: Review: Dec 8 & 11 classics
 ```text
 🎧 PAIRS GRID: Review: Dec 8 & 11 classics
-Listen. Write the coordinates in order (e.g. A1  B3  C2  D4)
+Listen. Say the coordinates in order (e.g. A1, B3, C2, D4)
 
-     A       B       C       D       E
-1    ship    sheep   chip    cheap   shop
-2    bet     bat     bit     but     boat
-3    fan     van     pan     pen     pin
-4    light   right   night   tight   white
-5    thin    tin     sin     thing   think
+ROW 1:   A1 ship   |   B1 sheep   |   C1 chip   |   D1 cheap   |   E1 shop
 
-Call 1: ____  ____  ____
-Call 2: ____  ____  ____
-Call 3: ____  ____  ____
-Call 4: ____  ____  ____  ____
-Call 5: ____  ____  ____  ____
-Call 6: ____  ____  ____  ____
-Call 7: ____  ____  ____  ____
-Call 8: ____  ____  ____  ____  ____
-Call 9: ____  ____  ____  ____  ____
-Call 10 😈: ____  ____  ____  ____
-Call 11 😈: ____  ____  ____  ____
-Call 12 😈: ____  ____  ____  ____
+ROW 2:   A2 bet   |   B2 bat   |   C2 bit   |   D2 but   |   E2 boat
+
+ROW 3:   A3 fan   |   B3 van   |   C3 pan   |   D3 pen   |   E3 pin
+
+ROW 4:   A4 light   |   B4 right   |   C4 night   |   D4 tight   |   E4 white
+
+ROW 5:   A5 thin   |   B5 tin   |   C5 sin   |   D5 thing   |   E5 think
 ```
 
 ---
@@ -34,27 +24,17 @@ Call 12 😈: ____  ____  ____  ____
 ## Block 2: Pairs Grid: Review: Dec 11 dev words
 ```text
 🎧 PAIRS GRID: Review: Dec 11 dev words
-Listen. Write the coordinates in order (e.g. A1  B3  C2  D4)
+Listen. Say the coordinates in order (e.g. A1, B3, C2, D4)
 
-     A       B       C       D       E
-1    batch   patch   catch   match   crash
-2    node    mode    code    load    loop
-3    path    pass    port    part    pat
-4    bite    built   bit     lint    lent
-5    sync    think   sing    class   glass
+ROW 1:   A1 batch   |   B1 patch   |   C1 catch   |   D1 match   |   E1 crash
 
-Call 1: ____  ____  ____
-Call 2: ____  ____  ____
-Call 3: ____  ____  ____
-Call 4: ____  ____  ____  ____
-Call 5: ____  ____  ____  ____
-Call 6: ____  ____  ____  ____
-Call 7: ____  ____  ____  ____
-Call 8: ____  ____  ____  ____  ____
-Call 9: ____  ____  ____  ____  ____
-Call 10 😈: ____  ____  ____  ____
-Call 11 😈: ____  ____  ____  ____
-Call 12 😈: ____  ____  ____  ____
+ROW 2:   A2 node   |   B2 mode   |   C2 code   |   D2 load   |   E2 loop
+
+ROW 3:   A3 path   |   B3 pass   |   C3 port   |   D3 part   |   E3 pat
+
+ROW 4:   A4 bite   |   B4 built   |   C4 bit   |   D4 lint   |   E4 lent
+
+ROW 5:   A5 sync   |   B5 think   |   C5 sing   |   D5 class   |   E5 glass
 ```
 
 ---
@@ -62,28 +42,19 @@ Call 12 😈: ____  ____  ____  ____
 ## Block 3: Pairs Grid: Spanish-speaker traps: consonants
 ```text
 🎧 PAIRS GRID: Spanish-speaker traps: consonants
-Listen. Write the coordinates in order (e.g. A1  B3  C2  D4)
+Listen. Say the coordinates in order (e.g. A1, B3, C2, D4)
 
-     A       B       C       D       E
-1    berry   very    best    vest    vote
-2    cap     cab     back    bag     bad
-3    shoes   choose  juice   use     yes
-4    price   prize   rice    rise    peace
-5    hat     at      heart   art     old
-6    they    day     though  dough   then
+ROW 1:   A1 berry   |   B1 very   |   C1 best   |   D1 vest   |   E1 vote
 
-Call 1: ____  ____  ____
-Call 2: ____  ____  ____
-Call 3: ____  ____  ____
-Call 4: ____  ____  ____  ____
-Call 5: ____  ____  ____  ____
-Call 6: ____  ____  ____  ____
-Call 7: ____  ____  ____  ____
-Call 8: ____  ____  ____  ____  ____
-Call 9: ____  ____  ____  ____  ____
-Call 10 😈: ____  ____  ____  ____
-Call 11 😈: ____  ____  ____  ____
-Call 12 😈: ____  ____  ____  ____
+ROW 2:   A2 cap   |   B2 cab   |   C2 back   |   D2 bag   |   E2 bad
+
+ROW 3:   A3 shoes   |   B3 choose   |   C3 juice   |   D3 use   |   E3 yes
+
+ROW 4:   A4 price   |   B4 prize   |   C4 rice   |   D4 rise   |   E4 peace
+
+ROW 5:   A5 hat   |   B5 at   |   C5 heart   |   D5 art   |   E5 old
+
+ROW 6:   A6 they   |   B6 day   |   C6 though   |   D6 dough   |   E6 then
 ```
 
 ---
@@ -91,27 +62,17 @@ Call 12 😈: ____  ____  ____  ____
 ## Block 4: Pairs Grid: Vowel ladder
 ```text
 🎧 PAIRS GRID: Vowel ladder
-Listen. Write the coordinates in order (e.g. A1  B3  C2  D4)
+Listen. Say the coordinates in order (e.g. A1, B3, C2, D4)
 
-     A       B       C       D       E
-1    cap     cup     carp    cop     cape
-2    hat     hut     heart   hot     hurt
-3    full    fool    pull    pool    look
-4    walk    work    word    ward    warm
-5    shot    shut    short   sheet   shirt
+ROW 1:   A1 cap   |   B1 cup   |   C1 carp   |   D1 cop   |   E1 cape
 
-Call 1: ____  ____  ____
-Call 2: ____  ____  ____
-Call 3: ____  ____  ____
-Call 4: ____  ____  ____  ____
-Call 5: ____  ____  ____  ____
-Call 6: ____  ____  ____  ____
-Call 7: ____  ____  ____  ____
-Call 8: ____  ____  ____  ____  ____
-Call 9: ____  ____  ____  ____  ____
-Call 10 😈: ____  ____  ____  ____
-Call 11 😈: ____  ____  ____  ____
-Call 12 😈: ____  ____  ____  ____
+ROW 2:   A2 hat   |   B2 hut   |   C2 heart   |   D2 hot   |   E2 hurt
+
+ROW 3:   A3 full   |   B3 fool   |   C3 pull   |   D3 pool   |   E3 look
+
+ROW 4:   A4 walk   |   B4 work   |   C4 word   |   D4 ward   |   E4 warm
+
+ROW 5:   A5 shot   |   B5 shut   |   C5 short   |   D5 sheet   |   E5 shirt
 ```
 
 ---
@@ -119,27 +80,17 @@ Call 12 😈: ____  ____  ____  ____
 ## Block 5: Pairs Grid: Endings that change meaning
 ```text
 🎧 PAIRS GRID: Endings that change meaning
-Listen. Write the coordinates in order (e.g. A1  B3  C2  D4)
+Listen. Say the coordinates in order (e.g. A1, B3, C2, D4)
 
-     A       B       C       D       E
-1    sin     sing    thin    thing   win
-2    seat    seed    seen    sees    seek
-3    right   ride    rice    rise    rhyme
-4    ten     tenth   tent    tens    tend
-5    work    worked  works   walk    walked
+ROW 1:   A1 sin   |   B1 sing   |   C1 thin   |   D1 thing   |   E1 win
 
-Call 1: ____  ____  ____
-Call 2: ____  ____  ____
-Call 3: ____  ____  ____
-Call 4: ____  ____  ____  ____
-Call 5: ____  ____  ____  ____
-Call 6: ____  ____  ____  ____
-Call 7: ____  ____  ____  ____
-Call 8: ____  ____  ____  ____  ____
-Call 9: ____  ____  ____  ____  ____
-Call 10 😈: ____  ____  ____  ____
-Call 11 😈: ____  ____  ____  ____
-Call 12 😈: ____  ____  ____  ____
+ROW 2:   A2 seat   |   B2 seed   |   C2 seen   |   D2 sees   |   E2 seek
+
+ROW 3:   A3 right   |   B3 ride   |   C3 rice   |   D3 rise   |   E3 rhyme
+
+ROW 4:   A4 ten   |   B4 tenth   |   C4 tent   |   D4 tens   |   E4 tend
+
+ROW 5:   A5 work   |   B5 worked   |   C5 works   |   D5 walk   |   E5 walked
 ```
 
 ---
@@ -147,28 +98,19 @@ Call 12 😈: ____  ____  ____  ____
 ## Block 6: Pairs Grid: Dev & meeting words
 ```text
 🎧 PAIRS GRID: Dev & meeting words
-Listen. Write the coordinates in order (e.g. A1  B3  C2  D4)
+Listen. Say the coordinates in order (e.g. A1, B3, C2, D4)
 
-     A         B         C         D         E
-1    log       lock      look      luck      lag
-2    bug       bag       beg       big       book
-3    pull      pool      push      posh      put
-4    scale     sale      skill     scope     soap
-5    lead      lid       led       lad       load
-6    fifteen   fifty     thirteen  thirty    forty
+ROW 1:   A1 log   |   B1 lock   |   C1 look   |   D1 luck   |   E1 lag
 
-Call 1: ____  ____  ____
-Call 2: ____  ____  ____
-Call 3: ____  ____  ____
-Call 4: ____  ____  ____  ____
-Call 5: ____  ____  ____  ____
-Call 6: ____  ____  ____  ____
-Call 7: ____  ____  ____  ____
-Call 8: ____  ____  ____  ____  ____
-Call 9: ____  ____  ____  ____  ____
-Call 10 😈: ____  ____  ____  ____
-Call 11 😈: ____  ____  ____  ____
-Call 12 😈: ____  ____  ____  ____
+ROW 2:   A2 bug   |   B2 bag   |   C2 beg   |   D2 big   |   E2 book
+
+ROW 3:   A3 pull   |   B3 pool   |   C3 push   |   D3 posh   |   E3 put
+
+ROW 4:   A4 scale   |   B4 sale   |   C4 skill   |   D4 scope   |   E4 soap
+
+ROW 5:   A5 lead   |   B5 lid   |   C5 led   |   D5 lad   |   E5 load
+
+ROW 6:   A6 fifteen   |   B6 fifty   |   C6 thirteen   |   D6 thirty   |   E6 forty
 ```
 
 ---
@@ -178,15 +120,14 @@ Call 12 😈: ____  ____  ____  ____
 ↔ LEFT or RIGHT? Review classics
 Listen to the word. Say LEFT or RIGHT.
 
-⬅ LEFT      RIGHT ➡
-ship        sheep
-chip        cheap
-fan         van
-bet         bit
-light       right
-thin        tin
-pan         pen
-pin         pen
+⬅ ship   |   sheep ➡
+⬅ chip   |   cheap ➡
+⬅ fan   |   van ➡
+⬅ bet   |   bit ➡
+⬅ light   |   right ➡
+⬅ thin   |   tin ➡
+⬅ pan   |   pen ➡
+⬅ pin   |   pen ➡
 ```
 
 ---
@@ -196,13 +137,12 @@ pin         pen
 ↔ LEFT or RIGHT? Review dev words
 Listen to the word. Say LEFT or RIGHT.
 
-⬅ LEFT      RIGHT ➡
-batch       patch
-node        mode
-code        load
-path        pass
-catch       match
-bite        bit
+⬅ batch   |   patch ➡
+⬅ node   |   mode ➡
+⬅ code   |   load ➡
+⬅ path   |   pass ➡
+⬅ catch   |   match ➡
+⬅ bite   |   bit ➡
 ```
 
 ---
@@ -212,16 +152,15 @@ bite        bit
 ↔ LEFT or RIGHT? Consonant traps
 Listen to the word. Say LEFT or RIGHT.
 
-⬅ LEFT      RIGHT ➡
-berry       very
-best        vest
-cap         cab
-back        bag
-price       prize
-shoes       choose
-yet         jet
-hat         at
-they        day
+⬅ berry   |   very ➡
+⬅ best   |   vest ➡
+⬅ cap   |   cab ➡
+⬅ back   |   bag ➡
+⬅ price   |   prize ➡
+⬅ shoes   |   choose ➡
+⬅ yet   |   jet ➡
+⬅ hat   |   at ➡
+⬅ they   |   day ➡
 ```
 
 ---
@@ -231,14 +170,13 @@ they        day
 ↔ LEFT or RIGHT? Vowel ladder
 Listen to the word. Say LEFT or RIGHT.
 
-⬅ LEFT      RIGHT ➡
-cap         cup
-hat         hut
-walk        work
-full        fool
-shot        short
-heart       hurt
-cut         cart
+⬅ cap   |   cup ➡
+⬅ hat   |   hut ➡
+⬅ walk   |   work ➡
+⬅ full   |   fool ➡
+⬅ shot   |   short ➡
+⬅ heart   |   hurt ➡
+⬅ cut   |   cart ➡
 ```
 
 ---
@@ -248,13 +186,12 @@ cut         cart
 ↔ LEFT or RIGHT? Endings
 Listen to the word. Say LEFT or RIGHT.
 
-⬅ LEFT      RIGHT ➡
-sin         sing
-thin        thing
-seat        seed
-right       ride
-ten         tenth
-work        worked
+⬅ sin   |   sing ➡
+⬅ thin   |   thing ➡
+⬅ seat   |   seed ➡
+⬅ right   |   ride ➡
+⬅ ten   |   tenth ➡
+⬅ work   |   worked ➡
 ```
 
 ---
@@ -264,12 +201,11 @@ work        worked
 ↔ LEFT or RIGHT? Numbers (stress!)
 Listen to the word. Say LEFT or RIGHT.
 
-⬅ LEFT       RIGHT ➡
-fifteen      fifty
-thirteen     thirty
-fourteen     forty
-sixteen      sixty
-seventeen    seventy
+⬅ fifteen   |   fifty ➡
+⬅ thirteen   |   thirty ➡
+⬅ fourteen   |   forty ➡
+⬅ sixteen   |   sixty ➡
+⬅ seventeen   |   seventy ➡
 ```
 
 ---

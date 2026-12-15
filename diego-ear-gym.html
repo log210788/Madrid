@@ -136,7 +136,7 @@
       <p class="sub">Same game as Dec 8 & 11. Lewis reads the call from his <b>📋 Teacher sheet</b> (calls numbered 1–12 per grid, the same all day). Diego gives the <b>coordinates</b> (e.g. <b>A1 B3 C2 D4</b>). Say them out loud; Lewis clicks the cells or types them in.
         Start with a <b>review</b> grid, then move to the <b>NEW</b> grids. Every miss is saved to <b>Diego's Trouble Words</b> for next lesson.</p>
       <div class="row">
-        Grid: <select id="gSel"></select> <button onclick="copyCanvas('grid',this)">📋 Copy for Preply</button>
+        Grid: <select id="gSel"></select> <button onclick="copyImage(gridCanvas(),this,'diego-grid')">🖼 Copy grid as image</button> <button onclick="copyCanvas('grid',this)">📋 Copy as text</button>
         <span class="pill" id="gCallInfo"></span>
       </div>
       <div id="gSay" class="say"></div>
@@ -161,7 +161,7 @@
     <div class="card">
       <h2>↔ Left / Right</h2>
       <p class="sub">Like Dec 11: one word, Diego says <b>left</b> or <b>right</b>. Use the <b>⚠️ Trouble Words</b> set to drill exactly what he missed.</p>
-      <div class="row">Set: <select id="lrSel"></select> <button onclick="copyCanvas('lr',this)">📋 Copy for Preply</button>
+      <div class="row">Set: <select id="lrSel"></select> <button onclick="copyImage(lrCanvas(),this,'diego-left-right')">🖼 Copy as image</button> <button onclick="copyCanvas('lr',this)">📋 Copy as text</button>
         <span class="pill" id="lrPos"></span>
         <span class="tiny">Streak: <b id="lrStreak">0</b> 🔥 · 3 in a row = speed up ⚡</span>
         <button id="lrRebuild" title="Adds today's misses to the Trouble set (then reopen the teacher sheet)">🔄 Rebuild trouble set</button></div>
@@ -863,16 +863,14 @@ updateDebrief();
 const pad=(t,n)=>{t=String(t);return t+' '.repeat(Math.max(1,n-t.length));};
 const CANVAS={
   grid(g=gi){
-    const rows=gRowsOf(g), w=Math.max(8,...rows.flat().map(x=>(x||'').length+2));
-    let t=`🎧 PAIRS GRID: ${GRIDS[g].name.replace(/^\S+\s/,'')}\nListen. Write the coordinates in order (e.g. A1  B3  C2  D4)\n\n`;
-    t+='     '+[...COLS].map(c=>pad(c,w)).join('').trimEnd()+'\n';
-    rows.forEach((r,i)=>{t+=pad(i+1,5)+r.map(x=>pad(x||'',w)).join('').trimEnd()+'\n';});
-    t+='\n'+CALLS[g].map((c,i)=>`Call ${i+1}${c.trap?' 😈':''}: `+c.cells.map(()=>'____').join('  ')).join('\n');
+    const rows=gRowsOf(g);
+    let t=`🎧 PAIRS GRID: ${GRIDS[g].name.replace(/^\S+\s/,'')}\nListen. Say the coordinates in order (e.g. A1, B3, C2, D4)\n\n`;
+    t+=rows.map((r,i)=>`ROW ${i+1}:   `+r.map((w,ci)=>w?`${COLS[ci]}${i+1} ${w}`:'').filter(Boolean).join('   |   ')).join('\n\n');
     return t;
   },
   lr(k=lrKey){
-    const L=lrListOf(k), w=Math.max(12,...L.map(p=>p[0].length+4));
-    return `↔ LEFT or RIGHT? ${k.replace(/^\S+\s/,'')}\nListen to the word. Say LEFT or RIGHT.\n\n${pad('⬅ LEFT',w)}RIGHT ➡\n`+L.map(p=>pad(p[0],w)+p[1]).join('\n');
+    const L=lrListOf(k);
+    return `↔ LEFT or RIGHT? ${k.replace(/^\S+\s/,'')}\nListen to the word. Say LEFT or RIGHT.\n\n`+L.map(p=>`⬅ ${p[0]}   |   ${p[1]} ➡`).join('\n');
   },
   passage(i=psi){
     const p=PASSAGES[i];
@@ -911,6 +909,41 @@ function copyCanvas(kind,btn){ copyText(CANVAS[kind](),btn); }
 function copyAllCanvas(btn){
   const parts=[...GRIDS.keys()].map(g=>CANVAS.grid(g)).concat(lrKeys().map(k=>CANVAS.lr(k)),PASSAGES.map((_,i)=>CANVAS.passage(i)),[CANVAS.sentences(),CANVAS.count(),CANVAS.clip(),CANVAS.snippets(),CANVAS.homework()]);
   copyText(parts.join('\n\n━━━━━━━━━━━━━━━━━━━━\n\n'),btn);
+}
+
+/* ===================== COPY AS IMAGE (pastes cleanly onto the Preply canvas) ===================== */
+function drawTable(title, sub, header, rows, opts={}){
+  const cw=opts.cw||170, lw=opts.lw||60, rh=74, top=118, pad=24;
+  const W=pad*2+lw+cw*header.length, H=top+rh*(rows.length+1)+pad;
+  const cv=document.createElement('canvas'); cv.width=W*2; cv.height=H*2;
+  const x=cv.getContext('2d'); x.scale(2,2);
+  x.fillStyle='#ffffff'; x.fillRect(0,0,W,H);
+  x.fillStyle='#111827'; x.font='800 28px Segoe UI, system-ui, sans-serif'; x.fillText(title,pad,48);
+  x.fillStyle='#6b7280'; x.font='600 17px Segoe UI, system-ui, sans-serif'; x.fillText(sub,pad,80);
+  x.textAlign='center'; x.textBaseline='middle';
+  header.forEach((h,i)=>{ const cx=pad+lw+i*cw; x.fillStyle='#f97316'; x.beginPath(); x.roundRect(cx+6,top+6,cw-12,rh-12,12); x.fill(); x.fillStyle='#fff'; x.font='900 28px Segoe UI, sans-serif'; x.fillText(h,cx+cw/2,top+rh/2); });
+  rows.forEach((r,ri)=>{
+    const cy=top+rh*(ri+1);
+    if(opts.rowLabels!==false){ x.fillStyle='#f97316'; x.font='900 28px Segoe UI, sans-serif'; x.fillText(String(ri+1),pad+lw/2,cy+rh/2); }
+    r.forEach((w,ci)=>{ const cx=pad+lw+ci*cw; x.fillStyle=ri%2?'#f1f5f9':'#e0f2fe'; x.strokeStyle='#94a3b8'; x.lineWidth=1.5; x.beginPath(); x.roundRect(cx+6,cy+6,cw-12,rh-12,12); x.fill(); x.stroke();
+      x.fillStyle='#0f172a'; x.font='700 26px Segoe UI, sans-serif'; x.fillText(w||'',cx+cw/2,cy+rh/2); });
+  });
+  return cv;
+}
+function gridCanvas(g=gi){
+  const rows=gRowsOf(g), longest=Math.max(...rows.flat().map(w=>(w||'').length));
+  return drawTable('🎧 Pairs Grid: '+GRIDS[g].name.replace(/^\S+\s/,''),'Listen. Say the coordinates in order (e.g. A1, B3, C2, D4)',[...COLS],rows,{cw:Math.max(150,longest*17+40)});
+}
+function lrCanvas(k=lrKey){
+  const L=lrListOf(k);
+  return drawTable('↔ Left or Right? '+k.replace(/^\S+\s/,''),'Listen to the word. Say LEFT or RIGHT.',['⬅ LEFT','RIGHT ➡'],L,{cw:260,lw:24,rowLabels:false});
+}
+function copyImage(cv,btn,name){
+  const say=m=>{ if(btn){const o=btn.textContent;btn.textContent=m;setTimeout(()=>btn.textContent=o,2200);} };
+  cv.toBlob(b=>{
+    const dl=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name+'.png'; a.click(); say('⬇ Saved as PNG: drag it onto the canvas'); };
+    try{ navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(()=>say('✅ Image copied! Ctrl+V on the canvas'),dl); } catch(e){ dl(); }
+  },'image/png');
 }
 </script>
 </body>
