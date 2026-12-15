@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Diego's Ear Gym 🎧 | From Sounds to Sentences</title>
+<style>
+  :root{
+    --bg:#060b14; --card:rgba(15,23,42,.9); --line:rgba(148,163,184,.18);
+    --txt:#f1f5f9; --mute:#94a3b8; --green:#10b981; --sky:#38bdf8; --orange:#f97316; --red:#ef4444; --amber:#f59e0b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);
+    background:radial-gradient(circle at 10% 8%,rgba(16,185,129,.14),transparent 40%),
+               radial-gradient(circle at 90% 12%,rgba(249,115,22,.13),transparent 42%),
+               radial-gradient(circle at 50% 90%,rgba(99,102,241,.13),transparent 45%),var(--bg);
+    min-height:100vh;padding-bottom:60px}
+  header{position:sticky;top:0;z-index:10;background:rgba(6,11,20,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 0}
+  h1{font-size:20px;margin:0;font-weight:800}
+  h1 span{color:var(--orange)}
+  .ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+  button,select,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;border:1px solid var(--line);background:rgba(30,41,59,.85);border-radius:10px;padding:7px 12px;font-weight:600;transition:.15s}
+  button:hover{border-color:var(--sky);transform:translateY(-1px)}
+  button.on{background:linear-gradient(135deg,#10b981,#0ea5e9);color:#02131f;border-color:transparent}
+  button.big{font-size:17px;padding:12px 20px}
+  button.play{background:linear-gradient(135deg,#f97316,#f59e0b);color:#1c0a00;border:none}
+  select,input,textarea{background:#0b1322;border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+  textarea{width:100%;resize:vertical}
+  input[type=text]{width:100%}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 4px}
+  .tab{border-radius:999px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0}
+  .card h2{margin:0 0 6px;font-size:20px}
+  .sub{color:var(--mute);font-size:14px;margin:0 0 14px;line-height:1.5}
+  .pane{display:none}.pane.show{display:block}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:700px){.grid2{grid-template-columns:1fr}}
+  .opt{padding:18px;border-radius:14px;font-size:19px;text-align:left;line-height:1.4}
+  .opt b{color:var(--sky)}
+  .opt.right{background:rgba(16,185,129,.22);border-color:var(--green)}
+  .opt.wrong{background:rgba(239,68,68,.2);border-color:var(--red)}
+  .opt.target{outline:3px dashed var(--amber)}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(56,189,248,.15);color:var(--sky);margin:2px}
+  .pill.r{background:rgba(239,68,68,.16);color:#fca5a5}
+  .pill.g{background:rgba(16,185,129,.16);color:#6ee7b7}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+  .score{font-weight:800;color:var(--green);font-size:15px}
+  .diff span{padding:1px 3px;border-radius:4px;margin:0 1px}
+  .ok{background:rgba(16,185,129,.2)} .miss{background:rgba(239,68,68,.3);text-decoration:underline wavy #fca5a5} .extra{background:rgba(245,158,11,.25);text-decoration:line-through}
+  .rule{background:rgba(99,102,241,.12);border-left:4px solid #818cf8;padding:10px 14px;border-radius:8px;margin-top:10px;font-size:15px;line-height:1.55}
+  .big-num{font-size:44px;font-weight:900;text-align:center;letter-spacing:2px}
+  .q{font-size:20px;font-weight:700;margin:8px 0;color:#fde68a}
+  .hidden{display:none!important}
+  .tags button{font-size:12px;padding:4px 9px}
+  .tags button.picked{background:rgba(239,68,68,.35);border-color:var(--red)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+  .meter{height:10px;background:#1e293b;border-radius:999px;overflow:hidden}
+  .meter i{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#f97316)}
+  .tiny{font-size:12px;color:var(--mute)}
+  .teacher{border:2px dashed var(--amber)!important}
+  .eq{display:inline-flex;gap:3px;align-items:flex-end;height:22px;vertical-align:middle}
+  .eq i{width:4px;height:6px;border-radius:3px;background:linear-gradient(to top,#10b981,#38bdf8)}
+  .playing .eq i{animation:b .5s infinite ease-in-out}
+  .playing .eq i:nth-child(2){animation-delay:.1s}.playing .eq i:nth-child(3){animation-delay:.2s}.playing .eq i:nth-child(4){animation-delay:.05s}
+  @keyframes b{50%{height:22px}}
+  .pgrid{border-collapse:separate;border-spacing:6px;min-width:560px}
+  .pgrid th{text-align:center;color:var(--amber);font-size:16px;border:none}
+  .pgrid td{border:none;padding:0}
+  .cell{width:100%;min-width:96px;padding:12px 6px;font-size:18px;text-align:center;border-radius:12px;position:relative}
+  .cell .ord{position:absolute;top:-8px;right:-6px;background:var(--orange);color:#1c0a00;border-radius:999px;font-size:12px;padding:1px 7px;font-weight:900}
+  .cell.hit{background:rgba(16,185,129,.28);border-color:var(--green)}
+  .cell.bad{background:rgba(239,68,68,.28);border-color:var(--red)}
+  .cell.should{outline:3px dashed var(--green)}
+  .cell.tgt{outline:3px dashed var(--amber)}
+  .cell.custom{border-style:dashed}
+  .lrcol{background:rgba(30,41,59,.6);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:18px;line-height:1.9;text-align:center}
+  .lrcol h3{margin:0 0 6px;color:var(--amber)}
+  .say{font-size:32px;font-weight:900;background:rgba(245,158,11,.13);border:2px dashed var(--amber);border-radius:14px;padding:14px 20px;margin:12px 0;letter-spacing:.5px}
+  .say .lab{font-size:14px;color:var(--amber);font-weight:800;display:block;margin-bottom:4px}
+  .say .co{font-size:15px;color:var(--mute);font-weight:700;margin-left:4px}
+  .sopt.hint{border-bottom:3px solid var(--amber)}
+  .slot{white-space:nowrap;color:var(--mute)}
+  .sopt{padding:1px 9px;font-size:19px;border-radius:8px;margin:0 2px;font-weight:600}
+  .sopt.sel{background:#0ea5e9;color:#02131f;border-color:#0ea5e9}
+  .sopt.good{background:rgba(16,185,129,.4);border-color:var(--green)}
+  .sopt.badpick{background:rgba(239,68,68,.45);border-color:var(--red)}
+  .sopt.answer{outline:3px dashed var(--green)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <h1>🎧 Diego's <span>Ear Gym</span> · From Sounds to Sentences</h1>
+    <div class="ctrl" id="hud">
+      <span class="eq"><i></i><i></i><i></i><i></i></span>
+      Speed:
+      <button data-rate="0.85">0.85×</button>
+      <button data-rate="1" class="on">1.0×</button>
+      <button data-rate="1.15">1.15×</button>
+      <button data-rate="1.3">1.3× ⚡</button>
+      <select id="voice" title="Voice"></select>
+      <button id="teacherBtn" title="Opens a separate window with every answer. Do NOT share that window.">📋 Teacher sheet (don't share)</button>
+    </div>
+  </div>
+  <div class="wrap bar" style="padding-top:0">
+    <div class="ctrl">
+      <span class="score">⭐ Today: <span id="totScore">0</span> / <span id="totTries">0</span></span>
+      &nbsp;·&nbsp; Baseline: <input id="baseline" type="text" style="width:70px" placeholder="__/3">
+      &nbsp; End: <input id="endscore" type="text" style="width:70px" placeholder="__/3">
+      <button id="saveSession">💾 Save today</button>
+      <button id="showHistory">📈 History</button>
+      <button onclick="copyAllCanvas(this)">📋 Copy ALL for Preply</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs">
+    <button class="tab on" data-tab="t0">⭐ Pairs Grid</button>
+    <button class="tab" data-tab="t6">📖 Listen & Choose</button>
+    <button class="tab" data-tab="t1">1 · Pairs in Sentences</button>
+    <button class="tab" data-tab="t2">2 · Count the Words</button>
+    <button class="tab" data-tab="t3">3 · Clip Lab (HIMYM)</button>
+    <button class="tab" data-tab="t4">4 · Dublin Meeting Snippets</button>
+    <button class="tab" data-tab="t5">🏁 Debrief & Homework</button>
+  </nav>
+
+  <!-- ======================= TAB 0: PAIRS GRID ======================= -->
+  <section class="pane show" id="t0">
+    <div class="card">
+      <h2>⭐ The Pairs Grid</h2>
+      <p class="sub">Same game as Dec 8 & 11. Lewis reads the call from his <b>📋 Teacher sheet</b> (calls numbered 1–12 per grid, the same all day). Diego gives the <b>coordinates</b> (e.g. <b>A1 B3 C2 D4</b>). Say them out loud; Lewis clicks the cells or types them in.
+        Start with a <b>review</b> grid, then move to the <b>NEW</b> grids. Every miss is saved to <b>Diego's Trouble Words</b> for next lesson.</p>
+      <div class="row">
+        Grid: <select id="gSel"></select> <button onclick="copyCanvas('grid',this)">📋 Copy for Preply</button>
+        <span class="pill" id="gCallInfo"></span>
+      </div>
+      <div id="gSay" class="say"></div>
+      <div id="gNote" class="tiny"></div>
+      <div id="gGrid" style="overflow-x:auto;margin:10px 0"></div>
+      <div class="row">
+        <button id="gPrev">⬅ Prev</button>
+        <button id="gNew">Next call ➜</button>
+        <button id="gPlay" title="Backup: browser voice reads the call">🔈 Voice</button>
+        <input id="gAns" type="text" placeholder="Diego's answer, e.g. A1 B3 C2 D4" style="flex:1;min-width:220px">
+        <button id="gCheck">✅ Check</button>
+        <button id="gClear">⌫ Clear</button>
+      </div>
+      <div id="gTeacher" class="rule teacher hidden"></div>
+      <div id="gRes" style="font-size:17px;line-height:1.9"></div>
+      <div class="row" style="margin-top:16px">
+        <input id="gAddRow" type="text" placeholder="➕ Add your own row to this grid: 5 words, comma-separated (e.g. bin, bean, been, ben, ban)" style="flex:1">
+        <button id="gAdd">➕ Add row</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>↔ Left / Right</h2>
+      <p class="sub">Like Dec 11: one word, Diego says <b>left</b> or <b>right</b>. Use the <b>⚠️ Trouble Words</b> set to drill exactly what he missed.</p>
+      <div class="row">Set: <select id="lrSel"></select> <button onclick="copyCanvas('lr',this)">📋 Copy for Preply</button>
+        <span class="pill" id="lrPos"></span>
+        <span class="tiny">Streak: <b id="lrStreak">0</b> 🔥 · 3 in a row = speed up ⚡</span>
+        <button id="lrRebuild" title="Adds today's misses to the Trouble set (then reopen the teacher sheet)">🔄 Rebuild trouble set</button></div>
+      <div id="lrSay" class="say"></div>
+      <div class="grid2" id="lrCols"></div>
+      <div class="row">
+        <button id="lrPlay">🔈 Voice</button>
+        <button class="big" id="lrL">⬅ Left</button>
+        <button class="big" id="lrR">Right ➡</button>
+        <button id="lrNext">Next ➜</button>
+      </div>
+      <div id="lrTeacher" class="rule teacher hidden"></div>
+      <div id="lrRes" class="tiny"></div>
+    </div>
+
+    <div class="card">
+      <h2>🗂 Diego's Trouble Words <span class="tiny">(saved across lessons on this computer)</span></h2>
+      <div id="trouble" class="tiny"></div>
+      <div class="row"><button id="trReset">🗑 Reset trouble list</button></div>
+    </div>
+  </section>
+
+  <!-- ======================= TAB 6: LISTEN & CHOOSE ======================= -->
+  <section class="pane" id="t6">
+    <div class="card">
+      <h2>📖 Listen & Choose</h2>
+      <p class="sub">Lewis reads the passage aloud (the answers are on the 📋 Teacher sheet). Diego picks the word he <b>hears</b>.
+        <b>Both options fit the sentence</b>, so context won't help: only the ear can decide. <b>🟧 Read the word underlined in orange.</b> Diego says his choice and Lewis clicks it. Misses go to <b>Trouble Words</b>.</p>
+      <div class="row">Passage: <select id="psSel"></select> <button onclick="copyCanvas('passage',this)">📋 Copy for Preply</button>
+        <button id="psCheck">✅ Check</button> <button id="psReset">↺ Reset</button>
+        <button id="psVoice" title="Backup: browser voice reads the correct version">🔈 Voice</button>
+        <span id="psScore" class="score"></span></div>
+      <div id="psText" style="font-size:21px;line-height:2.3"></div>
+    </div>
+  </section>
+
+  <!-- ======================= TAB 1 ======================= -->
+  <section class="pane" id="t1">
+    <div class="card">
+      <h2>1 · Pairs in Sentences</h2>
+      <p class="sub">Last week: <i>sheep / ship</i> on their own ✅. Today: the same sounds <b>inside a real sentence</b>, the way you'll hear them in Dublin.
+        Press ▶, listen, then pick <b>A</b> or <b>B</b>. Three in a row correct? Speed up! ⚡</p>
+      <div class="row">
+        <button class="play big" id="p1Play">▶ Play</button> <button onclick="copyCanvas('sentences',this)">📋 Copy for Preply</button>
+        <button id="p1Both">🔁 Hear both</button>
+        <button id="p1Next">Next ➜</button>
+        <span class="tiny">Item <span id="p1Idx">1</span>/<span id="p1Len"></span> · Streak: <b id="p1Streak">0</b> 🔥</span>
+      </div>
+      <div class="row"><span class="pill" id="p1Fam"></span></div>
+      <div class="grid2">
+        <button class="opt" id="p1A"></button>
+        <button class="opt" id="p1B"></button>
+      </div>
+      <div id="p1Note" class="rule hidden"></div>
+    </div>
+    <div class="card">
+      <h2>🩺 Sound families Diego missed</h2>
+      <p class="sub">Updates live. Name the top one out loud at the end of this activity.</p>
+      <div id="p1Stats" class="tiny">No misses yet 💪</div>
+    </div>
+  </section>
+
+  <!-- ======================= TAB 2 ======================= -->
+  <section class="pane" id="t2">
+    <div class="card">
+      <h2>2 · Count the Words → Dictation</h2>
+      <p class="sub"><b>Step 1:</b> listen once and say <b>how many words</b> (contractions = 1 word: <i>should've</i> = 1).
+        <b>Step 2:</b> listen again and type it. <b>Step 3:</b> reveal and see <b>which words disappeared and why</b>.<br>
+        💡 <i>You don't need every word. Catch the <b>loud</b> words first, then rebuild the small ones.</i></p>
+      <div class="row">
+        <button class="play big" id="c2Play">▶ Play</button> <button onclick="copyCanvas('count',this)">📋 Copy for Preply</button>
+        <span class="tiny">Sentence <span id="c2Idx">1</span>/<span id="c2Len"></span> · Plays: <b id="c2Plays">0</b></span>
+      </div>
+      <div id="c2Teacher" class="rule teacher hidden"></div>
+      <div class="row">
+        <label>How many words? <input id="c2Count" type="text" style="width:70px"></label>
+        <button id="c2CheckCount">Check count</button>
+        <span id="c2CountRes"></span>
+      </div>
+      <textarea id="c2Type" rows="2" placeholder="Type what you hear…"></textarea>
+      <div class="row">
+        <button id="c2Reveal">✅ Reveal & compare</button>
+        <button id="c2Next">Next ➜</button>
+      </div>
+      <div id="c2Diff" class="diff" style="font-size:20px;line-height:1.8"></div>
+      <div id="c2Rule" class="rule hidden"></div>
+    </div>
+    <div class="card">
+      <h2>📘 The 5 Rules (explain each one as it comes up)</h2>
+      <table>
+        <tr><th>#</th><th>Rule</th><th>Example</th><th>Sounds like</th></tr>
+        <tr><td>1</td><td><b>Linking</b>: consonant + vowel join</td><td>roll it out</td><td>"ro-li-tout"</td></tr>
+        <tr><td>2</td><td><b>Weak words</b> shrink to "ə"</td><td>a cup of tea · fish and chips</td><td>"a cuppə tea" · "fish n chips"</td></tr>
+        <tr><td>3</td><td><b>Dropped sounds</b></td><td>next week · I don't know</td><td>"nex week" · "dunno"</td></tr>
+        <tr><td>4</td><td><b>Fused pairs</b></td><td>going to · want to · did you · let me</td><td>"gonna · wanna · didja · lemme"</td></tr>
+        <tr><td>5</td><td><b>Important words stay loud</b></td><td>pass me the <b>SOAP</b></td><td>"passmethə SOAP"</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======================= TAB 3 ======================= -->
+  <section class="pane" id="t3">
+    <div class="card">
+      <h2>3 · Clip Lab: How I Met Your Mother (3 passes)</h2>
+      <p class="sub">Use a 30–60 s scene from the episode Diego is on now. <b>The questions are shown BEFORE each play</b>, so he knows what to listen for. Lewis plays the clip from his own screen.</p>
+      <div class="row"><label style="flex:1">Episode / scene: <input type="text" id="clipName" placeholder="e.g. S2E11 – bar scene, 12:30–13:20"></label> <button onclick="copyCanvas('clip',this)">📋 Copy for Preply</button></div>
+
+      <h3>Pass 1 · Gist (no subtitles)</h3>
+      <div class="q">❓ Who is in the scene? · Where are they? · What's the problem?</div>
+      <textarea id="gistAns" rows="2" placeholder="Diego's answer (Lewis types)…"></textarea>
+
+      <h3>Pass 2 · Detail: set the questions first</h3>
+      <div id="detailQs"></div>
+
+      <h3>Pass 3 · Micro-dictation (3 fast lines, 4–8 words)</h3>
+      <p class="sub">Lewis: paste the real line in the 🔒 box (it's hidden from Diego until Check). Play only that line 2–3 times. Diego types. Then tag <b>why</b> each miss happened.</p>
+      <div id="dictLines"></div>
+
+      <h3>Pass 4 · Shadow one line, then replay with English subtitles</h3>
+      <p class="sub">Diego says one line <b>with</b> the actor: first with subtitles on, then with them off. If your mouth can say it at speed, your ear catches it more easily.</p>
+    </div>
+    <div class="card">
+      <h2>🧯 Biggest weakness: why Diego missed words</h2>
+      <div id="tagStats" class="tiny">Tag misses above to see this fill up.</div>
+    </div>
+  </section>
+
+  <!-- ======================= TAB 4 ======================= -->
+  <section class="pane" id="t4">
+    <div class="card">
+      <h2>4 · Dublin Meeting Snippets</h2>
+      <p class="sub">Read the question <b>first</b>, then play. Numbers, times and <i>can / can't</i>: the details that matter at Bank of America.
+        Use the first 3 as the <b>baseline</b> at the start of the lesson and the last 3 as the <b>end score</b>.</p>
+      <div class="row"><span class="tiny">Snippet <span id="s4Idx">1</span>/<span id="s4Len"></span></span></div>
+      <div class="q" id="s4Q"></div>
+      <div class="row">
+        <button class="play big" id="s4Play">▶ Play</button> <button onclick="copyCanvas('snippets',this)">📋 Copy for Preply</button>
+        <button id="s4Show">👀 Show answer</button>
+        <button id="s4Right">✅ Got it</button>
+        <button id="s4Wrong">❌ Missed</button>
+        <button id="s4Next">Next ➜</button>
+      </div>
+      <div id="s4Teacher" class="rule teacher hidden"></div>
+      <div id="s4Ans" class="rule hidden"></div>
+    </div>
+  </section>
+
+  <!-- ======================= TAB 5 ======================= -->
+  <section class="pane" id="t5">
+    <div class="card">
+      <h2>🏁 Debrief</h2>
+      <div id="debrief" class="sub"></div>
+    </div>
+    <div class="card">
+      <h2>🏠 Homework: the Subtitle Ladder 🪜 <button onclick="copyCanvas('homework',this)">📋 Copy for Preply</button></h2>
+      <ol style="line-height:1.9;font-size:16px">
+        <li>Watch <b>one scene</b> of your next HIMYM episode with <b>no subtitles</b>.</li>
+        <li>Watch it again with <b>English</b> subtitles (not Spanish!).</li>
+        <li>Choose <b>3 lines you couldn't catch</b>. For each one write:<br>
+          <span class="pill">what I thought I heard</span> → <span class="pill g">the real line</span></li>
+        <li>Send them to Lewis on Preply <b>before Thursday</b>, plus your <b>episode number</b> 😄</li>
+      </ol>
+      <p class="sub">Your 3 lines become the micro-dictation in our next lesson, built from your own difficulties.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ===================== AUDIO ENGINE ===================== */
+let RATE = 1, VOICE = null, TEACHER = true;  // this page is Lewis's screen: the canvas is what Diego sees
+const synth = window.speechSynthesis;
+function loadVoices(){
+  if(!synth) return;
+  const vs = synth.getVoices().filter(v=>/^en/i.test(v.lang));
+  const rank = v => /en-IE|Ireland|Irish/i.test(v.lang+v.name)?0 : /en-GB|UK|British/i.test(v.lang+v.name)?1 : 2;
+  vs.sort((a,b)=>rank(a)-rank(b));
+  const sel = document.getElementById('voice'); sel.innerHTML='';
+  vs.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o);});
+  sel._voices = vs; VOICE = vs[0]||null;
+}
+if(synth){ loadVoices(); synth.onvoiceschanged = loadVoices; }
+document.getElementById('voice').onchange = e => VOICE = e.target._voices[e.target.value];
+function say(text, onend){
+  if(!synth){ alert('No browser voice available. Lewis, read it live!'); return; }
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  if(VOICE) u.voice = VOICE; u.rate = RATE;
+  const hud = document.getElementById('hud'); hud.classList.add('playing');
+  u.onend = ()=>{hud.classList.remove('playing'); onend&&onend();};
+  synth.speak(u);
+}
+document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{
+  RATE = +b.dataset.rate; document.querySelectorAll('[data-rate]').forEach(x=>x.classList.toggle('on',x===b));
+});
+document.getElementById('teacherBtn').onclick = ()=>openSheet();
+
+/* ===================== SCORE ===================== */
+let score=0, tries=0;
+function mark(ok){ tries++; if(ok) score++; document.getElementById('totScore').textContent=score; document.getElementById('totTries').textContent=tries; updateDebrief(); }
+
+/* ===================== TAB SWITCH ===================== */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('show',p.id===t.dataset.tab));
+  if(t.dataset.tab==='t5') updateDebrief();
+});
+
+/* ===================== TAB 0: PAIRS GRID ===================== */
+/* Seeded random numbers: the same day gives the same calls, so the teacher sheet always matches the page. */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hashStr(str){let h=2166136261;for(const ch of str)h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0;}
+const DAY=new Date().toISOString().slice(0,10);
+const SEED='diego-ear-gym-v1';  // fixed: calls never change, so the printed answer key always matches
+const rand=mulberry32(hashStr('main'+SEED));
+
+const GRIDS = [
+  {name:'🔁 Review: Dec 8 & 11 classics', note:'Warm-up with words he already knows. Aim for 100% at 1.0×, then try 1.15×.', rows:[
+    ['ship','sheep','chip','cheap','shop'],
+    ['bet','bat','bit','but','boat'],
+    ['fan','van','pan','pen','pin'],
+    ['light','right','night','tight','white'],
+    ['thin','tin','sin','thing','think']]},
+  {name:'🔁 Review: Dec 11 dev words', note:'Note: sync and sink sound the same (/sɪŋk/), so "sink" is left out of this grid on purpose.', rows:[
+    ['batch','patch','catch','match','crash'],
+    ['node','mode','code','load','loop'],
+    ['path','pass','port','part','pat'],
+    ['bite','built','bit','lint','lent'],
+    ['sync','think','sing','class','glass']]},
+  {name:'🆕 Spanish-speaker traps: consonants', note:'b/v, final consonants (Spanish often drops them), sh/ch/j/y, s/z, silent vs spoken h, th/d.', rows:[
+    ['berry','very','best','vest','vote'],
+    ['cap','cab','back','bag','bad'],
+    ['shoes','choose','juice','use','yes'],
+    ['price','prize','rice','rise','peace'],
+    ['hat','at','heart','art','old'],
+    ['they','day','though','dough','then']]},
+  {name:'🆕 Vowel ladder', note:'English has about 12 vowel sounds; Spanish has 5. Each row is one consonant frame with different vowels.', rows:[
+    ['cap','cup','carp','cop','cape'],
+    ['hat','hut','heart','hot','hurt'],
+    ['full','fool','pull','pool','look'],
+    ['walk','work','word','ward','warm'],
+    ['shot','shut','short','sheet','shirt']]},
+  {name:'🆕 Endings that change meaning', note:'The END of the word carries the meaning: -n/-ng, t/d, s/z, -ed, -th. Spanish speakers tend to drop endings.', rows:[
+    ['sin','sing','thin','thing','win'],
+    ['seat','seed','seen','sees','seek'],
+    ['right','ride','rice','rise','rhyme'],
+    ['ten','tenth','tent','tens','tend'],
+    ['work','worked','works','walk','walked']]},
+  {name:'🆕 Dev & meeting words', note:'Words he will hear in Dublin stand-ups. The last row is numbers: listen for the STRESS (fif-TEEN vs FIF-ty).', rows:[
+    ['log','lock','look','luck','lag'],
+    ['bug','bag','beg','big','book'],
+    ['pull','pool','push','posh','put'],
+    ['scale','sale','skill','scope','soap'],
+    ['lead','lid','led','lad','load'],
+    ['fifteen','fifty','thirteen','thirty','forty']]},
+];
+const MEM = {};
+const LS = k => { try { return JSON.parse(localStorage.getItem(k)||'null'); } catch(e){ return MEM[k]??null; } };
+const LSset = (k,v) => { try { localStorage.setItem(k,JSON.stringify(v)); } catch(e){ MEM[k]=v; } };
+const customRows = LS('diegoGridCustom') || {};
+let confusions = LS('diegoConfusions') || {};   // "target|heard" -> {n, last}
+const COLS='ABCDE';
+function gRowsOf(g){ return GRIDS[g].rows.concat(customRows[GRIDS[g].name]||[]); }
+function cellWordOf(g,c){ const col=COLS.indexOf(c[0]), row=parseInt(c.slice(1),10)-1; const r=gRowsOf(g)[row]; return r?r[col]:undefined; }
+function genCalls(g){
+  const rows=gRowsOf(g), r=mulberry32(hashStr(SEED+GRIDS[g].name+rows.length)), calls=[];
+  [3,3,3,4,4,4,4,5,5,'t','t','t'].forEach(p=>{
+    if(p==='t'){
+      const ri=Math.floor(r()*rows.length);
+      const cols=shuffle([0,1,2,3,4].filter(c=>rows[ri][c]),r).slice(0,4);
+      calls.push({trap:true,cells:cols.map(c=>COLS[c]+(ri+1))});
+    } else {
+      let order=shuffle([...rows.keys()],r);
+      while(order.length<p) order=order.concat(shuffle([...rows.keys()],r));
+      calls.push({cells:order.slice(0,p).map(ri=>{const o=[0,1,2,3,4].filter(c=>rows[ri][c]);return COLS[o[Math.floor(r()*o.length)]]+(ri+1);})});
+    }
+  });
+  return calls;
+}
+const CALLS=GRIDS.map((_,g)=>genCalls(g));
+const gPos=GRIDS.map(()=>0);
+let gi=0, gPicked=[];
+const gRows=()=>gRowsOf(gi), cellWord=c=>cellWordOf(gi,c);
+const curCall=()=>CALLS[gi][gPos[gi]];
+function renderGrid(){
+  const rows=gRows(), base=GRIDS[gi].rows.length;
+  document.getElementById('gNote').textContent=GRIDS[gi].note;
+  let h='<table class="pgrid"><tr><th></th>'+[...COLS].map(c=>`<th>${c}</th>`).join('')+'</tr>';
+  rows.forEach((r,ri)=>{
+    h+=`<tr><th>${ri+1}</th>`+r.map((w,ci)=>{
+      const id=COLS[ci]+(ri+1);
+      return `<td><button class="cell${ri>=base?' custom':''}" data-c="${id}" onclick="gClick('${id}')">${w||''}</button></td>`;
+    }).join('')+'</tr>';
+  });
+  document.getElementById('gGrid').innerHTML=h+'</table>';
+  showCall();
+}
+function showCall(){
+  const c=curCall();
+  document.getElementById('gCallInfo').textContent=`Call ${gPos[gi]+1} / ${CALLS[gi].length} · ${c.cells.length} words${c.trap?' · 😈 same-row trap':''}`;
+  document.getElementById('gSay').innerHTML=`<span class="lab">🗣 SAY (call ${gPos[gi]+1}${c.trap?' · 😈 trap':''}):</span>`+c.cells.map(x=>`${cellWord(x)}<span class="co">${x}</span>`).join(' &nbsp;·&nbsp; ');
+  gPicked=[]; document.getElementById('gAns').value=''; document.getElementById('gRes').innerHTML='';
+  document.querySelectorAll('.cell').forEach(b=>b.classList.remove('hit','bad','should'));
+  paintPicked();
+}
+function paintPicked(){
+  document.querySelectorAll('.cell .ord').forEach(o=>o.remove());
+  gPicked.forEach((c,i)=>{const b=document.querySelector(`.cell[data-c="${c}"]`); if(b) b.insertAdjacentHTML('beforeend',`<span class="ord">${i+1}</span>`);});
+}
+function gClick(c){ gPicked.push(c); document.getElementById('gAns').value=gPicked.join(' '); paintPicked(); }
+function sayList(words,i=0){ if(i>=words.length) return; say(words[i],()=>setTimeout(()=>sayList(words,i+1),650)); }
+function addConfusion(target,heard){
+  if(!target||!heard||target===heard) return;
+  const k=target+'|'+heard; confusions[k]={n:(confusions[k]?.n||0)+1,last:DAY};
+  LSset('diegoConfusions',confusions); renderTrouble(); updateDebrief();
+}
+document.getElementById('gPlay').onclick=()=>sayList(curCall().cells.map(cellWord));
+document.getElementById('gNew').onclick=()=>{ gPos[gi]=(gPos[gi]+1)%CALLS[gi].length; showCall(); };
+document.getElementById('gPrev').onclick=()=>{ gPos[gi]=(gPos[gi]-1+CALLS[gi].length)%CALLS[gi].length; showCall(); };
+document.getElementById('gClear').onclick=()=>{ gPicked=[]; document.getElementById('gAns').value=''; paintPicked(); };
+document.getElementById('gAns').addEventListener('input',e=>{ gPicked=(e.target.value.toUpperCase().match(/[A-E]\d+/g)||[]); paintPicked(); });
+document.getElementById('gCheck').onclick=()=>{
+  const call=curCall().cells;
+  const ans=(document.getElementById('gAns').value.toUpperCase().match(/[A-E]\d+/g)||[]);
+  let out=[], right=0;
+  document.querySelectorAll('.cell').forEach(b=>b.classList.remove('hit','bad','should'));
+  call.forEach((c,i)=>{
+    const tw=cellWord(c), a=ans[i], aw=a?cellWord(a):null, ok=a===c;
+    if(ok) right++; mark(ok);
+    const tb=document.querySelector(`.cell[data-c="${c}"]`);
+    if(ok) tb?.classList.add('hit'); else { tb?.classList.add('should'); if(a) document.querySelector(`.cell[data-c="${a}"]`)?.classList.add('bad'); addConfusion(tw,aw); }
+    out.push(ok?`<span class="pill g">${i+1}. ${tw} ✅ ${c}</span>`:`<span class="pill r">${i+1}. ${tw} (${c}) ✗ you said ${a?aw+' ('+a+')':'nothing'}</span>`);
+  });
+  document.getElementById('gRes').innerHTML=out.join(' ')+`<br><b>${right}/${call.length}</b> ${right===call.length?'🎉 Perfect!':'· Say the green and red words again so he hears the difference.'}`;
+};
+document.getElementById('gAdd').onclick=()=>{
+  const w=document.getElementById('gAddRow').value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,5);
+  if(w.length<2){alert('Type at least 2 words, comma-separated');return;}
+  const k=GRIDS[gi].name; (customRows[k]=customRows[k]||[]).push(w); LSset('diegoGridCustom',customRows);
+  CALLS[gi]=genCalls(gi); gPos[gi]=0;
+  document.getElementById('gAddRow').value=''; renderGrid();
+  alert('Row added ✅ This grid has new calls now: reopen the 📋 Teacher sheet.');
+};
+const gSel=document.getElementById('gSel');
+GRIDS.forEach((g,i)=>gSel.insertAdjacentHTML('beforeend',`<option value="${i}">${g.name}</option>`));
+gSel.onchange=()=>{gi=+gSel.value; renderGrid();};
+
+/* ----- Left / Right ----- */
+const LRSETS = {
+  '🔁 Review classics':[['ship','sheep'],['chip','cheap'],['fan','van'],['bet','bit'],['light','right'],['thin','tin'],['pan','pen'],['pin','pen']],
+  '🔁 Review dev words':[['batch','patch'],['node','mode'],['code','load'],['path','pass'],['catch','match'],['bite','bit']],
+  '🆕 Consonant traps':[['berry','very'],['best','vest'],['cap','cab'],['back','bag'],['price','prize'],['shoes','choose'],['yet','jet'],['hat','at'],['they','day']],
+  '🆕 Vowel ladder':[['cap','cup'],['hat','hut'],['walk','work'],['full','fool'],['shot','short'],['heart','hurt'],['cut','cart']],
+  '🆕 Endings':[['sin','sing'],['thin','thing'],['seat','seed'],['right','ride'],['ten','tenth'],['work','worked']],
+  '🆕 Numbers (stress!)':[['fifteen','fifty'],['thirteen','thirty'],['fourteen','forty'],['sixteen','sixty'],['seventeen','seventy']],
+};
+function troublePairs(){
+  const seen=new Set(), out=[];
+  Object.entries(confusions).sort((a,b)=>b[1].n-a[1].n).forEach(([k])=>{const [t,h]=k.split('|'); const id=[t,h].sort().join('|'); if(!seen.has(id)){seen.add(id); out.push([t,h]);}});
+  return out;
+}
+const TROUBLE_KEY='⚠️ Diego\'s Trouble Words';
+let troubleSnap=troublePairs();
+const LRSEQ={};
+function lrListOf(k){ return k===TROUBLE_KEY ? troubleSnap : (LRSETS[k]||[]); }
+function lrKeys(){ return (troubleSnap.length?[TROUBLE_KEY]:[]).concat(Object.keys(LRSETS)); }
+function lrSeqOf(k){
+  if(!LRSEQ[k]){ const L=lrListOf(k), r=mulberry32(hashStr(SEED+k+L.length)); let idx=[]; while(idx.length<12){ let cyc=shuffle([...L.keys()],r); if(idx.length&&cyc[0]===idx[idx.length-1]) cyc.push(cyc.shift()); idx=idx.concat(cyc); } LRSEQ[k]=idx.slice(0,12).map(i=>({i,s:r()<.5?0:1})); }
+  return LRSEQ[k];
+}
+let lrKey=null, lrPos=0, lrStreak=0, lrDone=false;
+const lrItem=()=>lrSeqOf(lrKey)[lrPos];
+function buildLRSets(){
+  const sel=document.getElementById('lrSel'), cur=sel.value, keys=lrKeys();
+  sel.innerHTML=keys.map(k=>`<option>${k}</option>`).join('');
+  sel.value=keys.includes(cur)?cur:keys[0]; lrKey=sel.value; lrPos=0; renderLR();
+}
+function renderLR(){
+  const L=lrListOf(lrKey);
+  document.getElementById('lrCols').innerHTML=
+    `<div class="lrcol"><h3>⬅ LEFT</h3>${L.map(p=>p[0]).join('<br>')}</div><div class="lrcol"><h3>RIGHT ➡</h3>${L.map(p=>p[1]).join('<br>')}</div>`;
+  document.getElementById('lrPos').textContent=`Word ${lrPos+1} / 12`;
+  { const it=lrSeqOf(lrKey)[lrPos], p=L[it.i]; document.getElementById('lrSay').innerHTML=p?`<span class="lab">🗣 SAY (word ${lrPos+1}):</span>${p[it.s]}<span class="co">→ ${it.s?'RIGHT':'LEFT'}</span>`:''; }
+  lrDone=false; document.getElementById('lrRes').innerHTML='';
+}
+function lrAnswer(side){
+  if(lrDone) return; lrDone=true;
+  const it=lrItem(), p=lrListOf(lrKey)[it.i]; if(!p) return; const ok=side===it.s; mark(ok);
+  lrStreak=ok?lrStreak+1:0; document.getElementById('lrStreak').textContent=lrStreak;
+  if(!ok) addConfusion(p[it.s],p[side]);
+  document.getElementById('lrRes').innerHTML=(ok?'<span class="pill g">✅ ':'<span class="pill r">❌ ')+`It was <b>${p[it.s]}</b> (${it.s?'right':'left'})</span>`+(lrStreak===3?' 🔥 Speed up!':'');
+}
+document.getElementById('lrSel').onchange=e=>{lrKey=e.target.value; lrPos=0; renderLR();};
+document.getElementById('lrPlay').onclick=()=>{ const it=lrItem(), p=lrListOf(lrKey)[it.i]; if(p) say(p[it.s]); };
+document.getElementById('lrL').onclick=()=>lrAnswer(0);
+document.getElementById('lrR').onclick=()=>lrAnswer(1);
+document.getElementById('lrNext').onclick=()=>{ lrPos=(lrPos+1)%12; renderLR(); };
+document.getElementById('lrRebuild').onclick=()=>{
+  troubleSnap=troublePairs(); delete LRSEQ[TROUBLE_KEY]; buildLRSets();
+  if(troubleSnap.length){ document.getElementById('lrSel').value=TROUBLE_KEY; lrKey=TROUBLE_KEY; lrPos=0; renderLR(); }
+  alert('Trouble set rebuilt ✅ Reopen the 📋 Teacher sheet to get its new sequence.');
+};
+
+/* ----- Trouble list ----- */
+function renderTrouble(){
+  const el=document.getElementById('trouble'); const e=Object.entries(confusions).sort((a,b)=>b[1].n-a[1].n);
+  if(!e.length){el.textContent='No misses saved yet. Every grid, left/right or passage miss gets added here automatically.';return;}
+  el.innerHTML='<table><tr><th>He heard…</th><th>…but it was</th><th>Times</th><th>Last</th></tr>'+
+    e.map(([k,v])=>{const [t,h]=k.split('|');return `<tr><td>${h}</td><td><b>${t}</b></td><td>${v.n}</td><td>${v.last}</td></tr>`;}).join('')+'</table>';
+}
+document.getElementById('trReset').onclick=()=>{ if(confirm('Clear all saved trouble words?')){confusions={};LSset('diegoConfusions',confusions);renderTrouble();} };
+
+/* ===================== TAB 6: LISTEN & CHOOSE ===================== */
+/* [a|*b] = options in a slot; * marks the word Lewis reads. Both options always fit the sentence. */
+const PASSAGES=[
+  {title:'🇮🇪 My first week in Dublin', text:"Quick update: I'm [*living|leaving] in Dublin now. My notice period was only [*fifteen|fifty] days, so I started straight after New Year. On Monday I [*walked|worked] along the canal for an hour before my first meeting. My manager said the team [can|*can't] deploy on Fridays, which is great news for my weekends. She left a [*cap|cup] on my desk with the company logo on it, and there was already a [bug|*bag] waiting for me under the desk. The first stand-up was a [*thirty|thirteen]-minute call, all in fast Irish English. Afterwards Ciaran asked me to [*patch|batch] the old service and [*log|lock] everything before lunch. On Friday we went to the pub, and yes, we [*sing|sin] there every week."},
+  {title:"💻 Ciaran's stand-up", text:"Morning, all. Quick one from me. The dashboard was still slow yesterday, so I switched it to the lighter [node|*mode] for now. We [ship|*shipped] the fix on Thursday, but QA says the [*light|right] theme still breaks on Safari. Rachel, the security review has moved to [*Tuesday|Thursday], and the report is due on the [thirteenth|*thirtieth]. Diego, I'd like you to [*sync|think] with the backend lads this afternoon. The budget for Q1 is [fourteen|*forty] thousand, so no new tools yet. And whoever left a [*bag|bug] in the server room, please come and deal with it."},
+  {title:'🍺 Friday night out', text:"Last Friday we went out near Grand Canal Dock. My colleague James was [*texting|testing] all night and barely said a word. I ordered a [white|*light] beer, because the [*price|prize] of a Guinness there is crazy. Somebody [looked|*locked] the toilet door from the inside, so we waited for ages. Then my friend [*cut|caught] his hand on a broken glass, but it was nothing serious. We stayed until half [*two|ten], and I [*walked|worked] home along the river. The next morning my head really [*hurt|hurts]."},
+  {title:'🏠 Moving flats', text:"We finally found a flat in Rathmines. The landlord said the rent is [*fifteen|fifty] hundred a month, bills included. There's a small [*path|pass] to the front door and a tiny garden. On moving day we hired a [*van|fan], but the stairs were too [*tight|light] for the wardrobe, so we had to [*leave|live] it outside overnight. My girlfriend wants new curtains, but honestly I just want a [chip|*cheap] pan and a good [*bed|bet]."},
+];
+let psi=0;
+const psPick={};
+function psSlots(i){ const out=[]; PASSAGES[i].text.replace(/\[([^\]]+)\]/g,(m,o)=>{const opts=o.split('|');out.push({opts:opts.map(w=>w.replace('*','')),ans:opts.find(w=>w.startsWith('*')).slice(1)});return m;}); return out; }
+function psRead(i){ return PASSAGES[i].text.replace(/\[([^\]]+)\]/g,(m,o)=>o.split('|').find(w=>w.startsWith('*')).slice(1)); }
+function renderPassage(){
+  let k=0;
+  document.getElementById('psText').innerHTML=PASSAGES[psi].text.replace(/\[([^\]]+)\]/g,(m,o)=>{
+    const id=k++; const opts=o.split('|').map(w=>w.replace('*',''));
+    const ans=o.split('|').find(x=>x.startsWith('*')).slice(1);
+    return `<span class="slot">(${opts.map(w=>`<button class="sopt${w===ans?' hint':''}" data-s="${id}" data-w="${w}">${w}</button>`).join('/')})</span>`;
+  });
+  Object.keys(psPick).forEach(k=>delete psPick[k]);
+  document.getElementById('psScore').textContent='';
+}
+document.getElementById('psText').addEventListener('click',e=>{
+  const b=e.target.closest('.sopt'); if(!b) return;
+  const s=b.dataset.s; psPick[s]=b.dataset.w;
+  document.querySelectorAll(`.sopt[data-s="${s}"]`).forEach(x=>x.classList.toggle('sel',x===b));
+});
+document.getElementById('psCheck').onclick=()=>{
+  const slots=psSlots(psi); let right=0;
+  slots.forEach((sl,i)=>{
+    const pick=psPick[i], ok=pick===sl.ans; if(ok) right++; mark(ok);
+    document.querySelectorAll(`.sopt[data-s="${i}"]`).forEach(x=>{
+      x.classList.remove('sel','good','badpick','answer');
+      if(x.dataset.w===sl.ans) x.classList.add(ok?'good':'answer');
+      else if(x.dataset.w===pick) x.classList.add('badpick');
+    });
+    if(pick && !ok) addConfusion(sl.ans,pick);
+  });
+  document.getElementById('psScore').textContent=`⭐ ${right} / ${slots.length}`;
+};
+document.getElementById('psReset').onclick=renderPassage;
+document.getElementById('psVoice').onclick=()=>say(psRead(psi));
+const psSel=document.getElementById('psSel');
+PASSAGES.forEach((p,i)=>psSel.insertAdjacentHTML('beforeend',`<option value="${i}">${p.title}</option>`));
+psSel.onchange=()=>{psi=+psSel.value; renderPassage();};
+
+/* ===================== TEACHER SHEET (separate window) ===================== */
+function openSheet(){
+  const w=window.open('','diegoTeacherSheet','width=780,height=900');
+  if(!w){ alert('The pop-up was blocked. Allow pop-ups for this page, then try again.'); return; }
+  const esc=t=>String(t);
+  let h=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>🔒 Teacher sheet · Diego · ${DAY}</title><style>
+    body{font-family:system-ui,Segoe UI,sans-serif;margin:22px;color:#111;max-width:900px}
+    h1{font-size:22px}h2{border-bottom:3px solid #f97316;margin-top:30px;padding-bottom:4px}h3{margin:16px 0 4px;color:#9a3412}
+    ol{margin:4px 0 0 22px}li{margin:4px 0;font-size:16px}
+    code{background:#fef3c7;padding:1px 6px;border-radius:5px;font-weight:800}
+    .ans{background:#dcfce7;font-weight:800;padding:0 5px;border-radius:5px}.alt{color:#9ca3af;font-size:13px}
+    .w{font-weight:700}.note{color:#555;font-size:14px}
+    nav a{margin-right:12px}
+    @media print{button,nav{display:none}h2{page-break-before:auto}}
+  </style></head><body>
+  <h1>🔒 Teacher sheet: Diego (${DAY})</h1>
+  <p class="note"><b>Don't share this window.</b> The calls are fixed: they match the page every time, on any day. <button onclick="print()">🖨 Print</button></p>
+  <nav><a href="#grid">Pairs Grid</a><a href="#lr">Left/Right</a><a href="#ps">Listen & Choose</a><a href="#p1">Sentences</a><a href="#c2">Count</a><a href="#s4">Snippets</a></nav>`;
+  h+='<h2 id="grid">⭐ Pairs Grid: read the words, Diego gives the coordinates</h2>';
+  GRIDS.forEach((g,gi2)=>{
+    h+=`<h3>${g.name}</h3><ol>`+CALLS[gi2].map(c=>`<li>${c.trap?'😈 ':''}${c.cells.map(x=>`<span class="w">${esc(cellWordOf(gi2,x))}</span> <code>${x}</code>`).join(' &nbsp;·&nbsp; ')}</li>`).join('')+'</ol>';
+  });
+  h+='<h2 id="lr">↔ Left / Right</h2>';
+  lrKeys().forEach(k=>{
+    const L=lrListOf(k);
+    h+=`<h3>${k}</h3><ol>`+lrSeqOf(k).map(x=>`<li><span class="w">${L[x.i][x.s]}</span> → <code>${x.s?'RIGHT':'LEFT'}</code></li>`).join('')+'</ol>';
+  });
+  h+='<h2 id="ps">📖 Listen & Choose: read these aloud</h2>';
+  PASSAGES.forEach(p=>{
+    h+=`<h3>${p.title}</h3><p style="font-size:18px;line-height:1.9">`+p.text.replace(/\[([^\]]+)\]/g,(m,o)=>{
+      const opts=o.split('|'), a=opts.find(x=>x.startsWith('*')).slice(1), alt=opts.filter(x=>!x.startsWith('*'));
+      return `<span class="ans">${a}</span><span class="alt"> (not ${alt.join('/')})</span>`;
+    })+'</p>';
+  });
+  h+='<h2 id="p1">1 · Pairs in Sentences: read in this order</h2><ol>'+PAIRS.map(it=>`<li>${it[it.t]} <span class="alt">(${it.t.toUpperCase()})</span></li>`).join('')+'</ol>';
+  h+='<h2 id="c2">2 · Count the Words</h2><ol>'+COUNT.map(c=>`<li>${c.s} <code>${c.n} words</code></li>`).join('')+'</ol>';
+  h+='<h2 id="s4">4 · Meeting Snippets</h2><ol>'+SNIP.map(x=>`<li>${x.s}<br><span class="alt">${x.a}</span></li>`).join('')+'</ol>';
+  w.document.open(); w.document.write(h+'</body></html>'); w.document.close();
+}
+
+renderGrid(); renderTrouble(); buildLRSets(); renderPassage();
+
+/* ===================== TAB 1: PAIRS IN SENTENCES ===================== */
+const PAIRS = [
+  {fam:'ee / i  (sheep–ship)', a:'Look at that <b>sheep</b>!', b:'Look at that <b>ship</b>!'},
+  {fam:'ee / i  (sheep–ship)', a:"They're going to <b>leave</b> here.", b:"They're going to <b>live</b> here."},
+  {fam:'ee / i  (sheep–ship)', a:'Did you <b>feel</b> it?', b:'Did you <b>fill</b> it?'},
+  {fam:'ee / i  (sheep–ship)', a:"Don't <b>heat</b> it.", b:"Don't <b>hit</b> it."},
+  {fam:"can / can't", a:'I <b>can</b> start in January.', b:"I <b>can't</b> start in January.", note:"<b>can</b> is weak and fast (\"I kn START\"); the stress goes on the verb. <b>can't</b> is long and stressed (\"I CAHN'T start\"). Listen to the <b>vowel length</b>, not the T: the T often disappears."},
+  {fam:"can / can't", a:'We <b>can</b> deploy on Friday.', b:"We <b>can't</b> deploy on Friday."},
+  {fam:'teen / ty (numbers)', a:'The notice period is <b>fifteen</b> days.', b:'The notice period is <b>fifty</b> days.', note:'<b>-teen</b> is long and stressed (fif-TEEN). <b>-ty</b> is short, with the stress at the start (FIF-ty). The Irish "t" in fifty is often soft: "fif-dee".'},
+  {fam:'teen / ty (numbers)', a:"It's in room <b>thirteen</b>.", b:"It's in room <b>thirty</b>."},
+  {fam:'b / v', a:"It's a big <b>van</b>.", b:"It's a big <b>ban</b>."},
+  {fam:'b / v', a:'We lost the <b>vote</b>.', b:'We lost the <b>boat</b>.'},
+  {fam:'b / p (tech)', a:'Run it as a <b>batch</b>.', b:'Run it as a <b>patch</b>.'},
+  {fam:'a / u (cap–cup)', a:'Can you pass me the <b>cup</b>?', b:'Can you pass me the <b>cap</b>?'},
+  {fam:'th / s', a:"It's really <b>thick</b>.", b:"It's really <b>sick</b>."},
+  {fam:'hidden contractions', a:"<b>I'd</b> like a coffee.", b:'<b>I</b> like a coffee.', note:"<b>'d</b> is just a tiny \"d\" sound stuck to <i>I</i>. It changes the meaning completely: a polite request vs a general habit."},
+  {fam:'hidden contractions', a:"<b>She's</b> worked in Dublin.", b:'<b>She</b> worked in Dublin.', note:"Present perfect hides in one \"s\". <b>She's worked</b> = experience, maybe still there. <b>She worked</b> = finished, in the past."},
+  {fam:'hidden contractions', a:"<b>I'll</b> call you after lunch.", b:'<b>I</b> call you after lunch.'},
+  {fam:'homophones: context only!', a:'Can you <b>sync</b> the repo?', b:'Is it in the kitchen <b>sink</b>?', homo:true, note:'Trick item 😉 <b>sync</b> and <b>sink</b> sound exactly the same: /sɪŋk/. Only the <b>context</b> tells you which. That is why "loud words + context" matters more than single sounds.'},
+];
+let p1i=0, p1target=null, p1answered=false, p1streak=0; const p1miss={};
+shuffle(PAIRS); PAIRS.forEach(it=>it.t=rand()<.5?'a':'b');
+function shuffle(a,r=rand){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const strip = h => h.replace(/<[^>]+>/g,'');
+function renderP1(){
+  const it=PAIRS[p1i];
+  document.getElementById('p1Idx').textContent=p1i+1; document.getElementById('p1Len').textContent=PAIRS.length;
+  document.getElementById('p1Fam').textContent=it.fam;
+  const A=document.getElementById('p1A'), B=document.getElementById('p1B');
+  A.innerHTML='<span class="tiny">A</span><br>'+it.a; B.innerHTML='<span class="tiny">B</span><br>'+it.b;
+  A.className='opt'; B.className='opt';
+  if(p1target===null) p1target = it.t;
+  if(TEACHER) (p1target==='a'?A:B).classList.add('target');
+  if(!p1answered) document.getElementById('p1Note').classList.add('hidden');
+}
+function p1Pick(which){
+  if(p1answered) return; p1answered=true;
+  const it=PAIRS[p1i], ok = it.homo ? true : which===p1target;
+  document.getElementById('p1'+(which==='a'?'A':'B')).classList.add(ok?'right':'wrong');
+  document.getElementById('p1'+(p1target==='a'?'A':'B')).classList.add('right');
+  if(!it.homo){ mark(ok); p1streak = ok?p1streak+1:0; if(!ok){p1miss[it.fam]=(p1miss[it.fam]||0)+1;} }
+  document.getElementById('p1Streak').textContent=p1streak;
+  const n=document.getElementById('p1Note');
+  if(it.note){ n.innerHTML=it.note; n.classList.remove('hidden'); }
+  if(p1streak===3){ n.innerHTML=(it.note?it.note+'<br><br>':'')+'🔥 <b>3 in a row! Speed up</b> using the buttons at the top.'; n.classList.remove('hidden'); }
+  renderP1Stats();
+}
+function renderP1Stats(){
+  const el=document.getElementById('p1Stats'); const e=Object.entries(p1miss).sort((a,b)=>b[1]-a[1]);
+  if(!e.length){el.textContent='No misses yet 💪';return;}
+  const max=e[0][1];
+  el.innerHTML=e.map(([k,v])=>`<div style="margin:6px 0"><b>${k}</b>: ${v}<div class="meter"><i style="width:${v/max*100}%"></i></div></div>`).join('');
+}
+document.getElementById('p1A').onclick=()=>p1Pick('a');
+document.getElementById('p1B').onclick=()=>p1Pick('b');
+document.getElementById('p1Play').onclick=()=>say(strip(PAIRS[p1i][p1target]));
+document.getElementById('p1Both').onclick=()=>{const it=PAIRS[p1i]; say(strip(it.a), ()=>setTimeout(()=>say(strip(it.b)),500));};
+document.getElementById('p1Next').onclick=()=>{p1i=(p1i+1)%PAIRS.length;p1target=null;p1answered=false;renderP1();};
+renderP1();
+
+/* ===================== TAB 2: COUNT THE WORDS ===================== */
+const COUNT = [
+  {s:"What are you gonna do about it?", full:"What are you going to do about it?", n:7, r:'<b>Rule 4</b>: <i>going to</i> → "gonna". <i>What are you</i> → "Whaddaya". Count gonna as <b>1</b> word here, or 2 if he expands it to "going to". Both are fine, just agree which.'},
+  {s:"Did you get a chance to look at it?", n:9, r:'<b>Rule 4 + 1</b>: <i>Did you</i> → "Didja". <i>look at it</i> → "loo-ka-dit" (linking, and the t becomes a soft d).'},
+  {s:"I should've flagged it up earlier.", n:6, r:'<b>Rule 2</b>: <i>should have</i> → "should\'ve" → "shoulda". Never "should of"! <i>flagged it up</i> → "flag-di-dup" (linking).'},
+  {s:"Let me know if you need anything else.", n:8, r:'<b>Rule 4</b>: <i>Let me</i> → "Lemme". <i>if you</i> → "ifya".'},
+  {s:"We're going to have to push it back to next week.", n:11, r:'<b>Rules 2, 3, 4</b>: "We\'re gonna hafta push i(t) back tə nex week". <i>have to</i> → "hafta", the <i>t</i> of <i>next</i> disappears, <i>to</i> → "tə".'},
+  {s:"Do you want to grab a coffee after this?", n:9, r:'<b>Rule 4</b>: <i>Do you want to</i> → "D\'ya wanna". Four words become two sounds!'},
+  {s:"I don't know, I haven't had a chance to look.", n:10, r:'<b>Rule 3</b>: <i>I don\'t know</i> → "I dunno" (sometimes just "dunno"). The loud words are <b>CHANCE</b> and <b>LOOK</b>.'},
+  {s:"Can you pass me the charger?", n:6, r:'<b>Rule 5</b>: Lewis\'s soap example! "Cn ya passmethə <b>CHARGER</b>?" Only the important word stays loud.'},
+  {s:"It'll be grand, we'll sort it out tomorrow.", n:8, r:'<b>Irish English</b>: <i>grand</i> = fine / OK. <b>Rule 1</b>: <i>sort it out</i> → "sor-di-dout".'},
+  {s:"He can't be left alone for ten minutes.", n:8, r:'<b>can\'t</b> is long and stressed. <b>Rule 2</b>: <i>for</i> → "fə". <i>left alone</i> → "lef-tə-lone" (linking).'},
+  {s:"Have you got a minute? I wanted to run something by you.", n:12, r:'<b>Rules 1 + 4</b>: "Ya gotta minute? I wanted tə run something by ya." <i>got a</i> → "gotta". <i>run something by you</i> = ask for your opinion.'},
+  {s:"What are you up to this weekend?", n:7, r:'<b>Rules 1 + 4</b>: "Whaddaya up tə this weekend?" <i>up to</i> = doing / planning.'},
+];
+let c2i=0, c2plays=0;
+function renderC2(){
+  const it=COUNT[c2i];
+  document.getElementById('c2Idx').textContent=c2i+1; document.getElementById('c2Len').textContent=COUNT.length;
+  document.getElementById('c2Plays').textContent=c2plays;
+  const t=document.getElementById('c2Teacher');
+  t.innerHTML='🔒 <b>Teacher:</b> '+it.s+' <span class="pill">'+it.n+' words</span>';
+  t.classList.toggle('hidden',!TEACHER);
+}
+const norm = w => w.toLowerCase().replace(/[^a-z0-9']/g,'').replace(/’/g,"'");
+function lcsDiff(target, typed){
+  const T=target.split(/\s+/).filter(Boolean), U=typed.split(/\s+/).filter(Boolean);
+  const tn=T.map(norm), un=U.map(norm);
+  const m=T.length,n=U.length, d=Array.from({length:m+1},()=>Array(n+1).fill(0));
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--) d[i][j]= tn[i]===un[j]? d[i+1][j+1]+1 : Math.max(d[i+1][j],d[i][j+1]);
+  let i=0,j=0,out=[],hit=0;
+  while(i<m&&j<n){ if(tn[i]===un[j]){out.push(`<span class="ok">${T[i]}</span>`);i++;j++;hit++;} else if(d[i+1][j]>=d[i][j+1]){out.push(`<span class="miss">${T[i]}</span>`);i++;} else {out.push(`<span class="extra">${U[j]}</span>`);j++;} }
+  while(i<m){out.push(`<span class="miss">${T[i]}</span>`);i++;}
+  while(j<n){out.push(`<span class="extra">${U[j]}</span>`);j++;}
+  return {html:out.join(' '), hit, total:m};
+}
+document.getElementById('c2Play').onclick=()=>{c2plays++;renderC2();say(COUNT[c2i].s);};
+document.getElementById('c2CheckCount').onclick=()=>{
+  const v=parseInt(document.getElementById('c2Count').value,10), it=COUNT[c2i];
+  const ok=v===it.n; mark(ok);
+  document.getElementById('c2CountRes').innerHTML= ok?'<span class="pill g">✅ '+it.n+' words!</span>':'<span class="pill r">❌ It\'s '+it.n+' words. Which ones disappeared?</span>';
+};
+document.getElementById('c2Reveal').onclick=()=>{
+  const it=COUNT[c2i], typed=document.getElementById('c2Type').value;
+  const r=lcsDiff(it.s, typed);
+  document.getElementById('c2Diff').innerHTML=r.html+`<div class="tiny">Caught ${r.hit}/${r.total} words · <span class="ok">green</span> = heard · <span class="miss">red</span> = missed · <span class="extra">amber</span> = extra/wrong</div>`;
+  mark(r.hit/r.total>=0.8);
+  const ru=document.getElementById('c2Rule'); ru.innerHTML=it.r; ru.classList.remove('hidden');
+};
+document.getElementById('c2Next').onclick=()=>{
+  c2i=(c2i+1)%COUNT.length; c2plays=0;
+  ['c2Count','c2Type'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('c2Diff').innerHTML=''; document.getElementById('c2CountRes').innerHTML='';
+  document.getElementById('c2Rule').classList.add('hidden'); renderC2();
+};
+renderC2();
+
+/* ===================== TAB 3: CLIP LAB ===================== */
+const TAGS=['unknown word','weak form','linking','too fast','name / slang'];
+const tagCount={}; TAGS.forEach(t=>tagCount[t]=0);
+const dq=document.getElementById('detailQs');
+['e.g. What name / number does X say?','e.g. Why is X annoyed?','e.g. What phrase does the narrator use for…?'].forEach((ph,i)=>{
+  dq.insertAdjacentHTML('beforeend',`<div class="row"><input type="text" placeholder="Q${i+1}: ${ph}" style="flex:2"><input type="text" placeholder="Diego's answer" style="flex:1"><button onclick="this.classList.toggle('on');mark(this.classList.contains('on'))">✅</button></div>`);
+});
+const dl=document.getElementById('dictLines');
+for(let k=0;k<3;k++){
+  dl.insertAdjacentHTML('beforeend',`<div class="card" style="margin:10px 0;padding:14px">
+    <div class="row"><b>Line ${k+1}</b>
+      <input type="password" id="dTrue${k}" placeholder="🔒 Lewis: paste the real line here" style="flex:1">
+      <button onclick="const e=document.getElementById('dTrue${k}');e.type=e.type==='password'?'text':'password'">👁</button></div>
+    <input type="text" id="dTyped${k}" placeholder="Diego types what he hears…">
+    <div class="row"><button onclick="checkDict(${k})">✅ Check</button>
+      <span class="tags" id="dTags${k}">Why missed? ${TAGS.map(t=>`<button onclick="tagIt(this,'${t}')">${t}</button>`).join('')}</span></div>
+    <div class="diff" id="dDiff${k}" style="font-size:18px;line-height:1.8"></div></div>`);
+}
+function checkDict(k){
+  const t=document.getElementById('dTrue'+k).value.trim(); if(!t){alert('Paste the real line first 🙂');return;}
+  const r=lcsDiff(t, document.getElementById('dTyped'+k).value);
+  document.getElementById('dDiff'+k).innerHTML=r.html+` <span class="tiny">(${r.hit}/${r.total})</span>`;
+  mark(r.hit/r.total>=0.8);
+}
+function tagIt(btn,t){ btn.classList.toggle('picked'); tagCount[t]+=btn.classList.contains('picked')?1:-1; renderTags(); }
+function renderTags(){
+  const e=Object.entries(tagCount).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]); const el=document.getElementById('tagStats');
+  if(!e.length){el.textContent='Tag misses above to see this fill up.';return;}
+  const max=e[0][1];
+  el.innerHTML=`<p style="font-size:17px;color:#fde68a">🎯 Biggest weakness today: <b>${e[0][0]}</b></p>`+
+    e.map(([k,v])=>`<div style="margin:6px 0"><b>${k}</b>: ${v}<div class="meter"><i style="width:${v/max*100}%"></i></div></div>`).join('');
+  updateDebrief();
+}
+
+/* ===================== TAB 4: MEETING SNIPPETS ===================== */
+const SNIP=[
+  {q:'What time is stand-up tomorrow? Can they do the demo in the morning?', s:"Just a heads-up, stand-up's been moved to half nine tomorrow, so we can't do the demo till after lunch.", a:'<b>9:30</b> ("half nine" = 9:30, not 8:30!). <b>No</b>, the demo is <b>after lunch</b> ("can\'t … till").'},
+  {q:'What salary did they offer? How much is the relocation bonus?', s:"Good news, they've come back at seventy-eight thousand, plus a fifteen-hundred relocation bonus.", a:'<b>€78,000</b> + <b>€1,500</b> relocation bonus (fifteen <i>hundred</i>, not fifty).'},
+  {q:'Is the API still a possible cause? Who needs to check before anyone pushes?', s:"We haven't ruled out the API yet, so don't push anything till Ciaran's had a look.", a:'<b>Yes</b>, it\'s still possible ("haven\'t ruled out"). <b>Ciaran</b> must check first.'},
+  {q:'When is Rachel leaving the call, and why?', s:"Sorry, I'm going to have to drop off at quarter to. I've got a clash with the security review.", a:'At <b>quarter to</b> the hour (x:45). She has a <b>clash</b> (two meetings at the same time) with the <b>security review</b>.'},
+  {q:'Did QA catch the bug on Tuesday? Did they have to roll back?', s:"If QA had caught it on Tuesday, we wouldn't have had to roll back.", a:'<b>No</b>, QA did NOT catch it Tuesday. <b>Yes</b>, they DID roll back. (3rd conditional = the opposite of reality.)'},
+  {q:'When does Aoife want the slide deck, at the latest?', s:"Could you send me the deck before Thursday? Ideally Wednesday evening, if that's not a pain.", a:'<b>Before Thursday</b>, ideally <b>Wednesday evening</b>. "If that\'s not a pain" = if it\'s not too much trouble.'},
+];
+let s4i=0;
+function renderS4(){
+  const it=SNIP[s4i];
+  document.getElementById('s4Idx').textContent=s4i+1; document.getElementById('s4Len').textContent=SNIP.length;
+  document.getElementById('s4Q').textContent='❓ '+it.q;
+  const t=document.getElementById('s4Teacher'); t.innerHTML='🔒 <b>Read aloud:</b> '+it.s; t.classList.toggle('hidden',!TEACHER);
+}
+document.getElementById('s4Play').onclick=()=>say(SNIP[s4i].s);
+document.getElementById('s4Show').onclick=()=>{const a=document.getElementById('s4Ans');a.innerHTML=SNIP[s4i].a+'<br><span class="tiny">Script: '+SNIP[s4i].s+'</span>';a.classList.remove('hidden');};
+document.getElementById('s4Right').onclick=()=>mark(true);
+document.getElementById('s4Wrong').onclick=()=>mark(false);
+document.getElementById('s4Next').onclick=()=>{s4i=(s4i+1)%SNIP.length;document.getElementById('s4Ans').classList.add('hidden');renderS4();};
+renderS4();
+
+/* ===================== DEBRIEF + HISTORY ===================== */
+function topOf(obj){const e=Object.entries(obj).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);return e.length?e[0][0]:'n/a';}
+function updateDebrief(){
+  const el=document.getElementById('debrief'); if(!el) return;
+  el.innerHTML=`<table>
+    <tr><td>Total score today</td><td><b>${score} / ${tries}</b> ${tries?'('+Math.round(score/tries*100)+'%)':''}</td></tr>
+    <tr><td>Baseline → End (meeting snippets)</td><td><b>${document.getElementById('baseline').value||'?'}</b> → <b>${document.getElementById('endscore').value||'?'}</b></td></tr>
+    <tr><td>Top trouble pair (grid)</td><td><b>${(()=>{const e=Object.entries(confusions).sort((a,b)=>b[1].n-a[1].n)[0];if(!e)return 'n/a';const [t,h]=e[0].split('|');return t+' heard as '+h+' ×'+e[1].n;})()}</b></td></tr>
+    <tr><td>Hardest sound family</td><td><b>${topOf(p1miss)}</b></td></tr>
+    <tr><td>Biggest weakness (clip misses)</td><td><b>${topOf(tagCount)}</b></td></tr>
+    <tr><td>Episode used</td><td>${document.getElementById('clipName').value||'n/a'}</td></tr></table>`;
+}
+document.getElementById('saveSession').onclick=()=>{
+  const h=LS('diegoEarGym')||[];
+  h.push({date:new Date().toISOString().slice(0,10),score,tries,base:document.getElementById('baseline').value,end:document.getElementById('endscore').value,sound:topOf(p1miss),leak:topOf(tagCount),ep:document.getElementById('clipName').value});
+  LSset('diegoEarGym',h); alert('Saved ✅');
+};
+document.getElementById('showHistory').onclick=()=>{
+  const h=LS('diegoEarGym')||[];
+  alert(h.length? h.map(x=>`${x.date}: ${x.score}/${x.tries} · baseline ${x.base||'?'} → end ${x.end||'?'} · sound: ${x.sound} · weakness: ${x.leak} · ${x.ep||''}`).join('\n') : 'No saved lessons yet.');
+};
+['baseline','endscore','clipName'].forEach(id=>document.getElementById(id).addEventListener('input',updateDebrief));
+updateDebrief();
+
+/* ===================== PREPLY CANVAS: copy-paste text for every exercise ===================== */
+const pad=(t,n)=>{t=String(t);return t+' '.repeat(Math.max(1,n-t.length));};
+const CANVAS={
+  grid(g=gi){
+    const rows=gRowsOf(g), w=Math.max(8,...rows.flat().map(x=>(x||'').length+2));
+    let t=`🎧 PAIRS GRID: ${GRIDS[g].name.replace(/^\S+\s/,'')}\nListen. Write the coordinates in order (e.g. A1  B3  C2  D4)\n\n`;
+    t+='     '+[...COLS].map(c=>pad(c,w)).join('').trimEnd()+'\n';
+    rows.forEach((r,i)=>{t+=pad(i+1,5)+r.map(x=>pad(x||'',w)).join('').trimEnd()+'\n';});
+    t+='\n'+CALLS[g].map((c,i)=>`Call ${i+1}${c.trap?' 😈':''}: `+c.cells.map(()=>'____').join('  ')).join('\n');
+    return t;
+  },
+  lr(k=lrKey){
+    const L=lrListOf(k), w=Math.max(12,...L.map(p=>p[0].length+4));
+    return `↔ LEFT or RIGHT? ${k.replace(/^\S+\s/,'')}\nListen to the word. Say LEFT or RIGHT.\n\n${pad('⬅ LEFT',w)}RIGHT ➡\n`+L.map(p=>pad(p[0],w)+p[1]).join('\n');
+  },
+  passage(i=psi){
+    const p=PASSAGES[i];
+    return `📖 LISTEN & CHOOSE: ${p.title.replace(/^\S+\s/,'')}\nCircle the word you HEAR. Careful: both options make sense!\n\n`+
+      p.text.replace(/\[([^\]]+)\]/g,(m,o)=>'('+o.split('|').map(x=>x.replace('*','')).join(' / ')+')');
+  },
+  sentences(){
+    return '👂 PAIRS IN SENTENCES: A or B?\nListen. Which sentence do you hear?\n\n'+
+      PAIRS.map((it,i)=>`${i+1}. A) ${strip(it.a)}\n    B) ${strip(it.b)}`).join('\n');
+  },
+  count(){
+    return '🔢 COUNT THE WORDS → WRITE IT\nListen once: how many words? (should\'ve = 1 word)\nListen again: write it.\n\n'+
+      COUNT.map((c,i)=>`${i+1}. ___ words: ________________________________`).join('\n')+
+      '\n\n📘 WHY WORDS DISAPPEAR\n1. Linking: roll it out → "ro-li-tout"\n2. Weak words: to / and / of / for → "tə / n / ə / fə"\n3. Dropped sounds: next week → "nex week", I don\'t know → "dunno"\n4. Fused pairs: going to → gonna · want to → wanna · did you → didja · let me → lemme\n5. Important words stay LOUD: pass me the SOAP';
+  },
+  clip(){
+    const ep=document.getElementById('clipName').value||'How I Met Your Mother';
+    const qs=[...document.querySelectorAll('#detailQs .row')].map(r=>r.querySelector('input').value).filter(Boolean);
+    return `📺 CLIP LAB: ${ep}\n\nPASS 1 (gist):\n• Who is in the scene?\n• Where are they?\n• What's the problem?\n\nPASS 2 (details):\n`+
+      (qs.length?qs.map((q,i)=>`${i+1}. ${q}`).join('\n'):'1. ________________\n2. ________________\n3. ________________')+
+      '\n\nPASS 3 (write the exact line):\nLine 1: ________________________________\nLine 2: ________________________________\nLine 3: ________________________________\n\nPASS 4: shadow one line WITH the actor 🎭';
+  },
+  snippets(){
+    return '🇮🇪 DUBLIN MEETING SNIPPETS\nRead the question FIRST, then listen.\n\n'+SNIP.map((s,i)=>`${i+1}. ${s.q}\n   → ________________`).join('\n');
+  },
+  homework(){
+    return '🏠 HOMEWORK: THE SUBTITLE LADDER 🪜\n1. Watch one scene of your next HIMYM episode with NO subtitles.\n2. Watch it again with ENGLISH subtitles (not Spanish!).\n3. Choose 3 lines you couldn\'t catch. Write:\n   what I thought I heard → the real line\n4. Send them to Lewis on Preply before Thursday + your episode number 😄';
+  },
+};
+function copyText(t,btn){
+  const done=()=>{ if(btn){const o=btn.textContent;btn.textContent='✅ Copied! Paste into the canvas';setTimeout(()=>btn.textContent=o,1800);} };
+  if(navigator.clipboard&&window.isSecureContext!==false){ navigator.clipboard.writeText(t).then(done,()=>fallback()); } else fallback();
+  function fallback(){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done(); }
+}
+function copyCanvas(kind,btn){ copyText(CANVAS[kind](),btn); }
+function copyAllCanvas(btn){
+  const parts=[...GRIDS.keys()].map(g=>CANVAS.grid(g)).concat(lrKeys().map(k=>CANVAS.lr(k)),PASSAGES.map((_,i)=>CANVAS.passage(i)),[CANVAS.sentences(),CANVAS.count(),CANVAS.clip(),CANVAS.snippets(),CANVAS.homework()]);
+  copyText(parts.join('\n\n━━━━━━━━━━━━━━━━━━━━\n\n'),btn);
+}
+</script>
+</body>
+</html>
