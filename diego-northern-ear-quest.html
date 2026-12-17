@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🐝⚓ Northern Ear Quest · Diego's Manchester & Liverpool Trip</title>
+<style>
+  :root{--bg:#0b0f1a;--card:rgba(17,24,39,.93);--line:rgba(148,163,184,.2);--txt:#f1f5f9;--mute:#94a3b8;
+    --green:#10b981;--sky:#38bdf8;--orange:#f97316;--red:#ef4444;--amber:#f59e0b;--blue:#3b82f6}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);padding-bottom:60px;
+    background:radial-gradient(circle at 10% 5%,rgba(59,130,246,.18),transparent 40%),radial-gradient(circle at 90% 15%,rgba(239,68,68,.14),transparent 40%),var(--bg)}
+  .wrap{max-width:1150px;margin:0 auto;padding:0 16px}
+  header{position:sticky;top:0;z-index:5;background:rgba(11,15,26,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 0}
+  h1{margin:0;font-size:21px} h1 span{color:var(--amber)}
+  button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:rgba(30,41,59,.9);border-radius:10px;padding:7px 12px;font-weight:600}
+  button:hover{border-color:var(--sky)}
+  button.on{background:rgba(16,185,129,.3);border-color:var(--green)}
+  button.off{background:rgba(239,68,68,.25);border-color:var(--red)}
+  nav{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 10px}
+  nav button.act{background:rgba(245,158,11,.25);border-color:var(--amber)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+  .card h2{margin:0 0 4px;font-size:20px}
+  .sub{color:var(--mute);font-size:14px;margin:0 0 12px;line-height:1.55}
+  .say{font-size:22px;line-height:1.55;font-weight:700;background:rgba(245,158,11,.12);border:2px dashed var(--amber);border-radius:14px;padding:12px 18px;margin:10px 0}
+  .say .lab{display:block;font-size:13px;color:var(--amber);font-weight:800;margin-bottom:4px;letter-spacing:.04em}
+  .say b{color:#fde68a;text-decoration:underline;text-decoration-color:rgba(253,230,138,.4)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  .q{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:10px;background:rgba(2,6,23,.45);margin:6px 0;font-size:15px}
+  .q .ans{color:#6ee7b7;font-weight:700}
+  .q .btns{display:flex;gap:5px;flex-shrink:0}
+  .score{font-size:16px;font-weight:800}
+  .rank{font-size:14px;color:var(--amber);font-weight:700}
+  .tiny{font-size:12px;color:var(--mute)}
+  .tip{font-size:14px;color:#cbd5e1;background:rgba(59,130,246,.12);border-left:4px solid var(--blue);padding:8px 12px;border-radius:8px;margin:10px 0}
+  .hidden{display:none!important}
+  .step{display:flex;gap:10px;align-items:center;margin:6px 0}
+  .step .n{background:var(--amber);color:#111;border-radius:999px;width:26px;height:26px;display:grid;place-items:center;font-weight:900;flex-shrink:0}
+  canvas.preview{max-width:100%;border-radius:12px;border:1px solid var(--line);margin-top:8px}
+  .log{font-size:14px;line-height:1.7;background:rgba(2,6,23,.5);border-radius:10px;padding:8px 12px;min-height:30px}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;margin:2px;background:rgba(239,68,68,.18);color:#fca5a5}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <h1>🐝⚓ Northern <span>Ear Quest</span> · Diego's Manchester &amp; Liverpool trip</h1>
+      <div class="row">
+        <span class="score">Diego: <span id="pts">0</span> pts</span>
+        <span class="rank" id="rank">🧳 Tourist</span>
+        <button onclick="resetAll()">↺ Reset</button>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+  </div>
+</header>
+
+<main class="wrap" id="main"></main>
+
+<div class="wrap">
+  <div class="card">
+    <h2>📝 Slips to drill (saved automatically)</h2>
+    <p class="sub">Every ❌ lands here. At the end, read each one again at full speed, and he repeats it: slow → normal → fast.</p>
+    <div class="log" id="slips"><span class="tiny">No slips yet.</span></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DATA: all scripts are fixed, so the plan / key always match.
+   ============================================================ */
+const ROUNDS = [
+{
+  id:'trains', icon:'🚆', name:'Platform Panic',
+  intro:'You are the station announcer at Manchester Piccadilly. Read each announcement ONCE at natural speed (twice max). Diego fills in the departure board on the canvas. Traps: fifteen/fifty, thirteen/thirty, four/fourteen.',
+  canvasTitle:'🚆 PLATFORM PANIC · Manchester Piccadilly',
+  canvasLines:[
+    'Listen to the announcer. Fill in the board!',
+    '',
+    '1️⃣  Time: ______   To: Liverpool Lime Street   Platform: ______',
+    '      Stops at: ____________ and ____________     Coaches: ______',
+    '',
+    '2️⃣  Time: ______   To: Manchester Airport   Delayed by: ______ min',
+    '      Why? ______________________',
+    '',
+    '3️⃣  Time: ______   To: Liverpool Lime Street',
+    '      NEW platform: ______   (NOT platform ______)',
+    '',
+    '4️⃣  The ______ train is CANCELLED 😱',
+    '      Next train: ______   Platform: ______',
+  ],
+  items:[
+    {say:'The train now standing at platform <b>thirteen</b> is the <b>fourteen fifteen</b> service to Liverpool Lime Street, calling at <b>Warrington Central</b> and <b>Widnes</b>. This train is formed of <b>three</b> coaches.',
+     qs:[['Time + platform','14:15 · platform 13'],['Stops','Warrington Central + Widnes'],['Coaches','3']]},
+    {say:'We are sorry to announce that the <b>fifteen fifty</b> service to Manchester Airport is delayed by approximately <b>fifty</b> minutes. This is due to a <b>signalling fault</b>. We apologise for any inconvenience.',
+     qs:[['Time','15:50'],['Delay','50 minutes'],['Why','a signalling fault']]},
+    {say:'Platform alteration. The <b>sixteen thirty</b> service to Liverpool Lime Street will now depart from platform <b>fourteen</b>, not platform <b>four</b>. Please mind the gap.',
+     qs:[['Time','16:30'],['New platform','14 (not 4)']]},
+    {say:'Customers waiting for the <b>seventeen ten</b> service to Liverpool: this train has been cancelled. The next train is at <b>twenty to six</b> from platform <b>seven</b>.',
+     qs:[['Cancelled train','17:10'],['Next train','17:40 ("twenty to six")'],['Platform','7']]},
+  ],
+  tip:'Teach after: "twenty to six" = 17:40. Brits use 24h on announcements but "half five / twenty to six" when talking.'
+},
+{
+  id:'chippy', icon:'🍟', name:'Chippy Check',
+  intro:'You are the chippy worker. The canvas shows what Diego THINKS he ordered. Read the order back FAST and friendly. He spots 5 differences. Then ask the bonus question at the end.',
+  canvasTitle:'🍟 CHIPPY CHECK · Your receipt',
+  canvasLines:[
+    'This is what YOU ordered. Listen: what is DIFFERENT? (5 things)',
+    '',
+    '   2 × Fish & chips .............. £9.50 each',
+    '   1 × Mushy peas ................ £2.50',
+    '   1 × Curry sauce ............... £1.90',
+    '   2 × Cans of Coke .............. £1.50 each',
+    '   ─────────────────────────────',
+    '   TOTAL ........................... £26.40',
+    '',
+    '🔍 Differences: 1 ____  2 ____  3 ____  4 ____  5 ____',
+    '❓ Last question: what does she ask you? ____________',
+  ],
+  items:[
+    {say:'Alright love! So that\'s <b>three</b> fish \'n\' chips at nine fifty each, one mushy peas at <b>two fifteen</b>, one <b>gravy</b> (you said gravy, yeah?), and two cans of <b>Vimto</b>. That\'s <b>thirty-five fifty-five</b> altogether. D\'you want <b>salt \'n\' vinegar</b> on them chips?',
+     qs:[['Fish & chips','THREE, not two'],['Mushy peas price','£2.15, not £2.50'],['Sauce','GRAVY, not curry sauce'],['Drink','VIMTO, not Coke'],['Total','£35.55, not £26.40'],['Bonus question','"Do you want salt and vinegar?"']]},
+    {say:'(Round 2, same receipt) Sorry love, small problem. We\'ve run out of <b>cod</b>, so it\'s <b>haddock</b>, same <b>price</b>. And the <b>chips</b> are <b>cheap</b> today, buy one get one free! Do you want a <b>chip butty</b> as well? It\'s a <b>chip</b> sandwich.',
+     qs:[['What fish ran out?','cod → haddock instead'],['Price change?','no, same price'],['What\'s the offer?','chips: buy one, get one free'],['What is a chip butty?','a chip sandwich 🥪']]},
+  ],
+  tip:'Culture point: Vimto is a fizzy drink from Manchester. "Love / pet / mate" = friendly, normal. "Them chips" = those chips (Northern grammar).'
+},
+{
+  id:'match', icon:'⚽', name:'GOAL! Commentary',
+  intro:'Be a TV commentator: an IMAGINARY Everton v Man City match. Get louder and faster at the goals! Diego fills in the match card. Read it all once, then a second time if he asks.',
+  canvasTitle:'⚽ GOAL! · Everton v Man City (imaginary match)',
+  canvasLines:[
+    'Listen to the commentary. Fill in the match card!',
+    '',
+    '⏱ ___ min  ⚽ First goal: ________  (shirt number: ___)',
+    '⏱ ___ min  😱 What happened? It hit the ________',
+    '⏱ ___ min  ⚽ Everton score from a ____________',
+    '⏱ ___ min  🃏 Yellow or red card? ______  Team: ______',
+    '⏱ ___ min  ⚽ Winning goal from ___ yards',
+    '',
+    '🏁 FULL TIME:  Everton ___  –  ___  Man City',
+  ],
+  items:[
+    {say:'And we\'re underway at the new stadium on the banks of the Mersey! <b>Twelve</b> minutes gone, City win a corner… it\'s swung in… <b>HEADED IN!</b> The number <b>nine</b>! City lead, one–nil! … Half time here, and Everton have been poor. … Back underway, <b>fifty</b> minutes played, Everton break, the number eleven cuts inside, shoots… <b>OFF THE POST!</b> So close!',
+     qs:[['First goal','City, number 9, 12th minute (header)'],['50 minutes','Everton shot hit the POST']]},
+    {say:'<b>Sixty-three</b> minutes… he\'s down in the box… <b>PENALTY</b> to Everton! Number ten steps up… <b>SCORES!</b> One–one! … <b>Seventy-seven</b> minutes, a yellow card for City\'s number four… no, wait, the referee has changed his mind, it\'s <b>RED!</b> City are down to ten men! … We\'re into stoppage time, <b>ninety plus three</b>… Everton\'s number seven… from <b>thirty</b> yards… <b>WHAT A GOAL!</b> Two–one Everton! … And that\'s FULL TIME!',
+     qs:[['How Everton scored','a penalty, 63 min'],['Card','RED (changed from yellow), City #4, 77 min'],['Winning goal','90+3, from 30 yards'],['Final score','Everton 2 – 1 Man City']]},
+  ],
+  tip:'Useful for the real match: "stoppage time", "down to ten men", "off the post", "he\'s down in the box". Ask: "Which of these do you think you\'ll hear on 28 Dec?"'
+},
+{
+  id:'lie', icon:'🤥', name:'Two Truths & a Lie',
+  intro:'Read A, B and C once. Diego says which one is the LIE, and gets a BONUS point if he can say the real fact. The canvas only shows key words, NOT the sentences.',
+  canvasTitle:'🤥 TWO TRUTHS & A LIE · Northern Edition',
+  canvasLines:[
+    'Lewis reads 3 facts. ONE is a lie. Which one? 🤔',
+    '+1 point for the lie, +1 BONUS if you know the truth!',
+    '',
+    'SET 1 · 🎸 Beatles / Scousers / Manchester people',
+    'SET 2 · 🚂 railway / cathedrals / distance',
+    'SET 3 · ⚽ stadiums / birds / airport',
+    'SET 4 · 💻 computer / Alan Turing / underground',
+    '',
+    'My answers:  1 ___   2 ___   3 ___   4 ___',
+  ],
+  items:[
+    {say:'<b>A.</b> The Beatles started out in Liverpool, playing at the Cavern Club. <b>B.</b> People from Liverpool are called Scousers, after a local stew called scouse. <b>C.</b> People from Manchester are called Manchesterians.',
+     qs:[['The lie','C · they are MANCUNIANS'],['Bonus','said "Mancunians"']]},
+    {say:'<b>A.</b> The world\'s first inter-city passenger railway ran between Liverpool and Manchester, and it opened in 1830. <b>B.</b> Liverpool has two cathedrals. <b>C.</b> Liverpool and Manchester are about two hundred miles apart.',
+     qs:[['The lie','C · only about 35 miles (under 1 hour by train)'],['Bonus','gave a sensible distance']]},
+    {say:'<b>A.</b> Liverpool\'s and Everton\'s old grounds are less than a mile apart, on either side of Stanley Park. <b>B.</b> The Royal Liver Building has two big birds on top, called Liver birds. <b>C.</b> Liverpool\'s airport is named after Paul McCartney.',
+     qs:[['The lie','C · it\'s John LENNON Airport'],['Bonus','said "John Lennon"']]},
+    {say:'<b>A.</b> In 1948, the first computer that could store its own program ran in Manchester. People called it "the Baby". <b>B.</b> Alan Turing worked at the University of Manchester. <b>C.</b> Manchester has had an underground metro since the 1950s.',
+     qs:[['The lie','C · no underground, Manchester has trams (Metrolink, 1992)'],['Bonus','said "trams"']]},
+  ],
+  tip:'Flip it: Diego tells Lewis two truths and a lie about Spain / his job. Lewis must ask ONE clarifying question before guessing.'
+},
+{
+  id:'map', icon:'🗺️', name:'Lost in Liverpool',
+  intro:'Paste the map. Diego starts at ⭐ Lime Street, FACING DOWN the map (south). Read the directions; he says where he ends up. Each route starts where the last one ended. Facing south: left = right side of the map!',
+  canvasTitle:'🗺️ LOST IN LIVERPOOL',
+  map:true,
+  items:[
+    {say:'Right, come out of Lime Street and go <b>straight on</b> for <b>two</b> blocks. At the pub, turn <b>right</b>. Walk <b>one</b> block and it\'s right there. You can hear the music!',
+     qs:[['Where is he?','B3 · The Cavern Club 🎸 (C1 → C2 → C3 → right → B3)']]},
+    {say:'Now keep going the <b>same way</b> for <b>one more</b> block. Then turn <b>right</b> and walk <b>one</b> block. Great place for a photo!',
+     qs:[['Where is he?','A2 · Albert Dock 📸 (B3 → A3 → right = up → A2)']]},
+    {say:'Too much walking! Turn <b>around</b> and go back <b>down</b> for <b>two</b> blocks. Then turn <b>left</b> and walk <b>three</b> blocks. It\'s on the corner. You ate too many chips!',
+     qs:[['Where is he?','D4 · Pharmacy 💊 (A2 → A3 → A4 → left = east → B4, C4, D4)']]},
+    {say:'Feeling better? Turn <b>left</b> and go <b>up</b> two blocks. Then turn <b>right</b>, and it\'s the <b>first</b> building you see. It\'s huge!',
+     qs:[['Where is he?','E2 · Cathedral ⛪ (D4 facing east, left = north → D3, D2 → right = east → E2)']]},
+  ],
+  tip:'Swap roles: Diego gives YOU directions from the Cathedral to the Chinatown restaurant. Act lost if he says "left" but means "right". 😄'
+},
+];
+
+const MAP = [
+ ['Liver Building 🐦','Museum 🏛','⭐ Lime Street','Hotel 🛏','Bus Station 🚌'],
+ ['Albert Dock 📸','Coffee ☕','Chippy 🍟','Bank 🏦','Cathedral ⛪'],
+ ['Ferry ⛴','Cavern Club 🎸','Pub 🍺','Chinatown 🥟','Gym 🏋'],
+ ['River view 🌊','Record shop 💿','Car park 🅿','Pharmacy 💊','Stadium bus ⚽'],
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const KEY='diego-northern-quest';
+let st = load() || {cur:'trains', marks:{}};
+function load(){try{return JSON.parse(localStorage.getItem(KEY));}catch(e){return null;}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+
+function points(){
+  return Object.values(st.marks).filter(v=>v===1).length;
+}
+function rankOf(p){
+  if(p>=40) return '👑 Honorary Scouser';
+  if(p>=30) return '🐝 Proper Mancunian';
+  if(p>=20) return '🍺 Pub Regular';
+  if(p>=10) return '🚆 Day-Tripper';
+  return '🧳 Tourist';
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function render(){
+  document.getElementById('nav').innerHTML = ROUNDS.map((r,i)=>
+    `<button class="${st.cur===r.id?'act':''}" onclick="go('${r.id}')">${i+1}. ${r.icon} ${r.name}</button>`).join('');
+  const r = ROUNDS.find(x=>x.id===st.cur);
+  const main = document.getElementById('main');
+  let h = `<div class="card"><h2>${r.icon} ${r.name}</h2><p class="sub">${r.intro}</p>
+    <div class="row">
+      <button onclick="copyImage(cardCanvas('${r.id}'),this)">🖼 Copy canvas for Preply</button>
+      <button onclick="copyText(cardText('${r.id}'),this)">📋 Copy as text</button>
+      <button onclick="togglePrev()">👁 Preview what Diego sees</button>
+    </div>
+    <div id="prev" class="hidden"></div></div>`;
+  r.items.forEach((it,i)=>{
+    h += `<div class="card"><div class="say"><span class="lab">🗣 SAY (${r.items.length>1?'part '+(i+1)+' / '+r.items.length:'read it'})</span>${it.say}</div>
+      <div class="row"><button onclick="speak(${JSON.stringify(strip(it.say)).replace(/"/g,'&quot;')})">🔊 Robot voice (backup)</button>
+      <span class="tiny">Better: read it yourself, at real speed.</span></div>`;
+    it.qs.forEach((q,j)=>{
+      const k = `${r.id}.${i}.${j}`, m = st.marks[k];
+      h += `<div class="q"><span>${q[0]}: <span class="ans">${q[1]}</span></span>
+        <span class="btns"><button class="${m===1?'on':''}" onclick="mark('${k}',1)">✅</button><button class="${m===0?'off':''}" onclick="mark('${k}',0)">❌</button></span></div>`;
+    });
+    h += `</div>`;
+  });
+  h += `<div class="tip">💡 ${r.tip}</div>`;
+  main.innerHTML = h;
+  const p = points();
+  document.getElementById('pts').textContent = p;
+  document.getElementById('rank').textContent = rankOf(p);
+  const slips = Object.entries(st.marks).filter(([k,v])=>v===0).map(([k])=>{
+    const [rid,i,j]=k.split('.'); const R=ROUNDS.find(x=>x.id===rid); const q=R.items[+i].qs[+j];
+    return `<span class="pill">${R.icon} ${q[0]} → ${q[1]}</span>`;});
+  document.getElementById('slips').innerHTML = slips.length?slips.join(' '):'<span class="tiny">No slips yet.</span>';
+}
+function go(id){st.cur=id;save();render();window.scrollTo(0,0);}
+function mark(k,v){st.marks[k]=(st.marks[k]===v?undefined:v);save();render();}
+function resetAll(){if(confirm('Reset all scores?')){st={cur:st.cur,marks:{}};save();render();}}
+function strip(s){return s.replace(/<[^>]+>/g,'').replace(/\(.*?\)/g,'');}
+function togglePrev(){
+  const d=document.getElementById('prev'); d.classList.toggle('hidden');
+  if(!d.classList.contains('hidden')){d.innerHTML='';const c=cardCanvas(st.cur);c.className='preview';d.appendChild(c);}
+}
+
+/* ============================================================
+   SPEECH (backup only)
+   ============================================================ */
+function speak(t){
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);
+  const v=speechSynthesis.getVoices().find(v=>/en-GB/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));
+  if(v)u.voice=v; u.rate=1; speechSynthesis.speak(u);
+}
+
+/* ============================================================
+   CANVAS OUTPUT (what Diego sees on Preply)
+   ============================================================ */
+function cardText(id){
+  const r=ROUNDS.find(x=>x.id===id);
+  if(r.map){
+    const cols='ABCDE';
+    return r.canvasTitle+'\n\nYou start at ⭐ Lime Street (C1), facing DOWN the map.\nListen. Where do you end up?\n\n'+
+      MAP.map((row,ri)=>row.map((p,ci)=>`${cols[ci]}${ri+1} ${p}`).join('  |  ')).join('\n\n')+
+      '\n\nRoute 1 → ______   Route 2 → ______   Route 3 → ______   Route 4 → ______';
+  }
+  return r.canvasTitle+'\n\n'+r.canvasLines.join('\n');
+}
+function cardCanvas(id){
+  const r=ROUNDS.find(x=>x.id===id);
+  const W=1100, pad=40;
+  const c=document.createElement('canvas'); const x=c.getContext('2d');
+  if(r.map){
+    const cw=196, ch=110, top=170;
+    c.width=W; c.height=top+ch*4+130;
+    bg(x,c);
+    x.fillStyle='#fbbf24'; x.font='bold 40px Segoe UI, sans-serif'; x.fillText(r.canvasTitle,pad,62);
+    x.fillStyle='#e2e8f0'; x.font='24px Segoe UI, sans-serif';
+    x.fillText('Start at ⭐ Lime Street, facing DOWN ⬇ the map. Where do you end up?',pad,108);
+    x.fillStyle='#94a3b8'; x.font='18px Segoe UI, sans-serif'; x.fillText('(simplified map, not to scale)',pad,140);
+    const ox=pad+40;
+    'ABCDE'.split('').forEach((L,i)=>{x.fillStyle='#fbbf24';x.font='bold 22px Segoe UI';x.fillText(L,ox+i*cw+cw/2-7,top-8);});
+    MAP.forEach((row,ri)=>{
+      x.fillStyle='#fbbf24';x.font='bold 22px Segoe UI';x.fillText(String(ri+1),pad+5,top+ri*ch+ch/2+8);
+      row.forEach((p,ci)=>{
+        const X=ox+ci*cw, Y=top+ri*ch;
+        x.fillStyle= p.startsWith('⭐')?'rgba(245,158,11,.35)':'rgba(59,130,246,.2)';
+        rr(x,X+5,Y+5,cw-10,ch-10,14); x.fill();
+        x.strokeStyle='rgba(148,163,184,.5)'; x.lineWidth=2; rr(x,X+5,Y+5,cw-10,ch-10,14); x.stroke();
+        x.fillStyle='#f8fafc'; x.font='bold 21px Segoe UI, sans-serif';
+        wrapCenter(x,p,X+cw/2,Y+ch/2,cw-24,26);
+      });
+    });
+    x.fillStyle='#e2e8f0'; x.font='bold 24px Segoe UI, sans-serif';
+    x.fillText('Route 1 → ____   Route 2 → ____   Route 3 → ____   Route 4 → ____',pad,top+ch*4+70);
+    x.fillStyle='#64748b'; x.font='18px Segoe UI'; x.fillText('🌊 River Mersey is on the LEFT (west) side',pad,top+ch*4+108);
+    return c;
+  }
+  const lh=44;
+  c.width=W; c.height=120+r.canvasLines.length*lh+30;
+  bg(x,c);
+  x.fillStyle='#fbbf24'; x.font='bold 40px Segoe UI, sans-serif'; x.fillText(r.canvasTitle,pad,66);
+  r.canvasLines.forEach((L,i)=>{
+    const first=i===0;
+    x.fillStyle= first?'#e2e8f0':'#f8fafc';
+    x.font=(first?'italic 26px':'26px')+' Segoe UI, sans-serif';
+    if(/^\s{2,}/.test(L)&&!/[0-9]️⃣/.test(L)) x.font='26px Consolas, monospace';
+    x.fillText(L,pad,130+i*lh);
+  });
+  return c;
+}
+function bg(x,c){
+  const g=x.createLinearGradient(0,0,c.width,c.height); g.addColorStop(0,'#0f172a'); g.addColorStop(1,'#1e1b4b');
+  x.fillStyle=g; x.fillRect(0,0,c.width,c.height);
+}
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();}
+function wrapCenter(x,t,cx,cy,maxW,lh){
+  const words=t.split(' '); const lines=[]; let cur='';
+  words.forEach(w=>{const tt=cur?cur+' '+w:w; if(x.measureText(tt).width>maxW&&cur){lines.push(cur);cur=w;}else cur=tt;});
+  lines.push(cur); x.textAlign='center';
+  lines.forEach((L,i)=>x.fillText(L,cx,cy+(i-(lines.length-1)/2)*lh+7)); x.textAlign='left';
+}
+function flash(btn,msg){const o=btn.textContent;btn.textContent=msg;setTimeout(()=>btn.textContent=o,2200);}
+function copyImage(cv,btn){
+  cv.toBlob(b=>{
+    const dl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='northern-ear-quest.png';a.click();flash(btn,'⬇ Saved PNG: drag it onto the canvas');};
+    try{navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(()=>flash(btn,'✅ Copied! Ctrl+V on the canvas'),dl);}catch(e){dl();}
+  },'image/png');
+}
+function copyText(t,btn){
+  const fb=()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();flash(btn,'✅ Copied!');};
+  try{navigator.clipboard.writeText(t).then(()=>flash(btn,'✅ Copied!'),fb);}catch(e){fb();}
+}
+render();
+</script>
+</body>
+</html>

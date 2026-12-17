@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>⚓ Sound Battleships · Diego vs Lewis</title>
+<style>
+  :root{--bg:#06101c;--card:rgba(15,23,42,.92);--line:rgba(148,163,184,.2);--txt:#f1f5f9;--mute:#94a3b8;
+    --green:#10b981;--sky:#38bdf8;--orange:#f97316;--red:#ef4444;--amber:#f59e0b;--sea:#0c4a6e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);min-height:100vh;padding-bottom:50px;
+    background:radial-gradient(circle at 15% 10%,rgba(56,189,248,.16),transparent 40%),radial-gradient(circle at 85% 20%,rgba(249,115,22,.12),transparent 40%),var(--bg)}
+  .wrap{max-width:1250px;margin:0 auto;padding:0 16px}
+  header{position:sticky;top:0;z-index:5;background:rgba(6,16,28,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 0}
+  h1{margin:0;font-size:21px} h1 span{color:var(--orange)}
+  button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:rgba(30,41,59,.9);border-radius:10px;padding:7px 12px;font-weight:600}
+  button:hover{border-color:var(--sky)}
+  button.big{font-size:18px;padding:11px 18px}
+  .hit-b{background:rgba(239,68,68,.3);border-color:var(--red)} .miss-b{background:rgba(56,189,248,.22);border-color:var(--sky)} .sunk-b{background:rgba(249,115,22,.35);border-color:var(--orange)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+  .card h2{margin:0 0 4px;font-size:19px}
+  .sub{color:var(--mute);font-size:14px;margin:0 0 12px;line-height:1.5}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:950px){.two{grid-template-columns:1fr}}
+  table.sea{border-collapse:separate;border-spacing:5px;width:100%}
+  .sea th{color:var(--amber);font-size:15px}
+  .sea td{padding:0}
+  .cell{width:100%;padding:13px 2px;font-size:16px;font-weight:700;border-radius:10px;text-align:center;background:rgba(12,74,110,.55);border:1px solid rgba(56,189,248,.25);position:relative}
+  .cell.ship{background:rgba(148,163,184,.35);border-color:#cbd5e1}
+  .cell.hit{background:rgba(239,68,68,.55);border-color:var(--red)} .cell.hit::after{content:"🔥";position:absolute;top:-8px;right:-4px;font-size:14px}
+  .cell.miss{background:rgba(15,23,42,.9);color:#64748b;border-color:#334155} .cell.miss::after{content:"💧";position:absolute;top:-8px;right:-4px;font-size:13px}
+  .cell.sunk{background:rgba(249,115,22,.6);border-color:var(--orange)}
+  .cell.target{outline:3px dashed var(--amber);outline-offset:1px}
+  .say{font-size:30px;font-weight:900;background:rgba(245,158,11,.13);border:2px dashed var(--amber);border-radius:14px;padding:12px 18px;margin:10px 0}
+  .say .lab{display:block;font-size:13px;color:var(--amber);font-weight:800;margin-bottom:2px}
+  .say .co{font-size:14px;color:var(--mute);margin-left:6px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  .turn{font-size:16px;font-weight:800;padding:6px 14px;border-radius:999px}
+  .turn.d{background:rgba(16,185,129,.2);color:#6ee7b7} .turn.l{background:rgba(56,189,248,.2);color:#7dd3fc}
+  .score{font-size:15px;font-weight:800}
+  .log{font-size:14px;line-height:1.7;max-height:260px;overflow:auto;background:rgba(2,6,23,.5);border-radius:10px;padding:8px 12px}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;margin:2px;background:rgba(56,189,248,.15);color:var(--sky)}
+  .pill.r{background:rgba(239,68,68,.18);color:#fca5a5} .pill.g{background:rgba(16,185,129,.18);color:#6ee7b7} .pill.o{background:rgba(249,115,22,.2);color:#fdba74}
+  .fleet{font-size:14px;color:var(--mute)} .fleet b{color:var(--txt)}
+  .banner{font-size:26px;font-weight:900;text-align:center;padding:16px;border-radius:14px;background:linear-gradient(135deg,rgba(249,115,22,.35),rgba(16,185,129,.3));display:none}
+  .phr{display:inline-block;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.4);border-radius:10px;padding:5px 10px;margin:3px;font-weight:700}
+  .tiny{font-size:12px;color:var(--mute)}
+  .hidden{display:none!important}
+  dialog{background:#0f172a;color:var(--txt);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:640px}
+  dialog .opts button{margin:4px;font-size:17px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <h1>⚓ Sound <span>Battleships</span> · Diego vs Lewis</h1>
+    <div class="row">
+      <span id="turn" class="turn d">🎯 Diego's turn</span>
+      <span class="score">Diego <span id="sD">0</span>/7 🔥 · Lewis <span id="sL">0</span>/7 🔥</span>
+      <button onclick="copyImage(gridCanvas('🎯 BOARD 1: Diego shoots at Lewis'),this)">🖼 Board 1 for Preply</button>
+      <button onclick="copyImage(gridCanvas('🛡 BOARD 2: Lewis shoots at Diego'),this)">🖼 Board 2 for Preply</button>
+      <button onclick="copyText(RULES,this)">📋 Copy rules for Preply</button>
+      <button onclick="newGame()">🔄 New game</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <h2>🎮 How it works <span class="tiny">(this page is on Lewis's screen only; Diego sees the grid on the canvas)</span></h2>
+    <p class="sub">
+      Diego hides his 3 boats on <b>paper</b>: ⛴ Mersey Ferry (3 squares), 🚤 Tugboat (2) and 🛶 Rowing boat (2), in straight lines, across or down.
+      Your boats are hidden on the left. Take turns <b>shooting by saying a WORD</b>, never a coordinate.
+      If you hear the wrong word, you shoot the wrong square, and that's the game. 😈
+      <br>Every row is a family of similar sounds taken from Diego's Dec 16 misses (cap/cab, berry/very, rice/rise/price/prize, they/day/though/dough, use/juice/choose/shoes, sheep/ship).
+    </p>
+    <div class="row"><b>Phrases to use every turn:</b>
+      <span class="phr">Hit!</span><span class="phr">Miss!</span><span class="phr">You sank my Tugboat!</span>
+      <span class="phr">Sorry, did you say <i>rice</i> or <i>rise</i>?</span><span class="phr">Could you say that again?</span><span class="phr">Ha! You missed!</span></div>
+  </div>
+
+  <div id="banner" class="banner"></div>
+
+  <div class="two">
+    <!-- ============ LEWIS'S FLEET: DIEGO SHOOTS HERE ============ -->
+    <div class="card">
+      <h2>🛡 Lewis's waters: <span style="color:#6ee7b7">Diego shoots here</span></h2>
+      <p class="sub">Diego says a word, then <b>you click the word you HEARD</b>. If he meant a different word, press <b>"He meant…"</b> (that's a pronunciation slip).</p>
+      <div id="lewisSea"></div>
+      <div class="row fleet" id="lewisFleet"></div>
+      <div class="row">
+        <button id="meantBtn" onclick="openMeant()" disabled>🗣 He meant a different word…</button>
+        <span id="lastD" class="tiny"></span>
+      </div>
+    </div>
+
+    <!-- ============ DIEGO'S FLEET: LEWIS SHOOTS HERE ============ -->
+    <div class="card">
+      <h2>🎯 Diego's waters: <span style="color:#7dd3fc">you shoot here</span></h2>
+      <p class="sub">Say the word in the box naturally, at full speed. Diego checks his paper and answers. If he marked a different word, press <b>"He heard…"</b> (that's a listening slip).</p>
+      <div id="sayBox" class="say"></div>
+      <div class="row">
+        <button class="big miss-b" onclick="lewisResult('miss')">💧 He says MISS</button>
+        <button class="big hit-b" onclick="lewisResult('hit')">🔥 HIT</button>
+        <button class="big sunk-b" onclick="lewisResult('sunk')">💥 HIT + SUNK</button>
+      </div>
+      <div class="row"><button onclick="openHeard()">👂 He heard a different word…</button>
+        <span class="tiny">Or click any square below to choose a different target.</span></div>
+      <div id="diegoSea"></div>
+      <div class="row fleet">Boats of his sunk: <b id="dSunk">0</b>/3</div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h2>👂 Diego's listening slips <span class="tiny">(you said X, he heard Y)</span></h2>
+      <div id="listenLog" class="log">None yet 💪</div>
+    </div>
+    <div class="card">
+      <h2>🗣 Diego's pronunciation slips <span class="tiny">(he meant X, you heard Y)</span></h2>
+      <div id="sayLog" class="log">None yet 💪</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>📜 Battle log</h2>
+    <div id="log" class="log"></div>
+    <p class="tiny">Listening slips are also added to <b>Diego's Trouble Words</b> in the Ear Gym page (same browser), so you can drill them in Left/Right afterwards.</p>
+  </div>
+</main>
+
+<dialog id="dlg"><h3 id="dlgT"></h3><div class="opts" id="dlgO"></div><div class="row"><button onclick="dlg.close()">Cancel</button></div></dialog>
+
+<script>
+/* ---------------- DATA ---------------- */
+const COLS='ABCDE';
+const GRID=[
+  ['cap','cab','back','bag','bad'],
+  ['berry','very','best','vest','bet'],
+  ['rice','rise','price','prize','ice'],
+  ['they','day','though','dough','then'],
+  ['shoes','choose','juice','use','news'],
+  ['sheep','ship','cheap','chip','jeep'],
+];
+const R=GRID.length, C=5;
+const SHIPS=[{name:'⛴ Mersey Ferry',len:3},{name:'🚤 Tugboat',len:2},{name:'🛶 Rowing boat',len:2}];
+const id=(r,c)=>COLS[c]+(r+1), word=(r,c)=>GRID[r][c];
+const RULES=`⚓ SOUND BATTLESHIPS: Diego vs Lewis
+
+1. Diego: on PAPER, secretly write your 3 boats (words next to each
+   other on the grid, in a straight line, across or down):
+   ⛴ Mersey Ferry = 3 words   e.g. rice · rise · price
+   🚤 Tugboat = 2 words       e.g. they · day
+   🛶 Rowing boat = 2 words   e.g. juice · use
+3. Take turns. To shoot, SAY A WORD from the grid.
+   Mark the shot with the canvas pen: X = miss, ● = hit.
+   BOARD 1 = Diego's shots at Lewis. BOARD 2 = Lewis's shots at Diego.
+   ❌ No letters or numbers! Only the word.
+4. Answer with:
+   "Hit!"   "Miss!"   "You sank my Tugboat!"
+5. Not sure? Ask: "Sorry, did you say RICE or RISE?"
+   (Only ONE question per shot!)
+6. If you hear the wrong word, you shoot the wrong square. 😈
+   First to sink all 3 boats wins! 🏆`;
+
+/* ---------------- STATE ---------------- */
+let lewisShips, lewisShots, diegoShots, turn, target, lastDiegoShot, dSunkCount, listenSlips, saySlips, over;
+function placeFleet(){
+  const occ=new Set(), ships=[];
+  for(const s of SHIPS){
+    for(let tries=0;tries<500;tries++){
+      const horiz=Math.random()<.5, r=Math.floor(Math.random()*(horiz?R:R-s.len+1)), c=Math.floor(Math.random()*(horiz?C-s.len+1:C));
+      const cells=[...Array(s.len)].map((_,i)=>horiz?[r,c+i]:[r+i,c]);
+      // keep boats from touching, so each sinking is clear
+      const near=cells.some(([a,b])=>[[0,0],[1,0],[-1,0],[0,1],[0,-1]].some(([x,y])=>occ.has((a+x)+','+(b+y))));
+      if(!near){ cells.forEach(([a,b])=>occ.add(a+','+b)); ships.push({...s,cells,hits:0}); break; }
+    }
+  }
+  return ships;
+}
+function newGame(){
+  lewisShips=placeFleet(); lewisShots={}; diegoShots={}; turn='D'; lastDiegoShot=null; dSunkCount=0; over=false;
+  listenSlips=[]; saySlips=[]; document.getElementById('log').innerHTML=''; document.getElementById('banner').style.display='none';
+  pickTarget(); render(); renderSlips(); logMsg('🔄 New game. Diego shoots first: he says a word, you click what you heard.');
+}
+
+/* ---------------- RENDER ---------------- */
+function seaTable(kind){
+  let h='<table class="sea"><tr><th></th>'+[...COLS].map(c=>`<th>${c}</th>`).join('')+'</tr>';
+  for(let r=0;r<R;r++){
+    h+=`<tr><th>${r+1}</th>`;
+    for(let c=0;c<C;c++){
+      const k=id(r,c); let cls='cell';
+      if(kind==='L'){
+        const sh=shipAt(r,c); if(sh) cls+=' ship';
+        if(lewisShots[k]) cls+=' '+lewisShots[k];
+        if(sh&&sh.hits>=sh.len) cls+=' sunk';
+        h+=`<td><button class="${cls}" onclick="diegoFires(${r},${c})">${word(r,c)}</button></td>`;
+      } else {
+        if(diegoShots[k]) cls+=' '+diegoShots[k];
+        if(target&&target[0]===r&&target[1]===c) cls+=' target';
+        h+=`<td><button class="${cls}" onclick="setTarget(${r},${c})">${word(r,c)}</button></td>`;
+      }
+    }
+    h+='</tr>';
+  }
+  return h+'</table>';
+}
+function shipAt(r,c){ return lewisShips.find(s=>s.cells.some(([a,b])=>a===r&&b===c)); }
+function render(){
+  document.getElementById('lewisSea').innerHTML=seaTable('L');
+  document.getElementById('diegoSea').innerHTML=seaTable('D');
+  document.getElementById('lewisFleet').innerHTML='Your boats: '+lewisShips.map(s=>`<b>${s.name}</b> ${s.hits>=s.len?'💥 sunk':`(${s.cells.map(([a,b])=>word(a,b)).join(' · ')})`}`).join(' &nbsp;|&nbsp; ');
+  const hitsOnLewis=Object.values(lewisShots).filter(v=>v==='hit').length;
+  const hitsOnDiego=Object.values(diegoShots).filter(v=>v==='hit'||v==='sunk').length;
+  document.getElementById('sD').textContent=hitsOnLewis; document.getElementById('sL').textContent=hitsOnDiego;
+  document.getElementById('dSunk').textContent=dSunkCount;
+  const t=document.getElementById('turn'); t.className='turn '+(turn==='D'?'d':'l');
+  t.textContent= over?'🏁 Game over': turn==='D'?"🎯 Diego's turn: he says a word":"🎯 Your turn: say the word in the box";
+  document.getElementById('sayBox').innerHTML= target?`<span class="lab">🗣 SAY ${turn==='L'?'(your turn)':'(after Diego\'s shot)'}:</span>${word(...target)}<span class="co">${id(...target)}</span>`:'<span class="lab">🗣 SAY:</span>no squares left';
+}
+function logMsg(m){ const l=document.getElementById('log'); l.insertAdjacentHTML('afterbegin',`<div>${m}</div>`); }
+
+/* ---------------- DIEGO FIRES AT LEWIS ---------------- */
+function diegoFires(r,c){
+  if(over) return;
+  const k=id(r,c);
+  if(lewisShots[k]){ logMsg(`↩ Diego already shot <b>${word(r,c)}</b>. Say: <i>"You already tried that one!"</i> He shoots again.`); return; }
+  const sh=shipAt(r,c);
+  lewisShots[k]= sh?'hit':'miss';
+  lastDiegoShot=[r,c]; document.getElementById('meantBtn').disabled=false;
+  document.getElementById('lastD').textContent=`Last: you heard "${word(r,c)}"`;
+  if(sh){
+    sh.hits++;
+    if(sh.hits>=sh.len){ logMsg(`💥 Diego: <b>${word(r,c)}</b>. HIT and SUNK! Say: <i>"You sank my ${sh.name.replace(/^\S+\s/,'')}!"</i>`); }
+    else logMsg(`🔥 Diego: <b>${word(r,c)}</b>. HIT! Say: <i>"Hit!"</i>`);
+  } else logMsg(`💧 Diego: <b>${word(r,c)}</b>. Miss. Say: <i>"Miss!"</i>`);
+  if(lewisShips.every(s=>s.hits>=s.len)) return finish('D');
+  turn='L'; render();
+}
+function openMeant(){
+  if(!lastDiegoShot) return;
+  const [r,c]=lastDiegoShot, heard=word(r,c);
+  dialogPick(`Diego meant… (you heard "${heard}")`, r, (rr,cc)=>{
+    const meant=word(rr,cc);
+    saySlips.push({meant,heard}); renderSlips();
+    logMsg(`🗣 Pronunciation slip: Diego meant <b>${meant}</b>, you heard <b>${heard}</b>. The shot stays where it landed. Model it: <i>${meant} ↔ ${heard}</i>`);
+  });
+}
+
+/* ---------------- LEWIS FIRES AT DIEGO ---------------- */
+function untried(){ const o=[]; for(let r=0;r<R;r++)for(let c=0;c<C;c++) if(!diegoShots[id(r,c)]) o.push([r,c]); return o; }
+function pickTarget(){
+  const open=untried(); if(!open.length){target=null;return;}
+  const hits=Object.entries(diegoShots).filter(([,v])=>v==='hit').map(([k])=>[parseInt(k.slice(1))-1,COLS.indexOf(k[0])]);
+  let cand=[];
+  if(hits.length){
+    const inLine=hits.length>1 && (hits.every(h=>h[0]===hits[0][0])||hits.every(h=>h[1]===hits[0][1]));
+    hits.forEach(([r,c])=>[[1,0],[-1,0],[0,1],[0,-1]].forEach(([x,y])=>{
+      const a=r+x,b=c+y; if(a<0||b<0||a>=R||b>=C||diegoShots[id(a,b)]) return;
+      if(inLine){ const horiz=hits.every(h=>h[0]===hits[0][0]); if(horiz&&x!==0) return; if(!horiz&&y!==0) return; }
+      cand.push([a,b]);
+    }));
+  }
+  if(!cand.length){ cand=open.filter(([r,c])=>(r+c)%2===0); if(!cand.length) cand=open; }
+  target=cand[Math.floor(Math.random()*cand.length)];
+}
+function setTarget(r,c){ if(diegoShots[id(r,c)]) return; target=[r,c]; render(); }
+function lewisResult(res){
+  if(over||!target) return;
+  const k=id(...target), w=word(...target);
+  if(res==='sunk'){
+    diegoShots[k]='sunk';
+    // the hits connected to this one belong to the sunk boat
+    const stack=[target], seen=new Set([k]);
+    while(stack.length){ const [r,c]=stack.pop(); [[1,0],[-1,0],[0,1],[0,-1]].forEach(([x,y])=>{const a=r+x,b=c+y,kk=(a>=0&&b>=0&&a<R&&b<C)?id(a,b):null; if(kk&&!seen.has(kk)&&diegoShots[kk]==='hit'){seen.add(kk);diegoShots[kk]='sunk';stack.push([a,b]);}}); }
+    dSunkCount++; logMsg(`💥 You: <b>${w}</b>. Diego: <i>"You sank my boat!"</i> (${dSunkCount}/3)`);
+  } else { diegoShots[k]=res; logMsg(res==='hit'?`🔥 You: <b>${w}</b>. Diego: <i>"Hit!"</i>`:`💧 You: <b>${w}</b>. Diego: <i>"Miss!"</i>`); }
+  if(dSunkCount>=3) return finish('L');
+  pickTarget(); turn='D'; render();
+}
+function openHeard(){
+  if(!target) return;
+  const [r,c]=target, said=word(r,c);
+  dialogPick(`You said "${said}". Diego heard…`, r, (rr,cc)=>{
+    const heard=word(rr,cc);
+    listenSlips.push({said,heard}); renderSlips(); addConfusion(said,heard);
+    logMsg(`👂 Listening slip: you said <b>${said}</b>, Diego heard <b>${heard}</b>. His answer counts for <b>${heard}</b>, so record what he says with the buttons. Then contrast: <i>${said} / ${heard} / ${said}</i>`);
+    target=[rr,cc]; render();
+  });
+}
+
+/* ---------------- SHARED ---------------- */
+function dialogPick(title,row,cb){
+  const d=document.getElementById('dlg'); document.getElementById('dlgT').textContent=title;
+  // same row first: that's where the similar sounds are
+  const order=[row,...[...Array(R).keys()].filter(x=>x!==row)];
+  document.getElementById('dlgO').innerHTML=order.map((r,i)=>`<div>${i===0?'<span class="tiny">Same sound family:</span><br>':i===1?'<span class="tiny">Other rows:</span><br>':''}${GRID[r].map((w,c)=>`<button data-r="${r}" data-c="${c}">${w}</button>`).join('')}</div>`).join('');
+  d.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{d.close(); cb(+b.dataset.r,+b.dataset.c);});
+  d.showModal();
+}
+function renderSlips(){
+  const f=(arr,a,b)=>arr.length?arr.map(x=>`<span class="pill r">${x[a]}</span> → <span class="pill">${x[b]}</span>`).join('<br>'):'None yet 💪';
+  document.getElementById('listenLog').innerHTML=f(listenSlips,'said','heard');
+  document.getElementById('sayLog').innerHTML=f(saySlips,'meant','heard');
+}
+function finish(winner){
+  over=true; render();
+  const b=document.getElementById('banner'); b.style.display='block';
+  b.innerHTML= winner==='D'?'🏆 DIEGO WINS! All Lewis\'s boats are sunk! 🎉':'⚓ LEWIS WINS! Rematch? 😈';
+  b.innerHTML+=`<div style="font-size:15px;font-weight:600;margin-top:6px">Listening slips: ${listenSlips.length} · Pronunciation slips: ${saySlips.length}. Drill those pairs now, then play a rematch.</div>`;
+  logMsg(b.textContent);
+}
+const MEM={};
+const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return MEM[k]??null;}};
+const LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){MEM[k]=v;}};
+function addConfusion(target,heard){
+  const c=LS('diegoConfusions')||{}, k=target+'|'+heard;
+  c[k]={n:(c[k]?.n||0)+1,last:new Date().toISOString().slice(0,10)}; LSset('diegoConfusions',c);
+}
+
+/* ---------------- PREPLY CANVAS ---------------- */
+function gridCanvas(title='⚓ Sound Battleships'){
+  const cw=150, lw=56, rh=70, top=122, pad=24, W=pad*2+lw+cw*C, H=top+rh*(R+1)+pad;
+  const cv=document.createElement('canvas'); cv.width=W*2; cv.height=H*2; const x=cv.getContext('2d'); x.scale(2,2);
+  x.fillStyle='#fff'; x.fillRect(0,0,W,H);
+  x.fillStyle='#0f172a'; x.font='800 28px Segoe UI, sans-serif'; x.fillText(title,pad,46);
+  x.fillStyle='#b45309'; x.font='700 17px Segoe UI, sans-serif'; x.fillText('Say the WORD, never the coordinate!   Mark: X = miss   ● = hit',pad,80);
+  x.textAlign='center'; x.textBaseline='middle';
+  [...COLS].forEach((h,i)=>{const cx=pad+lw+i*cw; x.fillStyle='#0369a1'; x.beginPath(); x.roundRect(cx+5,top+5,cw-10,rh-10,12); x.fill(); x.fillStyle='#fff'; x.font='900 26px Segoe UI, sans-serif'; x.fillText(h,cx+cw/2,top+rh/2);});
+  GRID.forEach((row,ri)=>{const cy=top+rh*(ri+1); x.fillStyle='#0369a1'; x.font='900 26px Segoe UI, sans-serif'; x.fillText(String(ri+1),pad+lw/2,cy+rh/2);
+    row.forEach((w,ci)=>{const cx=pad+lw+ci*cw; x.fillStyle=ri%2?'#e0f2fe':'#bae6fd'; x.strokeStyle='#0284c7'; x.lineWidth=1.5; x.beginPath(); x.roundRect(cx+5,cy+5,cw-10,rh-10,12); x.fill(); x.stroke();
+      x.fillStyle='#0f172a'; x.font='700 25px Segoe UI, sans-serif'; x.fillText(w,cx+cw/2,cy+rh/2);});});
+  return cv;
+}
+function flash(btn,m){ if(!btn) return; const o=btn.textContent; btn.textContent=m; setTimeout(()=>btn.textContent=o,2200); }
+function copyImage(cv,btn){
+  cv.toBlob(b=>{
+    const dl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sound-battleships.png';a.click();flash(btn,'⬇ Saved PNG: drag it onto the canvas');};
+    try{navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(()=>flash(btn,'✅ Copied! Ctrl+V on the canvas'),dl);}catch(e){dl();}
+  },'image/png');
+}
+function copyText(t,btn){
+  const fb=()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();flash(btn,'✅ Copied!');};
+  try{navigator.clipboard.writeText(t).then(()=>flash(btn,'✅ Copied!'),fb);}catch(e){fb();}
+}
+newGame();
+</script>
+</body>
+</html>
